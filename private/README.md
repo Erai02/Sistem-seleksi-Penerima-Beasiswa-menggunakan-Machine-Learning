@@ -1,5 +1,12 @@
-# Folder bukti lokal — jangan upload isi pribadi
+# Arsip asli — akses terbatas, jangan commit
 
-Simpan secara lokal (atau di penyimpanan terbatas yang disetujui): PDF soal asli bila akses dibatasi, `Beasiswsaw.docx`, jawaban wawancara tambahan, lembar bukti wawancara bertanda tangan, 3 foto wawancara, screenshot form, dan lampiran pribadi lainnya. Tidak ada dokumen asli tersebut di ZIP ini. Ketua sudah mempunyai bukti tanda tangan dan foto; pastikan backup aman.
+Versi lengkap ini menyertakan salinan file asli tanpa mengubah isinya.
 
-Hanya file README ini boleh dilacak. `.gitignore` adalah lapisan perlindungan tambahan, bukan kontrol akses. Jangan menggunakan `git add -f` untuk data pribadi. Jangan mengirim bukti pribadi ke repo publik atau chat pihak lain tanpa izin.
+- `ketentuan-uas/`: PDF soal asli.
+- `wawancara/`: Word hasil wawancara, lembar bukti yang sudah diisi, dan 3 foto dokumentasi; `template/` berisi Word kosong.
+- `kuesioner/`: screenshot formulir dan contoh broadcast.
+- `konteks-chat/`: ringkasan percakapan PDF dan Markdown versi sebelumnya; untuk status terbaru gunakan `docs/01-analisis/`.
+
+Dataset Excel/CSV hasil respons belum diberikan, sehingga belum disertakan. Jawaban tambahan dan parameter terbaru tersedia dalam `docs/01-analisis/`.
+
+Hanya README ini boleh dilacak Git. Isi folder ini dikecualikan melalui `.gitignore`. Jangan menggunakan `git add -f` untuk mengunggahnya. Bagikan ZIP lengkap hanya melalui kanal dengan akses terbatas kepada anggota yang berwenang dan dengan izin narasumber. Jangan unggah ZIP lengkap ke repo, termasuk sebagai release atau attachment. Untuk GitHub, ekstrak dahulu dan unggah hanya file yang tidak diabaikan Git. Selalu periksa `git status` dan `git diff --cached --name-only` sebelum commit. Jika file pernah dilacak, `.gitignore` tidak otomatis menghapusnya dari riwayat.

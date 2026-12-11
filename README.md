@@ -35,7 +35,7 @@ uas-si-beasiswa/
 Python, Flask, HTML/CSS/JavaScript, Bootstrap, MySQL, pandas, NumPy, scikit-learn, Git. Dapat diganti setelah kesepakatan tim. Tidak ada kode aplikasi, dependensi terpasang, model terlatih, atau dataset dalam paket ini.
 
 ## Keamanan
-Gunakan repo **Private** dan akses hanya anggota. Jangan commit nama/kontak narasumber, foto, tanda tangan, data mentah kuesioner, data individual, kredensial, atau model hasil pelatihan yang belum diperiksa. Simpan bukti asli di `private/` lokal; bagikan terpisah melalui akses terbatas bila diperlukan. Jangan masukkan data responden ke layanan AI tanpa izin yang sesuai.
+Gunakan repo **Private** dan akses hanya anggota. Jangan commit nama/kontak narasumber, foto, tanda tangan, data mentah kuesioner, data individual, kredensial, atau model hasil pelatihan yang belum diperiksa. Versi ZIP lengkap ini menyertakan bukti asli di `private/` lokal. Folder tersebut diabaikan oleh Git (kecuali README); bagikan ZIP lengkap hanya melalui akses terbatas dengan izin yang sesuai. Jangan commit ZIP itu sendiri. Lihat [daftar arsip asli](private/README.md). Jangan masukkan data responden ke layanan AI tanpa izin yang sesuai.
 
 ## Ketentuan AI
 AI hanya untuk memahami konsep, mencari bug, dan memperbaiki bahasa; deklarasikan penggunaan. Dilarang membuat perhitungan manual, data, jurnal kerja, atau jawaban refleksi dengan AI. Kerangka ini adalah bahan koordinasi/pembelajaran, bukan jawaban tugas. Anggota menyusun diagram, kode, analisis, dan hasil sendiri.
