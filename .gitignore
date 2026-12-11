@@ -1,44 +1,34 @@
-# Bukti pribadi dan dataset (hanya README petunjuk yang dilacak)
-/private/*
-!/private/README.md
-/data/raw/
-/data/processed/
-/data/exports/
-/data/local/
-*.csv
-*.xlsx
-*.xls
-*.parquet
-*.pkl
-*.joblib
-*.onnx
-*.sqlite
-*.sqlite3
-*.db
-*.sql.gz
-# Rahasia dan lingkungan
+# Rahasia dan kredensial
 .env
 .env.*
 !.env.example
 *.pem
 *.key
+
+# Virtual environment
 .venv/
 venv/
+
+# Python cache
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ipynb_checkpoints/
+
+# Dependencies
 node_modules/
+
+# Database lokal dan runtime
+*.sqlite
+*.sqlite3
+*.db
 instance/
 logs/
-# Hasil lokal
-/ml/artifacts/
-/ml/runs/
-/docs/04-individual/submissions/
-/docs/03-laporan/lampiran-pribadi/
+
+# File sementara sistem
 .DS_Store
 Thumbs.db
 ~$*
 
-# Arsip distribusi lengkap berisi data pribadi
+# Arsip distribusi lengkap
 /UAS_SI_Beasiswa_Lengkap.zip
