@@ -1,0 +1,41 @@
+# Bukti pribadi dan dataset (hanya README petunjuk yang dilacak)
+/private/*
+!/private/README.md
+/data/raw/
+/data/processed/
+/data/exports/
+/data/local/
+*.csv
+*.xlsx
+*.xls
+*.parquet
+*.pkl
+*.joblib
+*.onnx
+*.sqlite
+*.sqlite3
+*.db
+*.sql.gz
+# Rahasia dan lingkungan
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+node_modules/
+instance/
+logs/
+# Hasil lokal
+/ml/artifacts/
+/ml/runs/
+/docs/04-individual/submissions/
+/docs/03-laporan/lampiran-pribadi/
+.DS_Store
+Thumbs.db
+~$*
