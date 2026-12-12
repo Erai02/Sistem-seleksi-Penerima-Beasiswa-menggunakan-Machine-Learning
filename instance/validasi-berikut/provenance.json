@@ -1,0 +1,8 @@
+{
+  "source_sha256": "8767c27c30bf1c1eae73f7ff213f3b9e7fc02a155381e296d7ea32a1b5cc5b4f",
+  "baseline_summary_sha256": "ab11ce2729049df2dafad7acdeb3d58d82612f051d06d3595d437884e06765fb",
+  "additional_rating_sha256": "67bc8ea26d504f7b8d67061a264b74ad20900c6a08d33310b3c109f19df2742e",
+  "seed": 88,
+  "rule": "median_train_S",
+  "split": "70:30"
+}

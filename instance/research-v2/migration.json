@@ -1,0 +1,9 @@
+{
+  "students": 110,
+  "runs": 1,
+  "cells": 550,
+  "scales": 26,
+  "config_signature": "21316c1cbbe12ecd4887a4cc102015b9c85b74e906238c5cc54a8f9b30d4b818",
+  "schema": "relasional-v2",
+  "backup_sha256": "9c0703ba39adba4e35e11b952cbfd65c12857491b876a20bea04698d50aeae30"
+}

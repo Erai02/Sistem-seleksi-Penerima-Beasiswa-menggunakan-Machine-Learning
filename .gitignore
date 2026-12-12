@@ -1,78 +1,78 @@
-# Rahasia dan kredensial
-.env
-.env.*
-*.pem
-*.key
+# # Rahasia dan kredensial
+# .env
+# .env.*
+# *.pem
+# *.key
 
-# Virtual environment
-.venv/
-venv/
+# # Virtual environment
+# .venv/
+# venv/
 
-# Python cache
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.ipynb_checkpoints/
+# # Python cache
+# __pycache__/
+# *.py[cod]
+# .pytest_cache/
+# .ipynb_checkpoints/
 
-# Dependencies
-node_modules/
+# # Dependencies
+# node_modules/
 
-# Database lokal dan runtime
-*.sqlite
-*.sqlite3
-*.db
-instance/
-logs/
+# # Database lokal dan runtime
+# *.sqlite
+# *.sqlite3
+# *.db
+# instance/
+# logs/
 
-# File sementara sistem
-.DS_Store
-Thumbs.db
-~$*
+# # File sementara sistem
+# .DS_Store
+# Thumbs.db
+# ~$*
 
-# Pencegahan untuk berkas baru; yang tracked tetap ada di indeks dan histori.
-/private/
-/data/raw/
-/data/interim/
-/data/processed/
-*.p12
-*.pfx
-*.jks
-*.keystore
-*.kdbx
-*.log
-*.db-wal
-*.db-shm
-*.sqlite-wal
-*.sqlite-shm
-*.sqlite3-wal
-*.sqlite3-shm
-*.sql.gz
-*.sql.bak
-*.dump
-*.bak
-*.joblib
-*.pkl
+# # Pencegahan untuk berkas baru; yang tracked tetap ada di indeks dan histori.
+# /private/
+# /data/raw/
+# /data/interim/
+# /data/processed/
+# *.p12
+# *.pfx
+# *.jks
+# *.keystore
+# *.kdbx
+# *.log
+# *.db-wal
+# *.db-shm
+# *.sqlite-wal
+# *.sqlite-shm
+# *.sqlite3-wal
+# *.sqlite3-shm
+# *.sql.gz
+# *.sql.bak
+# *.dump
+# *.bak
+# *.joblib
+# *.pkl
 
-# Baris individu tetap terbatas meski berkas dipindah/diubah namanya.
-# Fixture sintetis tidak otomatis lolos hanya karena nama atau lokasinya.
-*.[cC][sS][vV]
-*.[tT][sS][vV]
-*.xlsx
-*.xls
-*.xlsm
-*.ods
-*.parquet
+# # Baris individu tetap terbatas meski berkas dipindah/diubah namanya.
+# # Fixture sintetis tidak otomatis lolos hanya karena nama atau lokasinya.
+# *.[cC][sS][vV]
+# *.[tT][sS][vV]
+# *.xlsx
+# *.xls
+# *.xlsm
+# *.ods
+# *.parquet
 
-# Arsip, ekspor dan salinan sementara, bukan bahan kolaborasi.
-*.zip
-*.7z
-*.rar
-*.tar
-*.tar.gz
-*.tgz
-/exports/
-/outputs/
-/artifacts/
-/backups/
-/snapshots/
-/submissions/
+# # Arsip, ekspor dan salinan sementara, bukan bahan kolaborasi.
+# *.zip
+# *.7z
+# *.rar
+# *.tar
+# *.tar.gz
+# *.tgz
+# /exports/
+# /outputs/
+# /artifacts/
+# /backups/
+# /snapshots/
+# /submissions/
