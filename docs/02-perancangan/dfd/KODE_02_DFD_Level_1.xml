@@ -1,0 +1,317 @@
+<mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" page="1" pageWidth="2050" pageHeight="1360" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="dfd1_title" value="DFD Level 1 - SPK Seleksi Penerima Beasiswa Internal Fakultas" style="text;html=1;fontSize=22;fontStyle=1;align=center;" vertex="1" parent="1">
+      <mxGeometry x="575.0" y="1310" width="900" height="36" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_adm" value="Admin" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbe8fb;strokeColor=#1f4e8c;strokeWidth=2;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+      <mxGeometry x="915" y="152" width="170" height="66" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_pnl" value="Penilai" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbe8fb;strokeColor=#1f4e8c;strokeWidth=2;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+      <mxGeometry x="25" y="607" width="170" height="66" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_pmp" value="Pimpinan" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbe8fb;strokeColor=#1f4e8c;strokeWidth=2;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+      <mxGeometry x="1855" y="227" width="170" height="66" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_mhs" value="Mahasiswa /&lt;br&gt;Pengguna" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbe8fb;strokeColor=#1f4e8c;strokeWidth=2;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+      <mxGeometry x="1855" y="1087" width="170" height="66" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_p1" value="&lt;b&gt;1.0&lt;/b&gt;&lt;hr&gt;Login &amp;&lt;br&gt;Kelola Akses" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e3f4e1;strokeColor=#2e7d32;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="442" y="182" width="156" height="156" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_p2" value="&lt;b&gt;2.0&lt;/b&gt;&lt;hr&gt;Kelola Data&lt;br&gt;Master &amp;&lt;br&gt;Penilaian" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e3f4e1;strokeColor=#2e7d32;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="442" y="562" width="156" height="156" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_p3" value="&lt;b&gt;3.0&lt;/b&gt;&lt;hr&gt;Hitung WP&lt;br&gt;&amp; Ranking" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e3f4e1;strokeColor=#2e7d32;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="482" y="1122" width="156" height="156" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_p4" value="&lt;b&gt;4.0&lt;/b&gt;&lt;hr&gt;Pelabelan &amp;&lt;br&gt;Pelatihan&lt;br&gt;Model" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e3f4e1;strokeColor=#2e7d32;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="1022" y="502" width="156" height="156" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_p5" value="&lt;b&gt;5.0&lt;/b&gt;&lt;hr&gt;Prediksi&lt;br&gt;Kelayakan" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e3f4e1;strokeColor=#2e7d32;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="1482" y="1042" width="156" height="156" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_p6" value="&lt;b&gt;6.0&lt;/b&gt;&lt;hr&gt;Buat&lt;br&gt;Laporan" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e3f4e1;strokeColor=#2e7d32;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="1572" y="462" width="156" height="156" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_D1" value="&lt;b&gt;D1&lt;/b&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;users" style="shape=partialRectangle;right=0;html=1;whiteSpace=wrap;align=left;spacingLeft=8;fillColor=#fff6dc;strokeColor=#a66b00;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="120" y="69" width="220" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_D2" value="&lt;b&gt;D2&lt;/b&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;roles" style="shape=partialRectangle;right=0;html=1;whiteSpace=wrap;align=left;spacingLeft=8;fillColor=#fff6dc;strokeColor=#a66b00;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="90" y="229" width="220" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_D5" value="&lt;b&gt;D5&lt;/b&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;mahasiswa" style="shape=partialRectangle;right=0;html=1;whiteSpace=wrap;align=left;spacingLeft=8;fillColor=#fff6dc;strokeColor=#a66b00;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="140" y="899" width="220" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_D6" value="&lt;b&gt;D6&lt;/b&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;penilaian" style="shape=partialRectangle;right=0;html=1;whiteSpace=wrap;align=left;spacingLeft=8;fillColor=#fff6dc;strokeColor=#a66b00;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="410" y="899" width="220" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_D4" value="&lt;b&gt;D4&lt;/b&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;skala_penilaian" style="shape=partialRectangle;right=0;html=1;whiteSpace=wrap;align=left;spacingLeft=8;fillColor=#fff6dc;strokeColor=#a66b00;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="770" y="739" width="220" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_D3" value="&lt;b&gt;D3&lt;/b&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;kriteria" style="shape=partialRectangle;right=0;html=1;whiteSpace=wrap;align=left;spacingLeft=8;fillColor=#fff6dc;strokeColor=#a66b00;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="770" y="989" width="220" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_D7" value="&lt;b&gt;D7&lt;/b&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;hasil_wp" style="shape=partialRectangle;right=0;html=1;whiteSpace=wrap;align=left;spacingLeft=8;fillColor=#fff6dc;strokeColor=#a66b00;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="890" y="1179" width="220" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_D6b" value="&lt;b&gt;D6*&lt;/b&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;penilaian" style="shape=partialRectangle;right=0;html=1;whiteSpace=wrap;align=left;spacingLeft=8;fillColor=#fff6dc;strokeColor=#a66b00;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="1350" y="579" width="220" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_D8" value="&lt;b&gt;D8&lt;/b&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;model_ml" style="shape=partialRectangle;right=0;html=1;whiteSpace=wrap;align=left;spacingLeft=8;fillColor=#fff6dc;strokeColor=#a66b00;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="1290" y="879" width="220" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_D7b" value="&lt;b&gt;D7*&lt;/b&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;hasil_wp" style="shape=partialRectangle;right=0;html=1;whiteSpace=wrap;align=left;spacingLeft=8;fillColor=#fff6dc;strokeColor=#a66b00;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="1310" y="379" width="220" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_D3b" value="&lt;b&gt;D3*&lt;/b&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;kriteria" style="shape=partialRectangle;right=0;html=1;whiteSpace=wrap;align=left;spacingLeft=8;fillColor=#fff6dc;strokeColor=#a66b00;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="1120" y="1029" width="220" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_D4b" value="&lt;b&gt;D4*&lt;/b&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;skala_penilaian" style="shape=partialRectangle;right=0;html=1;whiteSpace=wrap;align=left;spacingLeft=8;fillColor=#fff6dc;strokeColor=#a66b00;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="1120" y="1239" width="220" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_D9" value="&lt;b&gt;D9&lt;/b&gt;&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;hasil_prediksi" style="shape=partialRectangle;right=0;html=1;whiteSpace=wrap;align=left;spacingLeft=8;fillColor=#fff6dc;strokeColor=#a66b00;strokeWidth=2;fontSize=14;" vertex="1" parent="1">
+      <mxGeometry x="1720" y="839" width="220" height="42" as="geometry"/>
+    </mxCell>
+    <mxCell id="dfd1_e0" value="Data login&lt;br&gt;Data akun &amp; peran" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.000;exitY=0.916;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.000;entryY=0.513;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_adm" target="dfd1_p1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="4" y="29" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e1" value="Status login &amp; hak akses&lt;br&gt;Info akun &amp; peran" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.972;exitY=0.335;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.000;entryY=0.487;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_p1" target="dfd1_adm">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-5" y="-32" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e2" value="Data kriteria,&lt;br&gt;bobot &amp; skala" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.415;exitY=1.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.919;entryY=0.227;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_adm" target="dfd1_p2">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="34" y="36" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e3" value="Info kriteria,&lt;br&gt;bobot &amp; skala" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.795;exitY=0.096;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.176;entryY=1.000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_p2" target="dfd1_adm">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-34" y="-36" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e4" value="Aturan label &amp;&lt;br&gt;parameter training" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.634;exitY=1.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.466;entryY=0.001;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_adm" target="dfd1_p4">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="67" y="-17" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e5" value="Hasil evaluasi&lt;br&gt;model" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.292;exitY=0.045;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.464;entryY=1.000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_p4" target="dfd1_adm">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-54" y="14" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e6" value="Data login" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.588;exitY=0.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.078;entryY=0.769;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_pnl" target="dfd1_p1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-24" y="-26" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e7" value="Status login &amp;&lt;br&gt;hak akses" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.200;exitY=0.900;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.831;entryY=0.000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_p1" target="dfd1_pnl">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="34" y="36" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e8" value="Data mahasiswa&lt;br&gt;Data nilai penilaian" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=1.000;exitY=0.288;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.008;entryY=0.410;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_pnl" target="dfd1_p2">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="0" y="-20" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e9" value="Info mahasiswa&lt;br&gt;&amp; penilaian" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.008;exitY=0.590;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.000;entryY=0.712;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_p2" target="dfd1_pnl">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="0" y="20" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e10" value="Perintah hitung WP" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.588;exitY=1.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.009;entryY=0.404;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_pnl" target="dfd1_p3">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="125" y="1185"/>
+        </Array>
+        <mxPoint x="197" y="63" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e11" value="Hasil WP (S, V, ranking)" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.009;exitY=0.596;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.412;entryY=1.000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_p3" target="dfd1_pnl">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="95" y="1215"/>
+        </Array>
+        <mxPoint x="214" y="93" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e12" value="Data login" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.588;exitY=0.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.404;entryY=0.009;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_pmp" target="dfd1_p1">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="1955" y="70"/>
+          <mxPoint x="505" y="70"/>
+        </Array>
+        <mxPoint x="268" y="-12" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e13" value="Status login &amp; hak akses" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.596;exitY=0.009;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.412;entryY=0.000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_p1" target="dfd1_pmp">
+      <mxGeometry relative="1" as="geometry">
+        <Array as="points">
+          <mxPoint x="535" y="100"/>
+          <mxPoint x="1925" y="100"/>
+        </Array>
+        <mxPoint x="284" y="14" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e14" value="Permintaan&lt;br&gt;laporan" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.418;exitY=1.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.916;entryY=0.223;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_pmp" target="dfd1_p6">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="28" y="30" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e15" value="Laporan ranking&lt;br&gt;&amp; evaluasi" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.792;exitY=0.094;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.180;entryY=1.000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_p6" target="dfd1_pmp">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-36" y="-38" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e16" value="Nilai kriteria" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.000;exitY=0.712;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.992;entryY=0.590;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_mhs" target="dfd1_p5">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="0" y="12" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e17" value="Form kriteria &amp; skala&lt;br&gt;Label prediksi" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.992;exitY=0.410;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.000;entryY=0.288;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_p5" target="dfd1_mhs">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="0" y="-20" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e18" value="Data akun" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.040;exitY=0.305;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.573;entryY=1.000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_p1" target="dfd1_D1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-14" y="24" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e19" value="Data user" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.753;exitY=1.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.105;entryY=0.194;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_D1" target="dfd1_p1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="14" y="-24" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e20" value="Data peran" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.002;exitY=0.549;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.000;entryY=0.820;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_p1" target="dfd1_D2">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-0" y="14" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e21" value="Hak akses" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=1.000;exitY=0.344;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.006;entryY=0.420;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_D2" target="dfd1_p1">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="0" y="-14" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e22" value="Data mahasiswa" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.202;exitY=0.901;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.655;entryY=0.000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_p2" target="dfd1_D5">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="33" y="32" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e23" value="Info mahasiswa" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.529;exitY=0.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.110;entryY=0.812;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_D5" target="dfd1_p2">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-33" y="-32" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e24" value="Data nilai" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.564;exitY=0.996;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.545;entryY=0.000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_p2" target="dfd1_D6">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="40" y="0" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e25" value="Info penilaian" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.455;exitY=0.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.436;entryY=0.996;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_D6" target="dfd1_p2">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-53" y="0" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e26" value="Data skala" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.991;exitY=0.596;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.357;entryY=0.000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_p2" target="dfd1_D4">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="8" y="-23" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e27" value="Info skala" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.070;exitY=0.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.950;entryY=0.718;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_D4" target="dfd1_p2">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-8" y="23" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e28" value="Data kriteria&lt;br&gt;&amp; bobot" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.892;exitY=0.811;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.471;entryY=0.000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_p2" target="dfd1_D3">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="35" y="-34" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e29" value="Info kriteria" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.344;exitY=0.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.800;entryY=0.900;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_D3" target="dfd1_p2">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-31" y="30" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e30" value="Data alternatif" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.606;exitY=1.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.129;entryY=0.165;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_D5" target="dfd1_p3">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="0" y="0" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e31" value="Nilai alternatif" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.514;exitY=1.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.429;entryY=0.005;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_D6" target="dfd1_p3">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="0" y="0" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e32" value="Bobot &amp; jenis&lt;br&gt;kriteria" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.339;exitY=1.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.930;entryY=0.245;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_D3" target="dfd1_p3">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="0" y="0" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e33" value="Nilai S, V&lt;br&gt;&amp; ranking" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=1.000;exitY=0.500;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.000;entryY=0.500;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_p3" target="dfd1_D7">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="0" y="0" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e34" value="Ranking &amp; nilai V" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.469;exitY=0.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.358;entryY=0.979;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_D7" target="dfd1_p4">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-63" y="-10" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e35" value="Label WP" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.484;exitY=1.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.561;entryY=0.000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_p4" target="dfd1_D7">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="34" y="6" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e36" value="Nilai kriteria (fitur)" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.000;exitY=0.354;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.999;entryY=0.528;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_D6b" target="dfd1_p4">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="0" y="-14" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e37" value="Model &amp; metrik&lt;br&gt;evaluasi" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.842;exitY=0.865;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.411;entryY=0.000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_p4" target="dfd1_D8">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="0" y="0" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e38" value="Daftar kriteria" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.950;exitY=1.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.011;entryY=0.396;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_D3b" target="dfd1_p5">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="0" y="0" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e39" value="Skala penilaian" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.725;exitY=0.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.040;entryY=0.695;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_D4b" target="dfd1_p5">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="0" y="0" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e40" value="Model terpilih" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.569;exitY=1.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.206;entryY=0.096;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_D8" target="dfd1_p5">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="0" y="0" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e41" value="Hasil prediksi" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.860;exitY=0.153;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.401;entryY=1.000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_p5" target="dfd1_D9">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="0" y="0" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e42" value="Ranking &amp; label" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.657;exitY=1.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.073;entryY=0.240;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_D7b" target="dfd1_p6">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="45" y="-22" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e43" value="Metrik evaluasi" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.566;exitY=0.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.215;entryY=0.911;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_D8" target="dfd1_p6">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="0" y="0" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="dfd1_e44" value="Rekap prediksi" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.446;exitY=0.000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.745;entryY=0.936;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="dfd1_D9" target="dfd1_p6">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="0" y="0" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

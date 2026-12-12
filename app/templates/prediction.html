@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Prediksi{% endblock %}
+{% block content %}
+<p class="eyebrow">MODE MAHASISWA</p><h1>Periksa prediksi Anda</h1>
+<p>Tidak perlu memasukkan bobot atau identitas. Hasil eksperimen bukan keputusan resmi pemberian beasiswa.</p>
+{% if error %}<p role="alert" class="alert alert-danger">{{ error }}</p>{% endif %}
+{% if result is not none %}
+<section class="panel mb-3" role="status"><span class="eyebrow">HASIL MODEL</span>
+<h2>{{ 'Layak' if result == 1 else 'Tidak layak' }}</h2><p>Label memperkirakan keluaran WP untuk konfigurasi penelitian ini.</p></section>
+{% endif %}
+{% if not available %}<p class="alert alert-info">Prediksi belum tersedia. Status model: {{ status }}.</p>{% endif %}
+<form method="post" class="panel narrow-left">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="model_run" value="{{ version or '' }}">
+  <fieldset {% if not available %}disabled{% endif %}><legend class="h5">Nilai kriteria</legend>
+    {% for s in specs %}
+      <label for="nilai-{{ s.code }}">{{ s.name }} <small>({{ s.code }})</small></label>
+      {% if s.scales and s.scales[0].type == 'category' %}
+        <select class="form-select" name="{{ s.code }}" id="nilai-{{ s.code }}" required>
+          <option value="">Pilih…</option>{% for rule in s.scales %}<option{% if request.form.get(s.code) == rule.value %} selected{% endif %}>{{ rule.value }}</option>{% endfor %}
+        </select>
+      {% else %}
+        <input class="form-control" name="{{ s.code }}" id="nilai-{{ s.code }}" inputmode="decimal"
+               value="{{ request.form.get(s.code, '') }}" required maxlength="160" aria-describedby="hint-{{ s.code }}">
+        <details id="hint-{{ s.code }}"><summary>Rentang yang diterima</summary><ul>
+          {% for rule in s.scales %}<li>{{ display_rule(rule) }}</li>{% else %}<li>Belum ada skala.</li>{% endfor %}
+        </ul></details>
+      {% endif %}
+    {% endfor %}
+    <button class="btn btn-primary mt-3" {% if not available %}disabled{% endif %}>Lihat prediksi</button>
+  </fieldset>
+</form>
+{% endblock %}

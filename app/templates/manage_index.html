@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block title %}Pengelolaan data{% endblock %}
+{% block content %}
+<h1>Pengelolaan data</h1>
+<p>Pilih data yang ingin Anda kelola.</p>
+<ul class="list-group">
+  {% for key, resource in resources.items() if resource.role == g.user.role %}
+    <li class="list-group-item"><a href="{{ url_for('manage.' ~ key) }}">{{ resource.label }}</a><p>{{ resource.help }}</p></li>
+  {% endfor %}
+</ul>
+{% endblock %}

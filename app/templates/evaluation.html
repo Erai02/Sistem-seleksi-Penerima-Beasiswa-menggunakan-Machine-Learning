@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block title %}Evaluasi model{% endblock %}{% block content %}
+<p class="eyebrow">MODEL / EVALUASI KELOMPOK</p><h1>Evaluasi model</h1>
+<p>Data uji mengukur seberapa baik model meniru label WP, bukan peluang lolos seleksi resmi. Urutan kelas: 0 tidak layak, 1 layak.</p>
+{% if not report %}<p role="status" class="alert alert-info">{{status}}. Tidak ada evaluasi model aktif yang dapat ditampilkan.</p>{% else %}
+<section class="panel mb-3"><h2>Model aktif: {{report.selected.model_name}}</h2><p>Pemilihan berdasarkan macro-F1 validasi silang dalam data latih split pertama, bukan akurasi uji. Seed: {{report.seed}}.</p></section>
+{% for s in report.splits %}<section class="panel mb-3"><h2>Split {{(100-100*s.test_size)|round|int}}:{{(100*s.test_size)|round|int}}</h2><p>{{s.n_train}} data latih · {{s.n_test}} data uji · median S latih {{'%.7f'|format(s.threshold)}}. Support latih (0, 1): {{s.train_support|join(', ')}}.</p>
+{% for name,m in s.models.items() %}<h3 class="h5">{{name}}</h3><p>Akurasi: {{'%.2f'|format(100*m.accuracy)}}% · Matriks kebingungan (baris aktual, kolom prediksi): {{m.confusion_matrix}}</p>
+<div class="table-responsive"><table class="table"><thead><tr><th>Kelas WP</th><th>Precision</th><th>Recall</th><th>F1</th><th>Support uji</th></tr></thead><tbody>{% for k,v in m.per_class.items() %}<tr><th>{{k}}</th><td>{{'%.3f'|format(v.precision)}}</td><td>{{'%.3f'|format(v.recall)}}</td><td>{{'%.3f'|format(v.f1)}}</td><td>{{v.support}}</td></tr>{% endfor %}</tbody></table></div>{% endfor %}</section>{% endfor %}
+<p>Metrik yang tidak terdefinisi dilaporkan sebagai nol. Nilai ambang dan ukuran uji dapat berbeda antar-split.</p>
+{% if validation %}<section class="panel"><h2>Pembanding narasumber</h2>
+<p>{{validation.n}} pasangan sah dari {{validation.matched}} kecocokan. {% if validation.n < 10 %}Validasi parsial: belum memenuhi minimum 10.{% endif %}</p>
+<p>WP: {{validation.wp}}/{{validation.n}} sesuai. Model tambahan: {{validation.ml}}/{{validation.n}} sesuai. Ini kesesuaian terhadap penilaian manusia, bukan akurasi uji terhadap label WP.</p>
+<table class="table"><caption>Matriks: baris keputusan narasumber (0, 1), kolom keluaran (0, 1).</caption><thead><tr><th>Pembanding</th><th>Kesesuaian</th><th>Manual 0 → (0, 1)</th><th>Manual 1 → (0, 1)</th></tr></thead><tbody>
+{% for key, label in [('wp','WP'),('ml','Model tambahan')] %}<tr><th scope="row">{{label}}</th><td>{{('%.2f'|format(100 * validation[key] / validation.n))|replace('.', ',')}}%</td>{% for row in validation[key ~ '_matrix'] %}<td>{{row|join(', ')}}</td>{% endfor %}</tr>{% endfor %}</tbody></table>
+<p>Kasus pembanding disisihkan sebelum pelatihan tambahan ({{validation.fit}} data latih dari {{validation.pool}} alternatif tersisa). Model tambahan tidak menggantikan model kelompok.</p></section>{% endif %}{% endif %}{% endblock %}

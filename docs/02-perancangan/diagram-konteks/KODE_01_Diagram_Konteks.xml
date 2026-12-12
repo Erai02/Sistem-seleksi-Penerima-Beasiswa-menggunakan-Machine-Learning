@@ -1,0 +1,64 @@
+<mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" page="1" pageWidth="1500" pageHeight="960" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="ctx_title" value="Diagram Konteks - SPK Seleksi Penerima Beasiswa Internal Fakultas" style="text;html=1;fontSize=22;fontStyle=1;align=center;" vertex="1" parent="1">
+      <mxGeometry x="300.0" y="910" width="900" height="36" as="geometry"/>
+    </mxCell>
+    <mxCell id="ctx_adm" value="Admin" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbe8fb;strokeColor=#1f4e8c;strokeWidth=2;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+      <mxGeometry x="85" y="157" width="170" height="66" as="geometry"/>
+    </mxCell>
+    <mxCell id="ctx_pnl" value="Penilai" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbe8fb;strokeColor=#1f4e8c;strokeWidth=2;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+      <mxGeometry x="85" y="737" width="170" height="66" as="geometry"/>
+    </mxCell>
+    <mxCell id="ctx_pmp" value="Pimpinan" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbe8fb;strokeColor=#1f4e8c;strokeWidth=2;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+      <mxGeometry x="1245" y="157" width="170" height="66" as="geometry"/>
+    </mxCell>
+    <mxCell id="ctx_mhs" value="Mahasiswa /&lt;br&gt;Pengguna" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dbe8fb;strokeColor=#1f4e8c;strokeWidth=2;fontStyle=1;fontSize=15;" vertex="1" parent="1">
+      <mxGeometry x="1245" y="737" width="170" height="66" as="geometry"/>
+    </mxCell>
+    <mxCell id="ctx_sys" value="&lt;b&gt;0&lt;/b&gt;&lt;hr&gt;Sistem Pendukung&lt;br&gt;Keputusan Seleksi&lt;br&gt;Penerima Beasiswa&lt;br&gt;(WP + Machine&lt;br&gt;Learning)" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#e3f4e1;strokeColor=#2e7d32;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="625" y="355" width="250" height="250" as="geometry"/>
+    </mxCell>
+    <mxCell id="ctx_e0" value="Data login&lt;br&gt;Data akun &amp; peran&lt;br&gt;Data kriteria, bobot &amp; skala&lt;br&gt;Aturan label &amp; parameter training" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=1.000;exitY=0.633;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.142;entryY=0.151;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="ctx_adm" target="ctx_sys">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="4" y="-89" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ctx_e1" value="Status login &amp; hak akses&lt;br&gt;Info akun &amp; peran&lt;br&gt;Info kriteria, bobot &amp; skala&lt;br&gt;Hasil evaluasi model" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.006;exitY=0.423;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.506;entryY=1.000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="ctx_sys" target="ctx_adm">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-70" y="48" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ctx_e2" value="Data login&lt;br&gt;Data mahasiswa&lt;br&gt;Data nilai penilaian&lt;br&gt;Perintah hitung WP" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=1.000;exitY=0.367;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.142;entryY=0.849;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="ctx_pnl" target="ctx_sys">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-4" y="72" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ctx_e3" value="Status login &amp; hak akses&lt;br&gt;Info mahasiswa &amp; penilaian&lt;br&gt;Hasil WP (S, V, ranking)" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.006;exitY=0.577;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.506;entryY=0.000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="ctx_sys" target="ctx_pnl">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-66" y="-39" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ctx_e4" value="Data login&lt;br&gt;Permintaan laporan" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.000;exitY=0.633;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.858;entryY=0.151;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="ctx_pmp" target="ctx_sys">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="-1" y="-51" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ctx_e5" value="Status login &amp; hak akses&lt;br&gt;Laporan ranking &amp; evaluasi" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.994;exitY=0.423;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.494;entryY=1.000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="ctx_sys" target="ctx_pmp">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="49" y="40" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ctx_e6" value="Nilai kriteria" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.000;exitY=0.367;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.858;entryY=0.849;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="ctx_mhs" target="ctx_sys">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="5" y="40" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+    <mxCell id="ctx_e7" value="Form kriteria &amp; skala&lt;br&gt;Label prediksi" style="endArrow=classic;html=1;rounded=0;strokeColor=#222222;strokeWidth=1.5;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.994;exitY=0.577;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.494;entryY=0.000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="ctx_sys" target="ctx_mhs">
+      <mxGeometry relative="1" as="geometry">
+        <mxPoint x="46" y="-34" as="offset"/>
+      </mxGeometry>
+    </mxCell>
+  </root>
+</mxGraphModel>

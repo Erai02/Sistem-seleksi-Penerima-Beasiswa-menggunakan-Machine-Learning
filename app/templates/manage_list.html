@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{{ resource.label }}{% endblock %}
+{% block content %}
+<nav aria-label="Lokasi"><a href="{{ url_for('manage.index') }}">Pengelolaan data</a> / {{ resource.label }}</nav>
+<h1>{{ resource.label }}</h1>
+<p>{{ resource.help }}</p>
+<p><a class="btn btn-primary" href="{{ url_for('manage.' ~ key ~ '_new') }}">Tambah {{ resource.label|lower }}</a></p>
+{% if rows %}
+<div class="table-responsive"><table class="table table-striped align-middle">
+  <thead><tr>{% for column in resource.columns %}<th scope="col">{{ column }}</th>{% endfor %}<th scope="col">Tindakan</th></tr></thead>
+  <tbody>{% for id, cells in rows %}<tr>
+    {% for value in cells %}<td>{{ value }}</td>{% endfor %}
+    <td><a href="{{ url_for('manage.' ~ key ~ '_edit', item_id=id) }}">Ubah</a> · <a href="{{ url_for('manage.' ~ key ~ '_delete', item_id=id) }}">Hapus</a></td>
+  </tr>{% endfor %}</tbody>
+</table></div>
+{% else %}
+<p role="status">Belum ada data.</p>
+{% endif %}
+{% endblock %}

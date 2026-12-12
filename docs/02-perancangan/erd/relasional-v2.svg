@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 810" width="900" height="810" role="img" aria-labelledby="t d"><title id="t">ERD fisik relasional v2</title><desc id="d">13 tabel; panah dari induk ke anak. Tiga tabel terakhir tidak mempunyai FK fisik.</desc><defs><marker id="end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#41756d"/></marker></defs><rect width="900" height="810" fill="white"/><g font-family="Segoe UI, Arial, sans-serif" fill="#173b37"><text x="15" y="28" font-weight="bold" font-size="24">Basis relasional v2</text><text x="15" y="52" font-size="16">Panah: satu induk → nol atau banyak anak. PK: kunci utama · UQ: unik · FK: kunci asing.</text>
+<path d="M280 115H312" fill="none" stroke="#41756d" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M615 115H583" fill="none" stroke="#41756d" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M745 178V204" fill="none" stroke="#41756d" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M280 388H312" fill="none" stroke="#41756d" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M580 388H612" fill="none" stroke="#41756d" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M145 448V478" fill="none" stroke="#41756d" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M280 533H312" fill="none" stroke="#41756d" stroke-width="2.5" marker-end="url(#end)"/>
+<path d="M580 533H612" fill="none" stroke="#41756d" stroke-width="2.5" marker-end="url(#end)"/>
+<g id="student"><rect x="15" y="66" width="265" height="112" rx="6" fill="#eff6f3" stroke="#71998e"/><rect x="15" y="66" width="265" height="34" rx="5" fill="#225952"/><text x="24" y="89" font-size="18" font-weight="bold" fill="white">student</text>
+<text x="24" y="122" font-size="16">id PK · code UQ</text>
+</g>
+<g id="assessment"><rect x="315" y="66" width="265" height="112" rx="6" fill="#eff6f3" stroke="#71998e"/><rect x="315" y="66" width="265" height="34" rx="5" fill="#225952"/><text x="324" y="89" font-size="18" font-weight="bold" fill="white">assessment</text>
+<text x="324" y="122" font-size="16">id PK · student_id FK</text>
+<text x="324" y="143" font-size="16">criterion_id FK · raw_value</text>
+<text x="324" y="164" font-size="16">UQ student_id + criterion_id</text>
+</g>
+<g id="criterion"><rect x="615" y="66" width="265" height="112" rx="6" fill="#eff6f3" stroke="#71998e"/><rect x="615" y="66" width="265" height="34" rx="5" fill="#225952"/><text x="624" y="89" font-size="18" font-weight="bold" fill="white">criterion</text>
+<text x="624" y="122" font-size="16">id PK · code UQ</text>
+<text x="624" y="143" font-size="16">name · weight · kind</text>
+</g>
+<g id="skala_penilaian"><rect x="615" y="207" width="265" height="112" rx="6" fill="#eff6f3" stroke="#71998e"/><rect x="615" y="207" width="265" height="34" rx="5" fill="#225952"/><text x="624" y="230" font-size="18" font-weight="bold" fill="white">skala_penilaian</text>
+<text x="624" y="263" font-size="16">id PK · criterion_id FK</text>
+<text x="624" y="284" font-size="16">predicate(*) · score</text>
+</g>
+<g id="konfigurasi_wp"><rect x="15" y="336" width="265" height="112" rx="6" fill="#eff6f3" stroke="#71998e"/><rect x="15" y="336" width="265" height="34" rx="5" fill="#225952"/><text x="24" y="359" font-size="18" font-weight="bold" fill="white">konfigurasi_wp</text>
+<text x="24" y="392" font-size="16">signature PK</text>
+</g>
+<g id="detail_bobot"><rect x="315" y="336" width="265" height="112" rx="6" fill="#eff6f3" stroke="#71998e"/><rect x="315" y="336" width="265" height="34" rx="5" fill="#225952"/><text x="324" y="359" font-size="18" font-weight="bold" fill="white">detail_bobot</text>
+<text x="324" y="392" font-size="16">PK signature FK + pos</text>
+<text x="324" y="413" font-size="16">code · name · weight · kind</text>
+<text x="324" y="434" font-size="16">UQ signature + code</text>
+</g>
+<g id="aturan_versi"><rect x="615" y="336" width="265" height="112" rx="6" fill="#eff6f3" stroke="#71998e"/><rect x="615" y="336" width="265" height="34" rx="5" fill="#225952"/><text x="624" y="359" font-size="18" font-weight="bold" fill="white">aturan_versi</text>
+<text x="624" y="392" font-size="16">PK signature + pos + seq</text>
+<text x="624" y="413" font-size="16">FK signature + pos</text>
+<text x="624" y="434" font-size="16">predicate(*) · score</text>
+</g>
+<g id="perhitungan_wp"><rect x="15" y="481" width="265" height="112" rx="6" fill="#eff6f3" stroke="#71998e"/><rect x="15" y="481" width="265" height="34" rx="5" fill="#225952"/><text x="24" y="504" font-size="18" font-weight="bold" fill="white">perhitungan_wp</text>
+<text x="24" y="537" font-size="16">id PK · signature FK</text>
+<text x="24" y="558" font-size="16">created_at · threshold · basis</text>
+<text x="24" y="579" font-size="16">model_run · has_matrix</text>
+</g>
+<g id="hasil_wp"><rect x="315" y="481" width="265" height="112" rx="6" fill="#eff6f3" stroke="#71998e"/><rect x="315" y="481" width="265" height="34" rx="5" fill="#225952"/><text x="324" y="504" font-size="18" font-weight="bold" fill="white">hasil_wp</text>
+<text x="324" y="537" font-size="16">PK run_id + code · FK run_id</text>
+<text x="324" y="558" font-size="16">pos · s · UQ run_id + pos</text>
+</g>
+<g id="detail_perhitungan_wp"><rect x="615" y="481" width="265" height="112" rx="6" fill="#eff6f3" stroke="#71998e"/><rect x="615" y="481" width="265" height="34" rx="5" fill="#225952"/><text x="624" y="504" font-size="18" font-weight="bold" fill="white">detail_perhitungan_wp</text>
+<text x="624" y="537" font-size="16">PK run_id + code + col</text>
+<text x="624" y="558" font-size="16">FK run_id + code · score</text>
+</g>
+<g id="user"><rect x="15" y="629" width="265" height="112" rx="6" fill="#eff6f3" stroke="#71998e"/><rect x="15" y="629" width="265" height="34" rx="5" fill="#225952"/><text x="24" y="652" font-size="18" font-weight="bold" fill="white">user</text>
+<text x="24" y="685" font-size="16">id PK · username UQ</text>
+<text x="24" y="706" font-size="16">password_hash · role</text>
+</g>
+<g id="parameter_seed"><rect x="315" y="629" width="265" height="112" rx="6" fill="#eff6f3" stroke="#71998e"/><rect x="315" y="629" width="265" height="34" rx="5" fill="#225952"/><text x="324" y="652" font-size="18" font-weight="bold" fill="white">parameter_seed</text>
+<text x="324" y="685" font-size="16">key PK</text>
+</g>
+<g id="prediction"><rect x="615" y="629" width="265" height="112" rx="6" fill="#eff6f3" stroke="#71998e"/><rect x="615" y="629" width="265" height="34" rx="5" fill="#225952"/><text x="624" y="652" font-size="18" font-weight="bold" fill="white">prediction</text>
+<text x="624" y="685" font-size="16">id PK · created_at</text>
+<text x="624" y="706" font-size="16">signature · label</text>
+</g>
+<text x="15" y="770" font-size="16">(*) Satu kategori atau batas bawah/atas, inklusivitas kiri/kanan dan syarat bulat; bukan kolom majemuk.</text><text x="15" y="795" font-size="16">V, peringkat dan label dihitung dari hasil historis. Model dan metrik adalah berkas, bukan FK tebakan.</text></g></svg>

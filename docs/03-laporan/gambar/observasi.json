@@ -1,0 +1,24 @@
+{
+  "browser": "158.0.8127.108",
+  "viewport_css_px": [
+    1080,
+    720
+  ],
+  "sumber": "Flask lokal; halaman publik, tanpa akun dan tanpa data yang diisikan",
+  "gambar": [
+    {
+      "gambar": "beranda.png",
+      "rute": "/",
+      "interaksi": "GET",
+      "judul": "Pahami penilaian sebelum mendaftar.",
+      "sha256": "4addbdf05d2dd120ddd466901bf90af6751a2c006c335c7e44e642663158c2e1"
+    },
+    {
+      "gambar": "prediksi.png",
+      "rute": "/prediksi",
+      "interaksi": "Klik tautan mode prediksi; tanpa submit",
+      "judul": "Periksa prediksi Anda",
+      "sha256": "085ee52e1d7b6e1efd99b296ba7798e47a4c431a851f9d4189c1ce54e20f1101"
+    }
+  ]
+}

@@ -1,9 +1,16 @@
-# Lembar kerja UAT
-Setiap anggota menulis dan menjalankan 2 skenario berbeda, sesuai fitur dan kebutuhan yang telah ditetapkan.
+# UAT 0088 — lembar penerimaan mahasiswa
 
-| ID | Anggota | Aktor | Prasyarat | Langkah uji | Hasil yang diharapkan | Hasil aktual | Status | Bukti |
-|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | |
-| | | | | | | | | |
+**Status: dua skenario dirancang, 0/2 eksekusi mahasiswa terverifikasi.** [Pemeriksaan teknis](../docs/04-individual/0088.md) tidak mengisi kolom hasil aktual. Mahasiswa meninjau dan menyesuaikan skenario sendiri; pastikan tidak menduplikasi skenario anggota lain. Keunikan lintas anggota belum bisa dipastikan.
 
-Catat tanggal dan versi aplikasi, hasil aktual setelah menjalankan uji. Diskusikan pula pengujian otorisasi, input tidak valid, perubahan bobot/kriteria, dan kompatibilitas model saat demo.
+## Prasyarat kedua skenario
+
+Gunakan hanya **`latihan-v2`**, data kontrol sintetis, dan akun latihan admin serta penilai. Jalankan dari root repo di PowerShell dengan `$env:RELATIONAL_SNAPSHOT='latihan-v2'` dan factory `app.relational_site`. Pastikan `RELATIONAL_DATABASE_URL` kosong untuk SQLite lokal atau menunjuk **hanya** ke basis latihan yang disetujui. Setelah lingkungan siap, `& .\.venv\Scripts\python.exe -m flask --app app.relational_site run`. Bila belum siap, berhenti dan ikuti [panduan instalasi latihan](../database/relasional-v2.md); jangan memakai snapshot `research` atau `research-v2`, menyalin responden, melatih model, atau menjalankan migrasi untuk demo.
+
+Mulai tiap skenario dengan konfigurasi C1–C5 dan dua alternatif kontrol lengkap dengan skor berbeda pada C4. Pakai akun sesuai peran. Simpan titik pemulihan DB latihan sebelum mulai. Catat versi aplikasi, peran, tanggal aktual dan waktu mulai/selesai di log terbatas; gunakan [panduan tangkapan layar](../docs/04-individual/panduan-bukti.md).
+
+| ID / tujuan | Langkah mahasiswa | Kriteria penerimaan (bukan hasil aktual) | Status mahasiswa |
+|---|---|---|---|
+| UAT-0088-01 · ubah bobot tanpa menimpa arsip | Penilai: di `/wp` pilih basis deskriptif dan simpan arsip awal. Admin: di `/manage/criteria` ubah C4 dari 5 ke 4 (jika baseline berbeda, catat dan gunakan nilai positif berbeda). Penilai: hitung lagi dengan basis dan alternatif yang sama, buka normalisasi pada kedua arsip. Periksa status model di dasbor atau `/prediksi`. | Bobot tersimpan; versi, eksponen dan perhitungan baru mengikuti bobot baru. Saat dibuka kembali, arsip lama tetap menampilkan parameter dan hasil semula. Peringkat tidak wajib berubah. Jika ada model cocok sebelum perubahan, prediksi setelahnya tidak memakai model lama. Jika sejak awal belum ada model, catat cabang usang **tidak diuji**, bukan lulus. | NOT STARTED — tidak ada hasil/bukti mahasiswa yang diverifikasi. |
+| UAT-0088-02 · tambah kriteria dan tolak nilai belum lengkap | Dari baseline latihan, admin menambah C6 benefit bobot 1 dan dua kategori kontrol berskor 1 dan 2 pada `/manage/scales`. Periksa C6 pada form. Penilai: catat jumlah arsip, coba WP sebelum mengisi C6; lalu isi satu nilai C6 sah untuk setiap alternatif di `/manage/assessments` dan hitung kembali. Ukur waktu sampai arsip lengkap tersedia. | Form mengikuti C6 tanpa ubah kode. Percobaan awal menampilkan penolakan data belum lengkap, tanpa arsip baru. Setelah lengkap, satu arsip baru memuat enam kriteria serta hasil untuk kedua kontrol. Catat apakah durasi aktual memenuhi target demo 10 menit. | NOT STARTED — tidak ada hasil/bukti mahasiswa yang diverifikasi. |
+
+**Setelah sesi:** tulis harapan vs hasil aktual per langkah. Catat status lulus/gagal/terhalang, penyimpangan, durasi dan rujukan bukti privat; jangan menaruh nilai kasus atau gambar di sini. Kembalikan **hanya** DB latihan ke titik awal. Bila satu syarat tak dapat diuji, pertahankan catatan itu; jangan menggantinya dengan hasil pytest. Anggota 2–4 perlu mendaftarkan dan menjalankan masing-masing dua skenario modulnya sendiri.

@@ -1,0 +1,530 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="lembar-1" name="Akses dan konfigurasi">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1510" pageHeight="932" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bar" value="" vertex="1" parent="1" style="html=0;whiteSpace=wrap;fillColor=#146C69;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="32" y="30" width="5" height="93" as="geometry" />
+        </mxCell>
+        <mxCell id="series" value="PERANCANGAN   /   SPK BEASISWA FAKULTAS" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=14;fontColor=#146C69;fontStyle=1;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="53" y="25" width="1300" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="num" value="02   /   1:4" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=14;fontColor=#475F70;fontStyle=1;align=right;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1356" y="25" width="120" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="DFD Level 1  /  Akses dan konfigurasi" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=31;fontColor=#173148;fontStyle=1;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="51" y="51" width="1424" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="Kotak biru: aktor   ·   Hijau: proses   ·   Kuning terbuka: simpanan logis   ·   ID yang berulang menunjuk objek yang sama." vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#475F70;fontStyle=0;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="53" y="96" width="1422" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="1.0    |    /login · /logout · /dashboard" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#146C69;fontStyle=1;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="40" y="152" width="1360" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="P1" value="1.0&#10;Autentikasi &amp;&#10;ringkasan dasbor" vertex="1" parent="1" style="rounded=1;arcSize=12;html=0;whiteSpace=wrap;fillColor=#E5F4F0;strokeColor=#146C69;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="682" y="194" width="218" height="335" as="geometry" />
+        </mxCell>
+        <mxCell id="A-1" value="Admin" vertex="1" parent="1" style="html=0;whiteSpace=wrap;fillColor=#EAF1F8;strokeColor=#234F74;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="30" y="220.83333333333334" width="175" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="A1i" edge="1" parent="1" source="A-1" target="P1" value="A1i · Kredensial, permintaan sesi / dasbor" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=1;exitY=0.27586206896551724;entryX=0;entryY=0.12786069651741297;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="A1o" edge="1" parent="1" source="P1" target="A-1" value="A1o · Status sesi dan ringkasan per peran" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.2054726368159205;entryX=1;entryY=0.7241379310344832;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="N-1" value="Penilai" vertex="1" parent="1" style="html=0;whiteSpace=wrap;fillColor=#EAF1F8;strokeColor=#234F74;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="30" y="332.5" width="175" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="N1i" edge="1" parent="1" source="N-1" target="P1" value="N1i · Kredensial, permintaan sesi / dasbor" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=1;exitY=0.27586206896551724;entryX=0;entryY=0.46119402985074626;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="N1o" edge="1" parent="1" source="P1" target="N-1" value="N1o · Status sesi dan ringkasan per peran" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5388059701492537;entryX=1;entryY=0.7241379310344828;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="P-1" value="Pimpinan" vertex="1" parent="1" style="html=0;whiteSpace=wrap;fillColor=#EAF1F8;strokeColor=#234F74;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="30" y="444.1666666666667" width="175" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="P1i" edge="1" parent="1" source="P-1" target="P1" value="P1i · Kredensial, permintaan sesi / dasbor" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=1;exitY=0.27586206896551724;entryX=0;entryY=0.7945273631840797;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="P1o" edge="1" parent="1" source="P1" target="P-1" value="P1o · Status sesi dan ringkasan per peran" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.8721393034825872;entryX=1;entryY=0.7241379310344828;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D1-1" value="D1  |  Akun &amp; peran" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="202.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P1-D1-0" edge="1" parent="1" source="D1-1" target="P1" value="Akun &amp; peran" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.1;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D2-1" value="D2  |  Parameter &amp; skala" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="269.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P1-D2-0" edge="1" parent="1" source="D2-1" target="P1" value="Parameter aktif" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.3;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D3-1" value="D3  |  Alternatif &amp; nilai" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="336.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P1-D3-0" edge="1" parent="1" source="D3-1" target="P1" value="Jumlah alternatif / nilai" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D4-1" value="D4  |  Arsip WP" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="403.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P1-D4-0" edge="1" parent="1" source="D4-1" target="P1" value="Jumlah run; arsip sesuai peran" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.7;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D5-1" value="D5  |  Model &amp; metrik" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="470.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P1-D5-0" edge="1" parent="1" source="D5-1" target="P1" value="Status &amp; versi model" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.9;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r2" value="2.0    |    /manage/{users,criteria,scales}" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#146C69;fontStyle=1;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="40" y="585" width="1360" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="P2" value="2.0&#10;Kelola akun &amp;&#10;parameter" vertex="1" parent="1" style="rounded=1;arcSize=12;html=0;whiteSpace=wrap;fillColor=#E5F4F0;strokeColor=#146C69;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="682" y="627" width="218" height="201" as="geometry" />
+        </mxCell>
+        <mxCell id="A-2" value="Admin" vertex="1" parent="1" style="html=0;whiteSpace=wrap;fillColor=#EAF1F8;strokeColor=#234F74;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="30" y="698.5" width="175" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="A2i" edge="1" parent="1" source="A-2" target="P2" value="A2i · Akun, peran, kriteria, bobot, jenis, skala" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=1;exitY=0.27586206896551724;entryX=0;entryY=0.43532338308457713;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="A2o" edge="1" parent="1" source="P2" target="A-2" value="A2o · Daftar, hasil perubahan atau penolakan" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5646766169154229;entryX=1;entryY=0.7241379310344828;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D1-2" value="D1  |  Akun &amp; peran" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="635.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P2-D1-0" edge="1" parent="1" source="D1-2" target="P2" value="Akun &amp; peran" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.28;entryX=1;entryY=0.11194029850746269;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="P2-D1-1" edge="1" parent="1" source="P2" target="D1-2" value="Perubahan akun / peran" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=1;exitY=0.22139303482587064;entryX=0;entryY=0.72;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D2-2" value="D2  |  Parameter &amp; skala" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="702.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P2-D2-0" edge="1" parent="1" source="D2-2" target="P2" value="Kriteria, bobot, skala" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.28;entryX=1;entryY=0.44527363184079605;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="P2-D2-1" edge="1" parent="1" source="P2" target="D2-2" value="Perubahan parameter" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=1;exitY=0.554726368159204;entryX=0;entryY=0.72;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D3-2" value="D3  |  Alternatif &amp; nilai" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="769.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P2-D3-0" edge="1" parent="1" source="D3-2" target="P2" value="Rujukan penilaian" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.8333333333333334;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="end" value="Penomoran menunjukkan fungsi, bukan urutan waktu. Rincian rute, arti data dan balancing: README DFD." vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=16;fontColor=#475F70;fontStyle=0;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="40" y="885" width="1420" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="lembar-2" name="Penilaian dan arsip WP">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1510" pageHeight="798" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bar" value="" vertex="1" parent="1" style="html=0;whiteSpace=wrap;fillColor=#146C69;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="32" y="30" width="5" height="93" as="geometry" />
+        </mxCell>
+        <mxCell id="series" value="PERANCANGAN   /   SPK BEASISWA FAKULTAS" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=14;fontColor=#146C69;fontStyle=1;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="53" y="25" width="1300" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="num" value="02   /   2:4" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=14;fontColor=#475F70;fontStyle=1;align=right;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1356" y="25" width="120" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="DFD Level 1  /  Penilaian dan arsip WP" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=31;fontColor=#173148;fontStyle=1;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="51" y="51" width="1424" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="Kotak biru: aktor   ·   Hijau: proses   ·   Kuning terbuka: simpanan logis   ·   ID yang berulang menunjuk objek yang sama." vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#475F70;fontStyle=0;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="53" y="96" width="1422" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="3.0    |    /manage · /import · /import/skor.&lt;fmt&gt;" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#146C69;fontStyle=1;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="40" y="152" width="1360" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="P3" value="3.0&#10;Kelola alternatif&#10;dan konversi nilai" vertex="1" parent="1" style="rounded=1;arcSize=12;html=0;whiteSpace=wrap;fillColor=#E5F4F0;strokeColor=#146C69;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="682" y="194" width="218" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="N-3" value="Penilai" vertex="1" parent="1" style="html=0;whiteSpace=wrap;fillColor=#EAF1F8;strokeColor=#234F74;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="30" y="232.0" width="175" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="N2i" edge="1" parent="1" source="N-3" target="P3" value="N2i · ID, izin, nilai manual / berkas; format unduhan" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=1;exitY=0.27586206896551724;entryX=0;entryY=0.40298507462686567;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="N2o" edge="1" parent="1" source="P3" target="N-3" value="N2o · Hasil entri / impor; skor aktif CSV atau XLSX" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5970149253731343;entryX=1;entryY=0.7241379310344828;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D2-3" value="D2  |  Parameter &amp; skala" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="202.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P3-D2-0" edge="1" parent="1" source="D2-3" target="P3" value="Parameter konversi" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.25;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D3-3" value="D3  |  Alternatif &amp; nilai" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="269.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P3-D3-0" edge="1" parent="1" source="D3-3" target="P3" value="Alternatif &amp; nilai" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.28;entryX=1;entryY=0.667910447761194;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="P3-D3-1" edge="1" parent="1" source="P3" target="D3-3" value="Alternatif &amp; penilaian valid" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=1;exitY=0.832089552238806;entryX=0;entryY=0.72;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r4" value="4.0    |    /wp · /wp/&lt;id&gt;/laporan.csv" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#146C69;fontStyle=1;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="40" y="384" width="1360" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="P4" value="4.0&#10;Hitung WP &amp;&#10;sajikan arsip" vertex="1" parent="1" style="rounded=1;arcSize=12;html=0;whiteSpace=wrap;fillColor=#E5F4F0;strokeColor=#146C69;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="682" y="426" width="218" height="268" as="geometry" />
+        </mxCell>
+        <mxCell id="N-4" value="Penilai" vertex="1" parent="1" style="html=0;whiteSpace=wrap;fillColor=#EAF1F8;strokeColor=#234F74;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="30" y="464.0" width="175" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="N3i" edge="1" parent="1" source="N-4" target="P4" value="N3i · Permintaan hitung, basis label atau ID run" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=1;exitY=0.27586206896551724;entryX=0;entryY=0.20149253731343283;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="N3o" edge="1" parent="1" source="P4" target="N-4" value="N3o · S, V, peringkat, matriks &amp; eksponen arsip" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.29850746268656714;entryX=1;entryY=0.7241379310344828;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="P-4" value="Pimpinan" vertex="1" parent="1" style="html=0;whiteSpace=wrap;fillColor=#EAF1F8;strokeColor=#234F74;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="30" y="598.0" width="175" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="P2i" edge="1" parent="1" source="P-4" target="P4" value="P2i · Pilihan arsip / permintaan CSV per run" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=1;exitY=0.27586206896551724;entryX=0;entryY=0.7014925373134329;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="P2o" edge="1" parent="1" source="P4" target="P-4" value="P2o · Rincian WP beku; CSV peringkat tersimpan" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.7985074626865671;entryX=1;entryY=0.7241379310344828;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D2-4" value="D2  |  Parameter &amp; skala" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="434.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P4-D2-0" edge="1" parent="1" source="D2-4" target="P4" value="Parameter aktif" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.125;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D3-4" value="D3  |  Alternatif &amp; nilai" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="501.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P4-D3-0" edge="1" parent="1" source="D3-4" target="P4" value="ID &amp; nilai untuk matriks" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.375;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D4-4" value="D4  |  Arsip WP" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="568.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P4-D4-0" edge="1" parent="1" source="D4-4" target="P4" value="Snapshot per run" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.28;entryX=1;entryY=0.5839552238805971;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="P4-D4-1" edge="1" parent="1" source="P4" target="D4-4" value="Matriks, parameter, hasil &amp; basis" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=1;exitY=0.6660447761194029;entryX=0;entryY=0.72;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D5-4" value="D5  |  Model &amp; metrik" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="635.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P4-D5-0" edge="1" parent="1" source="D5-4" target="P4" value="Ambang latih jika cocok" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.875;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="end" value="Penomoran menunjukkan fungsi, bukan urutan waktu. Rincian rute, arti data dan balancing: README DFD." vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=16;fontColor=#475F70;fontStyle=0;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="40" y="751" width="1420" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="lembar-3" name="Evaluasi dan prediksi">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1510" pageHeight="731" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bar" value="" vertex="1" parent="1" style="html=0;whiteSpace=wrap;fillColor=#146C69;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="32" y="30" width="5" height="93" as="geometry" />
+        </mxCell>
+        <mxCell id="series" value="PERANCANGAN   /   SPK BEASISWA FAKULTAS" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=14;fontColor=#146C69;fontStyle=1;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="53" y="25" width="1300" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="num" value="02   /   3:4" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=14;fontColor=#475F70;fontStyle=1;align=right;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1356" y="25" width="120" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="DFD Level 1  /  Evaluasi dan prediksi" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=31;fontColor=#173148;fontStyle=1;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="51" y="51" width="1424" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="Kotak biru: aktor   ·   Hijau: proses   ·   Kuning terbuka: simpanan logis   ·   ID yang berulang menunjuk objek yang sama." vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#475F70;fontStyle=0;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="53" y="96" width="1422" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" value="5.0    |    GET /evaluasi" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#146C69;fontStyle=1;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="40" y="152" width="1360" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="P5" value="5.0&#10;Sajikan evaluasi&#10;model kelompok" vertex="1" parent="1" style="rounded=1;arcSize=12;html=0;whiteSpace=wrap;fillColor=#E5F4F0;strokeColor=#146C69;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="682" y="194" width="218" height="134" as="geometry" />
+        </mxCell>
+        <mxCell id="A-5" value="Admin" vertex="1" parent="1" style="html=0;whiteSpace=wrap;fillColor=#EAF1F8;strokeColor=#234F74;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="30" y="198.5" width="175" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="A3i" edge="1" parent="1" source="A-5" target="P5" value="A3i · Permintaan evaluasi kelompok" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=1;exitY=0.27586206896551724;entryX=0;entryY=0.15298507462686567;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="A3o" edge="1" parent="1" source="P5" target="A-5" value="A3o · Metrik agregat &amp; matriks kebingungan / status" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.34701492537313433;entryX=1;entryY=0.7241379310344828;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="P-5" value="Pimpinan" vertex="1" parent="1" style="html=0;whiteSpace=wrap;fillColor=#EAF1F8;strokeColor=#234F74;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="30" y="265.5" width="175" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="P3i" edge="1" parent="1" source="P-5" target="P5" value="P3i · Permintaan evaluasi kelompok" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=1;exitY=0.27586206896551724;entryX=0;entryY=0.6529850746268657;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="P3o" edge="1" parent="1" source="P5" target="P-5" value="P3o · Metrik agregat &amp; matriks kebingungan / status" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.8470149253731343;entryX=1;entryY=0.7241379310344828;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D2-5" value="D2  |  Parameter &amp; skala" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="202.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P5-D2-0" edge="1" parent="1" source="D2-5" target="P5" value="Sidik parameter aktif" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.25;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D5-5" value="D5  |  Model &amp; metrik" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="269.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P5-D5-0" edge="1" parent="1" source="D5-5" target="P5" value="Model aktif &amp; metrik per split" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.75;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r6" value="6.0    |    / · /prediksi" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#146C69;fontStyle=1;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="40" y="384" width="1360" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="P6" value="6.0&#10;Informasikan &amp;&#10;prediksi kelayakan" vertex="1" parent="1" style="rounded=1;arcSize=12;html=0;whiteSpace=wrap;fillColor=#E5F4F0;strokeColor=#146C69;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="682" y="426" width="218" height="201" as="geometry" />
+        </mxCell>
+        <mxCell id="U-6" value="Mahasiswa / tamu" vertex="1" parent="1" style="html=0;whiteSpace=wrap;fillColor=#EAF1F8;strokeColor=#234F74;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="30" y="497.5" width="175" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="U1i" edge="1" parent="1" source="U-6" target="P6" value="U1i · Permintaan informasi; nilai kriteria tanpa bobot" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=1;exitY=0.27586206896551724;entryX=0;entryY=0.43532338308457713;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="U1o" edge="1" parent="1" source="P6" target="U-6" value="U1o · Info, formulir; label eksperimen atau status" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5646766169154229;entryX=1;entryY=0.7241379310344828;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D2-6" value="D2  |  Parameter &amp; skala" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="434.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P6-D2-0" edge="1" parent="1" source="D2-6" target="P6" value="Kriteria &amp; skala aktif" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.16666666666666666;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D5-6" value="D5  |  Model &amp; metrik" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="501.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P6-D5-0" edge="1" parent="1" source="D5-6" target="P6" value="Model, urutan fitur &amp; versi" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D6-6" value="D6  |  Jejak prediksi" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="568.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P6-D6-1" edge="1" parent="1" source="P6" target="D6-6" value="Label &amp; sidik parameter" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=1;exitY=0.8333333333333334;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="end" value="Penomoran menunjukkan fungsi, bukan urutan waktu. Rincian rute, arti data dan balancing: README DFD." vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=16;fontColor=#475F70;fontStyle=0;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="40" y="684" width="1420" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="lembar-4" name="Eksperimen lokal">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1510" pageHeight="798" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bar" value="" vertex="1" parent="1" style="html=0;whiteSpace=wrap;fillColor=#146C69;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=0;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="32" y="30" width="5" height="93" as="geometry" />
+        </mxCell>
+        <mxCell id="series" value="PERANCANGAN   /   SPK BEASISWA FAKULTAS" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=14;fontColor=#146C69;fontStyle=1;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="53" y="25" width="1300" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="num" value="02   /   4:4" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=14;fontColor=#475F70;fontStyle=1;align=right;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1356" y="25" width="120" height="27" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="DFD Level 1  /  Eksperimen lokal" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=31;fontColor=#173148;fontStyle=1;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="51" y="51" width="1424" height="43" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" value="Kotak biru: aktor   ·   Hijau: proses   ·   Kuning terbuka: simpanan logis   ·   ID yang berulang menunjuk objek yang sama." vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#475F70;fontStyle=0;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="53" y="96" width="1422" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r7" value="7.0    |    CLI · train" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#146C69;fontStyle=1;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="40" y="152" width="1360" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="P7" value="7.0&#10;Latih &amp; bandingkan&#10;dua model" vertex="1" parent="1" style="rounded=1;arcSize=12;html=0;whiteSpace=wrap;fillColor=#E5F4F0;strokeColor=#146C69;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="682" y="194" width="218" height="201" as="geometry" />
+        </mxCell>
+        <mxCell id="O-7" value="Operator lokal" vertex="1" parent="1" style="html=0;whiteSpace=wrap;fillColor=#EAF1F8;strokeColor=#234F74;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="30" y="265.5" width="175" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="O1i" edge="1" parent="1" source="O-7" target="P7" value="O1i · Seed, opsi eksperimen &amp; ID cadangan bila ada" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=1;exitY=0.27586206896551724;entryX=0;entryY=0.43532338308457713;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="O1o" edge="1" parent="1" source="P7" target="O-7" value="O1o · ID run dan lokasi ringkasan metrik" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5646766169154229;entryX=1;entryY=0.7241379310344828;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D2-7" value="D2  |  Parameter &amp; skala" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="202.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P7-D2-0" edge="1" parent="1" source="D2-7" target="P7" value="Parameter WP &amp; urutan fitur" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.16666666666666666;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D3-7" value="D3  |  Alternatif &amp; nilai" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="269.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P7-D3-0" edge="1" parent="1" source="D3-7" target="P7" value="ID &amp; nilai untuk skor fitur" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D5-7" value="D5  |  Model &amp; metrik" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="336.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P7-D5-1" edge="1" parent="1" source="P7" target="D5-7" value="Model, ambang &amp; metrik" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=1;exitY=0.8333333333333334;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="r8" value="8.0    |    CLI · validasi" vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#146C69;fontStyle=1;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="40" y="451" width="1360" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="P8" value="8.0&#10;Bandingkan hasil&#10;dengan narasumber" vertex="1" parent="1" style="rounded=1;arcSize=12;html=0;whiteSpace=wrap;fillColor=#E5F4F0;strokeColor=#146C69;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="682" y="493" width="218" height="201" as="geometry" />
+        </mxCell>
+        <mxCell id="O-8" value="Operator lokal" vertex="1" parent="1" style="html=0;whiteSpace=wrap;fillColor=#EAF1F8;strokeColor=#234F74;strokeWidth=2;fontFamily=Segoe UI;fontSize=18;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="30" y="564.5" width="175" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="O2i" edge="1" parent="1" source="O-8" target="P8" value="O2i · Pasangan ID dan label manual berizin" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=1;exitY=0.27586206896551724;entryX=0;entryY=0.43532338308457713;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="O2o" edge="1" parent="1" source="P8" target="O-8" value="O2o · Agregat manual–WP / manual–ML atau penolakan" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5646766169154229;entryX=1;entryY=0.7241379310344828;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D2-8" value="D2  |  Parameter &amp; skala" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="501.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P8-D2-0" edge="1" parent="1" source="D2-8" target="P8" value="Spesifikasi aktif" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.16666666666666666;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D3-8" value="D3  |  Alternatif &amp; nilai" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="568.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P8-D3-0" edge="1" parent="1" source="D3-8" target="P8" value="ID &amp; nilai untuk pasangan" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="D5-8" value="D5  |  Model &amp; metrik" vertex="1" parent="1" style="shape=partialRectangle;right=0;html=0;whiteSpace=wrap;fillColor=#FFF4D9;strokeColor=#926419;strokeWidth=2;fontFamily=Segoe UI;fontSize=17;fontColor=#173148;fontStyle=1;align=center;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="1240" y="635.5" width="241" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="P8-D5-0" edge="1" parent="1" source="D5-8" target="P8" value="Model, ambang, jejak kohor" style="strokeColor=#69818C;strokeWidth=2;endArrow=block;endFill=1;startArrow=none;exitX=0;exitY=0.5;entryX=1;entryY=0.8333333333333334;exitPerimeter=0;entryPerimeter=0;html=0;fontFamily=Segoe UI;fontColor=#173148;fontSize=16;labelBackgroundColor=#ffffff;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="0" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="end" value="Penomoran menunjukkan fungsi, bukan urutan waktu. Rincian rute, arti data dan balancing: README DFD." vertex="1" parent="1" style="text;html=0;whiteSpace=wrap;fillColor=none;strokeColor=none;strokeWidth=2;fontFamily=Segoe UI;fontSize=16;fontColor=#475F70;fontStyle=0;align=left;verticalAlign=middle;spacing=0;">
+          <mxGeometry x="40" y="751" width="1420" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

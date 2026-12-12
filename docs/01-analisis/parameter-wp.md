@@ -1,13 +1,16 @@
-# Parameter kelompok — acuan kerja
-Bobot terbaru dan persetujuan skala dilaporkan oleh ketua. Bukan bobot atau aturan resmi Bank Indonesia. Justifikasi bobot dan persetujuan dosen masih diperlukan. Skala adalah rancangan yang dikonfirmasi narasumber; jenis benefit/cost adalah keputusan metodologis tim yang perlu didokumentasikan.
+# Parameter WP kelompok
 
-| Kode | Kriteria | Bobot awal | Jenis | Skala |
+Konfigurasi awal kelompok menggunakan bobot terakhir dan skala yang menurut ketua telah dikonfirmasi narasumber. Alasan di bawah adalah parafrasa, bukan kutipan. Angka menunjukkan prioritas relatif dalam eksperimen, bukan hasil estimasi statistik, bobot individual menurut NIM, atau ketentuan resmi BI.
+
+| Kode | Kriteria | Bobot | Jenis | Alasan pemilihan dan arah penilaian |
 |---|---|---:|---|---|
-| C1 | IPK | 4 | Benefit | 1–5 |
-| C2 | Penghasilan orang tua per bulan | 3 | Cost | 1–5 |
-| C3 | Jumlah tanggungan keluarga | 3 | Benefit | 1–5 |
-| C4 | Prestasi | 5 | Benefit | 1–5 |
-| C5 | Keaktifan organisasi | 4 | Benefit | 1–5 |
+| C1 | IPK | 4 | Benefit | IPK menjadi indikator kemampuan akademik dan tanggung jawab mahasiswa dalam studi. IPK yang lebih tinggi menaikkan skor. |
+| C2 | Penghasilan orang tua per bulan | 3 | Cost | Penghasilan menggambarkan kemampuan keluarga membiayai pendidikan. Dengan nilai lain tetap, penghasilan lebih rendah mendapat prioritas lebih tinggi. |
+| C3 | Jumlah tanggungan keluarga | 3 | Benefit | Lebih banyak tanggungan, termasuk responden, menggambarkan lebih besarnya beban ekonomi keluarga. |
+| C4 | Prestasi | 5 | Benefit | Capaian akademik maupun nonakademik menunjukkan potensi dan hasil yang telah dicapai. Tingkat prestasi menentukan skornya; kriteria ini mendapat bobot terbesar. |
+| C5 | Keaktifan organisasi | 4 | Benefit | Peran dalam organisasi memberi kesempatan menunjukkan kepemimpinan, komunikasi, kerja sama, dan kontribusi sosial. Skala membedakan tingkat keterlibatan. |
+
+Jumlah bobot positif adalah 19. Eksponen WP dalam urutan C1–C5: `(4/19, −3/19, 3/19, 5/19, 4/19)`. Normalisasikan bobot positif terlebih dahulu, lalu terapkan tanda cost hanya pada C2. Dengan empat kriteria lain tetap, kenaikan skor C2 tidak boleh menaikkan S.
 
 ## Skala konversi
 | C1 — IPK | Nilai |
@@ -53,7 +56,9 @@ Bobot terbaru dan persetujuan skala dilaporkan oleh ketua. Bukan bobot atau atur
 
 C4 menggabungkan jurusan/fakultas dan universitas pada nilai 2. C2 tidak dibalik: nilai penghasilan tinggi diberi skor tinggi lalu eksponen cost negatif dalam WP. Semua nilai hasil konversi positif.
 
-## Hal yang harus dikonfirmasi
-- Alasan narasumber untuk C1, C2, C3, C4, C5 (catat jawaban asli, jangan mengarang).
-- Motivation letter disebut wajib sebagai dokumen; usulan tidak menjadi fitur WP karena form tidak mengumpulkannya. Konfirmasi keputusan tim/dosen dan nyatakan keterbatasan.
-- Aturan label: lihat `aturan-label.md`. Tidak ada batas/kuota resmi yang diketahui.
+## Asal parameter dan pemeriksaan masukan
+
+- Wawancara awal memuat usulan berbeda; tabel menggunakan jawaban tambahan terbaru dan konfirmasi yang dilaporkan ketua. Tidak ada klaim bahwa lima angka ini adalah hasil kalibrasi panitia. [Konteks dan batas bukti](konteks-proyek.md).
+- Kuesioner kosong meminta IPK dengan titik desimal, penghasilan dalam rupiah per bulan tanpa pemisah, serta tanggungan berupa bilangan bulat **termasuk responden**. Instrumen memberi satuan dan pilihan C4/C5; batas interval C1–C3 berasal dari skala terkonfirmasi, bukan pilihan dalam formulir. IPK 3,50 adalah awal skor 4, bukan batas gugur.
+- Konversi harus cocok dengan tepat satu aturan. Tanggungan nol tidak valid menurut instrumen. Untuk penghasilan tinggi, verifikasi satuan dan kemungkinan salah ketik; jangan otomatis membagi nominal atau menghapus nilai hanya karena tinggi. Simpan jawaban asli secara terbatas dan catat alasan koreksi atau eksklusi.
+- Definisi awal dapat diperiksa di [`seed_parameters`](../../app/store.py). Setelah perubahan kriteria, bobot, jenis atau skala, simpan riwayat perhitungan lama; hitung WP baru dan latih kembali model sebelum memakai prediksi dengan konfigurasi baru. Sidik parameter bukan identitas dataset.

@@ -1,18 +1,17 @@
-# Aturan label — BELUM FINAL
-Narasumber tidak dapat memberikan ambang kelayakan yang pasti. Tim perlu menentukan dan membenarkan aturan eksperimen serta meminta persetujuan dosen.
+# Aturan label eksperimen kelompok
 
-Pilihan: kuota (jika diketahui), ambang nilai tetap yang memiliki dasar, atau median skor WP (usulan diskusi untuk eksperimen kelas relatif seimbang). Median tidak membuktikan kelayakan nyata dan tidak selalu membagi kelas sama banyak jika terdapat skor identik.
+**Kelas 1 (layak menurut WP) jika `S ≥ T`; kelas 0 (tidak layak menurut WP) jika `S < T`.** `T` adalah median skor S **data latih pada split yang bersangkutan**. Angka 1 adalah kode kelas, bukan ambang tetap untuk S. Narasumber tidak memberikan ambang resmi; aturan ini mendefinisikan target eksperimen, bukan kuota atau batas penerimaan BI.
 
-## Catatan konsep untuk tim
-- Vektor V adalah skor relatif terhadap himpunan alternatif. Denominator berubah ketika alternatif berubah. Jangan membandingkan V dari dua kelompok yang dinormalisasi secara terpisah dengan ambang yang sama.
-- Untuk eksperimen dengan median, diskusikan penggunaan S (urutan sama dengan V untuk himpunan tetap) dan ambang dari data latih, atau V dengan denominator referensi tetap. Terapkan aturan yang sama pada data uji tanpa menghitung ulang ambang menggunakan data uji. Catat jika label eksperimen antar split berubah. Alternatif lain adalah menetapkan aturan ambang independen yang tetap sebelum pembagian data.
-- Label harus berasal dari WP, bukan jawaban pernah menerima beasiswa. Input ML hanya C1–C5, bukan S/V/ranking/label. Jangan gunakan hasil prediksi sebagai keputusan beasiswa resmi.
-- Perbandingan terhadap keputusan manual narasumber minimal 10 data dilakukan tanpa memperlihatkan hasil WP/ML terlebih dahulu, jika memungkinkan.
+## Menetapkan dan memakai ambang
 
-## Catatan keputusan (isi setelah rapat nyata)
-- Aturan final:
-- Satuan skor dan referensi:
-- Perlakuan skor seri:
-- Alasan dan keterbatasan:
-- Persetujuan dosen/narasumber bila diperlukan:
-- Tanggal dan penanggung jawab:
+1. Tetapkan versi [parameter](parameter-wp.md) dan urutan fitur. Konversi tiap nilai mentah menjadi skor positif. Untuk alternatif *i*, `Sᵢ = ∏ⱼ xᵢⱼ^pⱼ`, dengan `pⱼ` bobot ternormalisasi bertanda. S bergantung pada nilai alternatif dan parameter, bukan pada jumlah alternatif lain.
+2. Bagi **ID alternatif valid** menjadi latih dan uji untuk rasio 70:30; ulangi untuk 80:20. Tetapkan seed dan simpan pembagian secara lokal agar kedua model memakai baris yang sama. Jangan membentuk kelas atau menstratifikasi pembagian awal memakai median seluruh dataset.
+3. Pada tiap split, urutkan S latih. Gunakan nilai tengah (rata-rata dua nilai tengah untuk jumlah genap). Bekukan `T` itu untuk memberi label **baik data latih maupun data uji** kedua model. Gunakan S sebelum pembulatan tampilan. Semua skor tepat pada median masuk kelas 1; jangan memecah seri untuk memaksakan rasio kelas.
+4. Latih `MLPClassifier` dan `DecisionTreeClassifier` dengan **fitur skor C1–C5 saja**. Jangan masukkan ID, bobot, S, V, peringkat, label, status pernah menerima beasiswa, atau penilaian narasumber ke fitur. Pelajari transformasi fitur dan pilih model hanya pada bagian latih. Laporkan metrik pada bagian uji yang disisihkan, terpisah per model dan split.
+5. Catat ambang, seed, ukuran dan jumlah tiap kelas pada latih/uji, urutan fitur, parameter serta model yang dipakai. Untuk prediksi publik gunakan model kelompok yang cocok dengan parameter aktif. Di halaman WP, bedakan **pembanding model** (`median_model_latih`: ambang tersimpan, label kosong bila tidak tersedia) dari **deskriptif** (`median_seluruh_alternatif`: median S semua alternatif pada saat run dihitung). Dasar, ambang dan matriks skor dibekukan bersama hasil; membuka kembali arsip tidak mengubah ambangnya. Opsi deskriptif tidak dipakai melabeli data uji ML, tidak mengubah model publik dan bukan median pengunjung. Lihat [handler WP](../../app/views.py) dan [tampilan arsip](../../app/templates/wp.html).
+
+## Alasan dan batas interpretasi
+
+Dalam satu himpunan, `Vᵢ = Sᵢ / Σₖ Sₖ` mempunyai urutan yang sama dengan S. Bila alternatif lain ditambahkan, V dapat berubah walaupun S alternatif lama tetap. Karena itu satuan ambang adalah S, bukan V atau peringkat. Median latih memberi rujukan saat kuota tidak diketahui tanpa memakai distribusi uji. Median dua split dapat berbeda; satu alternatif pun dapat memperoleh label berbeda. Skor seri dapat membuat kelas tidak seimbang. Jika data latih hanya memuat satu kelas, jangan menyajikan perbandingan dua kelas seolah bermakna; telusuri distribusinya tanpa mengubah label uji.
+
+**Dua pertanyaan evaluasi yang berbeda:** (1) Pada data uji, seberapa sering prediksi ML meniru label WP? (2) Pada sedikitnya sepuluh ID yang berizin dan terpasang benar, seberapa sering label WP serta prediksi ML masing-masing sesuai dengan penilaian manual narasumber? Pertanyaan kedua memerlukan penilaian independen; catat bila narasumber telah melihat keluaran sistem atau bila ada irisan dengan data eksperimen. Gunakan ambang model yang sama, jangan menyetel ulang dengan sepuluh penilaian itu. Untuk keduanya, kesesuaian tidak mengukur peluang lolos seleksi resmi. Lihat [definisi metrik](../03-laporan/referensi.md).

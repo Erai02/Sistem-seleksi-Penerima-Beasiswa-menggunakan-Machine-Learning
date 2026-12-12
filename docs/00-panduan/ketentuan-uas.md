@@ -1,5 +1,5 @@
 # Ringkasan ketentuan dosen
-Sumber: `Project-Sistem Informasi-new.pdf`, halaman 1–3. Simpan PDF asli secara terpisah atau di repo privat hanya jika diizinkan dosen. Ringkasan tidak menggantikan soal asli.
+Sumber: `Project-Sistem Informasi-new.pdf`, halaman 1–3. Simpan PDF asli secara terpisah atau di repo privat hanya jika diizinkan dosen. Ringkasan tidak menggantikan soal asli. Bagian kebijakan AI di bawah merekam naskah awal. Untuk perubahan terbaru yang dilaporkan ketua, lihat [penggunaan AI](penggunaan-ai.md).
 
 ## Kelompok
 - 3–4 mahasiswa; objek unik antarkelompok; objek artikel acuan tidak boleh digunakan ulang.

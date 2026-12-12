@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Dasbor{% endblock %}
+{% block content %}
+<p class="eyebrow">RUANG KERJA / {{ g.user.role|upper }}</p><h1>Dasbor seleksi</h1>
+<div class="metrics">{% for name,n in counts %}<div class="panel"><span>{{ name }}</span><strong>{{ n }}</strong></div>{% endfor %}</div>
+<p class="mt-2">Alternatif valid: {{valid_count}} (semua nilai cocok dengan skala aktif).</p>
+<section class="panel my-3"><h2>Alat kerja</h2><div class="actions">
+  {% if g.user.role in ('admin','penilai') %}<a class="btn btn-outline-primary" href="{{ url_for('manage.index') }}">Manajemen data</a>{% endif %}
+  {% if g.user.role == 'penilai' %}<a class="btn btn-outline-primary" href="{{ url_for('intake.import_file') }}">Impor dan unduh skor</a>{% endif %}
+  {% if g.user.role in ('penilai','pimpinan') %}<a class="btn btn-outline-primary" href="{{ url_for('web.wp') }}">Riwayat dan peringkat</a>{% endif %}
+</div></section>
+<section class="panel my-3"><h2>Status model</h2>{% if g.user.role in ('admin','pimpinan') %}<a href="{{url_for('web.evaluation')}}">Lihat evaluasi empat eksperimen kelompok</a>{% endif %}<p>{{ model }}{% if version %} · versi <code>{{ version[:12] }}</code>{% endif %}</p>
+<p>Perubahan parameter memerlukan pemeriksaan ulang sebelum model bisa digunakan.</p></section>
+{% if g.user.role in ('penilai', 'pimpinan') %}<section class="panel"><h2>Peringkat terakhir yang disimpan</h2>
+{% if last %}<p><a href="{{ url_for('web.wp', run=last.id) }}">Arsip #{{ last.id }}</a> · {{ last.created_at.strftime('%Y-%m-%d %H:%M UTC') }} · {% if last.signature != current %}parameter historis{% else %}parameter sesuai konfigurasi saat ini{% endif %}.</p>
+{% if not last.has_results %}<p>Arsip ini tidak memuat hasil WP; distribusi tidak tersedia.</p>{% else %}
+<p>Distribusi label arsip: Layak {{last.payload.rows|selectattr('label','equalto',1)|list|length}} · Tidak layak {{last.payload.rows|selectattr('label','equalto',0)|list|length}} · Belum berlabel: {{last.payload.rows|selectattr('label','none')|list|length}}.</p>
+<ul class="list-unstyled">{% for row in last.payload.rows[:3] %}<li>Peringkat {{ row.rank }} · {{ row.code }} · V {{ '%.5f'|format(row.v) }}</li>{% endfor %}</ul>{% endif %}
+{% else %}<p>Belum ada perhitungan yang disimpan.</p>{% endif %}</section>{% endif %}
+{% endblock %}

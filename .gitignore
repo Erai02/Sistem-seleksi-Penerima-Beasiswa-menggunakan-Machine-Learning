@@ -1,7 +1,6 @@
 # Rahasia dan kredensial
 .env
 .env.*
-!.env.example
 *.pem
 *.key
 
@@ -30,5 +29,50 @@ logs/
 Thumbs.db
 ~$*
 
-# Arsip distribusi lengkap
-/UAS_SI_Beasiswa_Lengkap.zip
+# Pencegahan untuk berkas baru; yang tracked tetap ada di indeks dan histori.
+/private/
+/data/raw/
+/data/interim/
+/data/processed/
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.kdbx
+*.log
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.sql.gz
+*.sql.bak
+*.dump
+*.bak
+*.joblib
+*.pkl
+
+# Baris individu tetap terbatas meski berkas dipindah/diubah namanya.
+# Fixture sintetis tidak otomatis lolos hanya karena nama atau lokasinya.
+*.[cC][sS][vV]
+*.[tT][sS][vV]
+*.xlsx
+*.xls
+*.xlsm
+*.ods
+*.parquet
+
+# Arsip, ekspor dan salinan sementara, bukan bahan kolaborasi.
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+/exports/
+/outputs/
+/artifacts/
+/backups/
+/snapshots/
+/submissions/

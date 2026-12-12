@@ -1,12 +1,5 @@
-# Batasan AI dan contoh prompt pembelajaran
+# Penggunaan AI dan atribusi
 
-Soal UAS membolehkan AI untuk memahami konsep, mencari bug, memperbaiki bahasa. Setiap penggunaan dicatat dalam lampiran. AI tidak boleh membuat data, perhitungan manual, jurnal kerja, atau jawaban refleksi. Jangan meminta AI menyelesaikan diagram/kode/laporan sebagai pengganti kerja sendiri; fokuskan bantuan pada pemahaman dan perbaikan yang diperbolehkan.
+PDF soal asli menetapkan batas bantuan pada penjelasan konsep, debugging, dan perbaikan bahasa. Menurut konfirmasi terbaru ketua, dosen melonggarkan batas tersebut untuk pengerjaan langsung karena tenggat. Tidak ada tanggal, kutipan langsung, atau bukti persetujuan yang dilampirkan di sini; PDF asli tetap utuh.
 
-Contoh prompt (unggah README, konteks proyek, parameter WP dan soal asli jika perlu; jangan sertakan data pribadi):
-- "Jelaskan perbedaan diagram konteks, DFD Level 1, dan use case. Apa yang perlu saya cek sendiri? Jangan buatkan diagram final."
-- "Jelaskan 3NF dan cara memeriksa rancangan ERD saya. Bantu saya memahami anomali tanpa membuatkan ERD final."
-- "Jelaskan cara kerja WP, termasuk benefit/cost, normalisasi bobot, dan vektor S/V. Jangan hitung tugas manual saya."
-- "Kode yang saya tulis mengalami bug berikut. Jelaskan penyebab dan cara saya memperbaikinya."
-- "Perbaiki tata bahasa paragraf yang saya tulis tanpa menambah fakta atau hasil penelitian."
-
-Template deklarasi tersedia di `docs/03-laporan/deklarasi-ai.md`.
+Aplikasi dan dokumentasi dapat dikerjakan dengan bantuan agen. Nyatakan bagian yang dibantu melalui [deklarasi](../03-laporan/deklarasi-ai.md); bedakan kode yang tersedia, hasil uji otomatis, pekerjaan yang mahasiswa jalankan, dan penilaian independen narasumber. Jangan menyalin data mentah ke lampiran publik. Jangan mengatribusikan hasil agen sebagai pekerjaan individual tanpa menjelaskan bantuannya. Tanggal, tanda tangan, hitungan tulisan tangan, jawaban refleksi, jurnal dan riwayat Git tidak dibuat oleh agen.
