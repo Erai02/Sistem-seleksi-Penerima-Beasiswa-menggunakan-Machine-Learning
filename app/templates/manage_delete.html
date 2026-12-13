@@ -1,9 +1,11 @@
 {% extends 'base.html' %}
 {% block title %}Hapus · {{ resource.label }}{% endblock %}
 {% block content %}
-<h1>Hapus {{ resource.label|lower }}?</h1>
+<nav aria-label="Lokasi" class="crumb"><a href="{{ url_for('manage.index') }}">Pengelolaan data</a> / <a href="{{ url_for('manage.' ~ key) }}">{{ resource.label }}</a> / Hapus</nav>
+<section class="panel narrow-left">
+<h1 class="h3">Hapus {{ resource.label|lower }}?</h1>
 {% if error %}<p class="alert alert-danger" role="alert">{{ error }}</p>{% endif %}
-<dl>{% for value in details %}<dt>{{ resource.columns[loop.index0] }}</dt><dd>{{ value }}</dd>{% endfor %}</dl>
+<dl class="facts">{% for value in details %}<dt>{{ resource.columns[loop.index0] }}</dt><dd>{{ value }}</dd>{% endfor %}</dl>
 {% if key == 'students' %}<p>Semua penilaian alternatif ini akan ikut dihapus. Hasil WP yang sudah disimpan tidak berubah.</p>
 {% elif key == 'criteria' %}<p>Semua skala untuk kriteria ini akan ikut dihapus. Kriteria yang sudah dinilai tidak boleh dihapus.</p>
 {% elif key == 'assessments' %}<p>Matriks akan ditolak sampai nilai yang hilang dilengkapi kembali.</p>
@@ -13,4 +15,5 @@
   <button class="btn btn-danger" type="submit">Ya, hapus</button>
   <a class="btn btn-outline-secondary" href="{{ url_for('manage.' ~ key) }}">Batal</a>
 </form>
+</section>
 {% endblock %}

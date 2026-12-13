@@ -19,11 +19,11 @@
   <label class="form-check-label" for="{{ name }}">{{ label }}</label></div>
 {% endmacro %}
 {% block content %}
-<nav aria-label="Lokasi"><a href="{{ url_for('manage.' ~ key) }}">{{ resource.label }}</a> / {{ verb }}</nav>
+<nav aria-label="Lokasi" class="crumb"><a href="{{ url_for('manage.index') }}">Pengelolaan data</a> / <a href="{{ url_for('manage.' ~ key) }}">{{ resource.label }}</a> / {{ verb }}</nav>
 <h1>{{ verb }} {{ resource.label|lower }}</h1>
-<p>{{ resource.help }}</p>
+<p class="lead-text">{{ resource.help }}</p>
 {% if error %}<p class="alert alert-danger" role="alert">{{ error }}</p>{% endif %}
-<form method="post">
+<form method="post" class="panel narrow-left">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   {% if key == 'students' %}
     {{ field('code', 'Kode alternatif anonim', 64) }}
@@ -32,7 +32,7 @@
     {{ field('code', 'Kode kriteria', 64) }}{{ field('name', 'Nama kriteria', 120) }}
     {{ field('weight', 'Bobot awal', 40, true, 'number', 'any') }}
     {{ select('kind', 'Jenis kriteria', [('benefit','Manfaat (benefit)'), ('cost','Biaya (cost)')]) }}
-    <p>Kriteria baru perlu skala dan penilaian untuk setiap alternatif sebelum WP dihitung.</p>
+    <p class="small-note">Bobot berupa angka positif (misalnya 1–5 dari narasumber). Kriteria baru perlu skala dan penilaian untuk setiap alternatif sebelum WP dihitung.</p>
   {% elif key in ('scales', 'assessments') %}
     {% if key == 'assessments' %}
       {{ select('student_id', 'Alternatif', student_choices, action == 'edit') }}
