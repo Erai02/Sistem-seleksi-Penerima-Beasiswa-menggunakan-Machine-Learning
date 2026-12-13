@@ -1,2 +1,3 @@
 *.bat text eol=crlf
 *.cmd text eol=crlf
+ml/*_mlp.json text eol=lf

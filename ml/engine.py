@@ -158,7 +158,7 @@ def _metrics(actual, predicted):
     from sklearn.metrics import precision_recall_fscore_support
     result = agreement(actual, predicted)
     precision, recall, f1, support = precision_recall_fscore_support(
-        actual, predicted, labels=[0, 1], zero_division=0)
+        actual, predicted, labels=[0, 1], average=None, zero_division=0)
     result['per_class'] = {str(k): {'precision': float(precision[k]), 'recall': float(recall[k]),
         'f1': float(f1[k]), 'support': int(support[k])} for k in (0, 1)}
     result['accuracy'] = result['percent'] / 100

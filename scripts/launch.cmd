@@ -10,22 +10,22 @@ if "%mode%"=="research" echo Membuka website penelitian. Biarkan jendela ini ter
 if "%mode%"=="demo" echo Membuka website latihan. Biarkan jendela ini terbuka.
 if "%mode%"=="setup" echo Memeriksa instalasi...
 if "%mode%"=="tests" echo Menjalankan pengujian...
-py -3.13 -I -B -c "pass" >nul 2>&1
-if not errorlevel 1 goto py313
+py -3.15 -I -B -c "pass" >nul 2>&1
+if not errorlevel 1 goto py315
 python -I -B -c "import sys;sys.exit(sys.version_info[:2] < (3,10))" >nul 2>&1
 if not errorlevel 1 goto python
 where uv.exe >nul 2>&1
 if errorlevel 1 goto missing
-uv run --offline --no-project --no-config --no-python-downloads --python 3.13 python -I -B "%helper%" "%mode%"
+uv run --offline --no-project --no-config --no-python-downloads --python 3.15 python -I -B "%helper%" "%mode%"
 goto done
-:py313
-py -3.13 -I -B "%helper%" "%mode%"
+:py315
+py -3.15 -I -B "%helper%" "%mode%"
 goto done
 :python
 python -I -B "%helper%" "%mode%"
 goto done
 :missing
-echo Pasang Python Install Manager dari python.org, lalu jalankan pymanager install 3.13.15
+echo Pasang Python Install Manager dari python.org, lalu jalankan pymanager install 3.15.3
 set "rc=2"
 goto finish
 :done

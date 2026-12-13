@@ -79,21 +79,18 @@ def create_app(*, working_db=None, local_accounts=False, individual_enabled=Fals
 
     # Desktop research: one verified in-memory model; never unpickle from a
     # mutable path at request time. Account and prediction writes go to the copy.
-    from io import BytesIO
-    import joblib
     from sqlalchemy.engine import URL
-    from scripts.portabilitas_riset import PINS, SIGNATURE, group
+    from scripts.portabilitas_riset import PINS, SIGNATURE, desktop_group
     from .research_summary import matching_json_bytes
     from .store import db, signature
     if baseline_bytes is None or overlay_bytes is None or active_run is None:
         raise ValueError('Salinan kerja wajib memakai snapshot final terverifikasi.')
     if matching_json_bytes(baseline_bytes, PINS['summary']) is None:
         raise ValueError('Baseline berbeda dari snapshot penelitian yang disetujui.')
-    run, files = group(directory, PINS)
+    run, files, model = desktop_group(directory)
     if run != active_run:
         raise ValueError('Penunjuk model berubah saat pemeriksaan. Mulai ulang.')
     model_folder = Path('models', run)
-    model = joblib.load(BytesIO(files[model_folder/'model.joblib']))
     if (model.get('cohort'), model.get('run_id'), model.get('parameter_signature')) != ('kelompok', run, SIGNATURE):
         raise ValueError('Model bukan model kelompok yang disetujui.')
     config.update(SQLALCHEMY_DATABASE_URI=URL.create('sqlite', database=str(working_db)),

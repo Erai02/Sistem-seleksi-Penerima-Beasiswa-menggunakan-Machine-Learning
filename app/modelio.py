@@ -61,6 +61,17 @@ def compatible_bundle(run, scope):
             return None
         bundle = frozen[1]
     else:
-        bundle = joblib.load(location() / run / 'model.joblib')
+        directory = location() / run
+        path = directory / 'model.joblib'
+        if current_app.config.get('DESKTOP_DEMO') and scope == 'kelompok':
+            from importlib.metadata import version
+            report = json.loads((directory / 'metrics.json').read_bytes())
+            if report['versions']['sklearn'] != version('scikit-learn'):
+                from ml.frozen_mlp import legacy_demo
+                bundle = legacy_demo(path, run)
+            else:
+                bundle = joblib.load(path)
+        else:
+            bundle = joblib.load(path)
     return bundle if (bundle.get('cohort') == scope and bundle.get('run_id') == run
                       and bundle.get('parameter_signature') == signature()) else None

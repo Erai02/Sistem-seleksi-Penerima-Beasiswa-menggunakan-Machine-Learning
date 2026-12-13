@@ -42,7 +42,7 @@ def test_runtime_rejects_foreign_environment_before_execution(tmp_path):
     foreign = tmp_path / 'foreign'; foreign.mkdir()
     marker = state / 'runtime-v1.json'
     marker.write_text('["../foreign"]')
-    assert r.existing_runtime(state, ROOT / 'requirements-win-py313.lock') is None
+    assert r.existing_runtime(state, ROOT / 'requirements-win-py315.lock') is None
     assert foreign.exists()
 
 

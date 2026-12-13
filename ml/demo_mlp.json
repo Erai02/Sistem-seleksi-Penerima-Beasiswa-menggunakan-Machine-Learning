@@ -1,0 +1,401 @@
+{
+  "cohort": "kelompok",
+  "features": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5"
+  ],
+  "model_name": "MLPClassifier",
+  "parameter_signature": "21316c1cbbe12ecd4887a4cc102015b9c85b74e906238c5cc54a8f9b30d4b818",
+  "params": {
+    "bias": [
+      [
+        1.5756322358848793,
+        0.6625495991044256,
+        -0.6184067815378722,
+        -0.30320184740431216,
+        0.14220817249214066,
+        1.6655760400676716,
+        0.8597307913881609,
+        0.2934417110266598,
+        -0.22534934270825727,
+        -0.43459738516628826,
+        -0.2811477502540051,
+        1.6253713404010532
+      ],
+      [
+        0.44461791700355763
+      ]
+    ],
+    "mean": [
+      3.0454545454545454,
+      3.25,
+      2.909090909090909,
+      3.022727272727273,
+      2.1363636363636362
+    ],
+    "scale": [
+      1.313471206981808,
+      1.3837531308989792,
+      1.2398346997259873,
+      1.7253278524231577,
+      0.7859825666268446
+    ],
+    "weights": [
+      [
+        [
+          0.9135042341240498,
+          0.29355721845862487,
+          0.0002290918378845081,
+          0.0009567240637844008,
+          -0.044624994714945736,
+          -0.6960211157615623,
+          -0.20570578942038986,
+          0.16190646379122395,
+          -0.006969899901156042,
+          0.44779927722137114,
+          -0.0029832632903947684,
+          -0.6967263399324337
+        ],
+        [
+          -0.8407551592367287,
+          -0.26807275363563515,
+          0.00011463481486062548,
+          0.0025318169770555876,
+          0.03125449306590279,
+          0.6372016178938573,
+          0.1967549140491256,
+          -0.1381083553157068,
+          -0.0021097295570047868,
+          -0.3623677998372325,
+          0.003709972124268703,
+          0.6056843852626611
+        ],
+        [
+          0.6024288898771315,
+          0.19705801685655422,
+          -0.00151894824529358,
+          0.001205591624083225,
+          -0.008369405527733869,
+          -0.4546538527131044,
+          -0.14719897006474228,
+          0.11303010142785097,
+          0.007048167798327889,
+          -0.36709374099601916,
+          0.0009381057212959906,
+          -0.4637837219716796
+        ],
+        [
+          1.5244766627334256,
+          0.4872194572774477,
+          -5.7587785332389224e-05,
+          -0.0006189311058593253,
+          -0.05156112310812401,
+          -1.1367274517140564,
+          -0.3597080227353231,
+          0.2789518164761802,
+          -0.010423166468190139,
+          0.10521323145693451,
+          -0.00048206319519806243,
+          -1.1581197893626427
+        ],
+        [
+          1.1190066552715396,
+          0.3641684310947327,
+          0.001883659321000863,
+          -0.0034280050713912462,
+          -0.049957331426153134,
+          -0.83008574567373,
+          -0.2623183995300316,
+          0.20728009029692596,
+          0.011292743623234047,
+          0.9289279005379075,
+          0.003563125176477134,
+          -0.8512112147588552
+        ]
+      ],
+      [
+        [
+          2.371760554693929
+        ],
+        [
+          0.7544259497865545
+        ],
+        [
+          0.0010350696719661628
+        ],
+        [
+          0.0019215994388395604
+        ],
+        [
+          -0.09217970547546796
+        ],
+        [
+          -1.767988752446868
+        ],
+        [
+          -0.5469263197133507
+        ],
+        [
+          0.4074792619618659
+        ],
+        [
+          -0.016544510473504668
+        ],
+        [
+          1.1495905033869982
+        ],
+        [
+          0.0005946688394603746
+        ],
+        [
+          -1.7770367973944672
+        ]
+      ]
+    ]
+  },
+  "rule": "median_train_S",
+  "seed": 88,
+  "source_sha256": "e0197b70793b48fbe35583aa9f63158f9149f113d0d1e7627fc055aaba7b8a2f",
+  "specs": [
+    {
+      "code": "C1",
+      "kind": "benefit",
+      "name": "IPK",
+      "scales": [
+        {
+          "integer": false,
+          "max": 3,
+          "max_inclusive": false,
+          "min": 0,
+          "min_inclusive": true,
+          "score": 1,
+          "type": "range"
+        },
+        {
+          "integer": false,
+          "max": 3.25,
+          "max_inclusive": false,
+          "min": 3,
+          "min_inclusive": true,
+          "score": 2,
+          "type": "range"
+        },
+        {
+          "integer": false,
+          "max": 3.5,
+          "max_inclusive": false,
+          "min": 3.25,
+          "min_inclusive": true,
+          "score": 3,
+          "type": "range"
+        },
+        {
+          "integer": false,
+          "max": 3.75,
+          "max_inclusive": false,
+          "min": 3.5,
+          "min_inclusive": true,
+          "score": 4,
+          "type": "range"
+        },
+        {
+          "integer": false,
+          "max": 4,
+          "max_inclusive": true,
+          "min": 3.75,
+          "min_inclusive": true,
+          "score": 5,
+          "type": "range"
+        }
+      ],
+      "weight": 4.0
+    },
+    {
+      "code": "C2",
+      "kind": "cost",
+      "name": "Penghasilan orang tua per bulan",
+      "scales": [
+        {
+          "integer": false,
+          "max": 1000000,
+          "max_inclusive": true,
+          "min": 0,
+          "min_inclusive": true,
+          "score": 1,
+          "type": "range"
+        },
+        {
+          "integer": false,
+          "max": 2000000,
+          "max_inclusive": true,
+          "min": 1000000,
+          "min_inclusive": false,
+          "score": 2,
+          "type": "range"
+        },
+        {
+          "integer": false,
+          "max": 3000000,
+          "max_inclusive": true,
+          "min": 2000000,
+          "min_inclusive": false,
+          "score": 3,
+          "type": "range"
+        },
+        {
+          "integer": false,
+          "max": 5000000,
+          "max_inclusive": true,
+          "min": 3000000,
+          "min_inclusive": false,
+          "score": 4,
+          "type": "range"
+        },
+        {
+          "integer": false,
+          "max": null,
+          "max_inclusive": false,
+          "min": 5000000,
+          "min_inclusive": false,
+          "score": 5,
+          "type": "range"
+        }
+      ],
+      "weight": 3.0
+    },
+    {
+      "code": "C3",
+      "kind": "benefit",
+      "name": "Jumlah tanggungan keluarga",
+      "scales": [
+        {
+          "integer": true,
+          "max": 1,
+          "max_inclusive": true,
+          "min": 1,
+          "min_inclusive": true,
+          "score": 1,
+          "type": "range"
+        },
+        {
+          "integer": true,
+          "max": 2,
+          "max_inclusive": true,
+          "min": 2,
+          "min_inclusive": true,
+          "score": 2,
+          "type": "range"
+        },
+        {
+          "integer": true,
+          "max": 3,
+          "max_inclusive": true,
+          "min": 3,
+          "min_inclusive": true,
+          "score": 3,
+          "type": "range"
+        },
+        {
+          "integer": true,
+          "max": 4,
+          "max_inclusive": true,
+          "min": 4,
+          "min_inclusive": true,
+          "score": 4,
+          "type": "range"
+        },
+        {
+          "integer": true,
+          "max": null,
+          "max_inclusive": false,
+          "min": 5,
+          "min_inclusive": true,
+          "score": 5,
+          "type": "range"
+        }
+      ],
+      "weight": 3.0
+    },
+    {
+      "code": "C4",
+      "kind": "benefit",
+      "name": "Prestasi",
+      "scales": [
+        {
+          "score": 1,
+          "type": "category",
+          "value": "Tidak ada"
+        },
+        {
+          "score": 2,
+          "type": "category",
+          "value": "Tingkat Jurusan/Fakultas"
+        },
+        {
+          "score": 2,
+          "type": "category",
+          "value": "Tingkat Universitas"
+        },
+        {
+          "score": 3,
+          "type": "category",
+          "value": "Tingkat Regional/Provinsi"
+        },
+        {
+          "score": 4,
+          "type": "category",
+          "value": "Tingkat Nasional"
+        },
+        {
+          "score": 5,
+          "type": "category",
+          "value": "Tingkat Internasional"
+        }
+      ],
+      "weight": 5.0
+    },
+    {
+      "code": "C5",
+      "kind": "benefit",
+      "name": "Keaktifan organisasi",
+      "scales": [
+        {
+          "score": 1,
+          "type": "category",
+          "value": "Tidak mengikuti organisasi"
+        },
+        {
+          "score": 2,
+          "type": "category",
+          "value": "Anggota pasif"
+        },
+        {
+          "score": 3,
+          "type": "category",
+          "value": "Anggota aktif"
+        },
+        {
+          "score": 4,
+          "type": "category",
+          "value": "Pengurus / Koordinator Divisi"
+        },
+        {
+          "score": 5,
+          "type": "category",
+          "value": "Pengurus Inti (Ketua / Wakil / Sekretaris / Bendahara)"
+        }
+      ],
+      "weight": 4.0
+    }
+  ],
+  "test_size": 0.3,
+  "threshold": 1.7501413017030285,
+  "versions": {
+    "numpy": "2.5.5",
+    "python": "3.13.15",
+    "sklearn": "1.8.0"
+  }
+}

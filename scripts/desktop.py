@@ -110,7 +110,7 @@ def demo_at(dest):
     from app import create_app
     individual = local(dest / 'individual')
     individual.mkdir(mode=0o700, exist_ok=True)
-    return create_app(dict(SCHEMA_RELATIONAL=True, LOCAL_ACCOUNT_MODE=True,
+    return create_app(dict(SCHEMA_RELATIONAL=True, LOCAL_ACCOUNT_MODE=True, DESKTOP_DEMO=True,
         INDIVIDUAL_ENABLED=True, INDIVIDUAL_DIR=str(individual),
         SQLALCHEMY_DATABASE_URI='sqlite:///' + database_path(dest).as_posix(),
         SQLALCHEMY_ENGINE_OPTIONS={'hide_parameters': True}, MODEL_DIR=str(local(dest / 'models'))))
@@ -210,7 +210,7 @@ FINAL_SUMMARY_SHA256 = '8116a08317900210b8d9a088a5c8638b32e6a3c08e43903655277bdb
 def check_research():
     """Read-only preflight; setup never creates/open a research DB or unpickles."""
     from app.research_summary import matching_json_bytes, final_summary_for
-    from scripts.portabilitas_riset import group, PINS, verified
+    from scripts.portabilitas_riset import desktop_group, PINS, verified
     source = local(ROOT / 'instance/research-v2')
     overlay = local(ROOT / 'instance/validasi-berikut')
     if not source.exists() and not overlay.exists():
@@ -218,7 +218,7 @@ def check_research():
     source_db_bytes(source / 'web.sqlite3')
     if not local(source / 'migration.json').is_file():
         raise ValueError('Penanda migrasi tidak tersedia.')
-    run, _ = group(source, PINS)
+    run, _, _ = desktop_group(source)
     baseline = verified(source / 'summary.json', 'summary', PINS)
     summary = local(overlay / 'summary.json').read_bytes()
     provenance = local(overlay / 'provenance.json').read_bytes()

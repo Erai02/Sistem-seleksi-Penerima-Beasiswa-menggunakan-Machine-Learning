@@ -14,7 +14,7 @@ if __name__ == '__main__':
     sys.path.insert(0, str(ROOT))  # -I -B: import only from this installation
 from scripts.desktop import local, state_for
 
-LOCK = ROOT / 'requirements-win-py313.lock'
+LOCK = ROOT / 'requirements-win-py315.lock'
 
 
 def quiet(args, **kwargs):
@@ -27,15 +27,14 @@ def locked_python(exe, lock):
     check = """import sys, importlib.metadata as m
 from pathlib import Path
 folder = Path(sys.argv[1])
-assert sys.version_info[:2] == (3, 13) and Path(sys.prefix) == folder and sys.prefix != sys.base_prefix
-if sys.argv[3] == '3.13.15':
- assert sys.version_info[:3] == (3, 13, 15)
+assert sys.version_info[:2] == (3, 15) and sys.version_info[:3] >= (3, 15, 3)
+assert sys.version_info.releaselevel == 'final' and sys.maxsize > 2**32
+assert Path(sys.prefix) == folder and sys.prefix != sys.base_prefix
 for line in Path(sys.argv[2]).read_text('ascii').splitlines():
  if line and not line.startswith('#'):
   name, version = line.split('=='); assert m.version(name) == version
 """
-    import platform
-    quiet([exe, '-I', '-B', '-c', check, exe.parents[1], lock, platform.python_version()], cwd=exe.parents[1])
+    quiet([exe, '-I', '-B', '-c', check, exe.parents[1], lock], cwd=exe.parents[1])
     return exe
 
 
@@ -57,27 +56,39 @@ def existing_runtime(state, lock):
         return None
 
 
-def new_runtime(state, lock):
-    # Pick the interpreter before allocating a new folder. A project may have
-    # been set up for demo with another 3.13 patch before receiving the model.
-    python = sys.executable if sys.version_info[:2] == (3, 13) else None
-    uv = shutil.which('uv')
-    if uv and sys.version_info[:3] != (3, 13, 15):
-        for version in ('3.13.15', '3.13'):
-            try:
-                python = quiet([uv, 'python', 'find', '--system', '--no-config',
-                                '--no-python-downloads', version], cwd=state)
-                break
-            except subprocess.CalledProcessError:
-                continue
-    if not python and shutil.which('py'):
+def find_python(state):
+    # Prefer an existing 64-bit stable interpreter. Never replace global Python.
+    check = ('import sys; v=sys.version_info; '
+             'assert v[:2]==(3,15) and v[:3]>=(3,15,3) and v.releaselevel=="final" and sys.maxsize>2**32; '
+             'print(sys.executable)')
+    private = local(state / 'python-3.15.3' / 'python.exe')
+    candidates = [[sys.executable]]
+    if private.is_file():
+        candidates.append([private])
+    if shutil.which('py'):
+        candidates.append(['py', '-3.15'])
+    if shutil.which('uv'):
+        candidates.append(['uv', 'run', '--offline', '--no-project', '--no-config',
+                           '--no-python-downloads', '--python', '3.15', 'python'])
+    for command in candidates:
         try:
-            python = quiet(['py', '-3.13', '-I', '-B', '-c', 'import sys; print(sys.executable)'], cwd=state)
-        except subprocess.CalledProcessError:
+            return quiet([*command, '-I', '-B', '-c', check], cwd=state)
+        except (OSError, subprocess.CalledProcessError):
+            continue
+    manager = shutil.which('pymanager')
+    if manager and not private.parent.exists():
+        print('Menyiapkan Python 3.15.3 khusus proyek lewat Python Install Manager...', flush=True)
+        try:
+            quiet([manager, 'install', '--target', private.parent, '3.15.3'], cwd=state)
+            return quiet([private, '-I', '-B', '-c', check], cwd=state)
+        except (OSError, subprocess.CalledProcessError):
             pass
-    if not python:
-        raise RuntimeError('Pasang Python Install Manager dari python.org, jalankan pymanager install 3.13.15, lalu buka kembali launcher.')
+    raise RuntimeError('Pasang Python 3.15.3 64-bit dari python.org atau gunakan pymanager install 3.15.3.')
 
+
+def new_runtime(state, lock):
+    python = find_python(state)
+    uv = shutil.which('uv')
     base = state / ('venv-' + uuid4().hex)
     base.mkdir(mode=0o700)
     exe = base / 'Scripts/python.exe'
@@ -103,8 +114,8 @@ def new_runtime(state, lock):
 
 
 def test_tree(project, dest):
-    patterns = ('*.bat', 'requirements-win-py313.lock', 'app/*.py', 'app/templates/**/*.html',
-                'app/static/**/*.css', 'app/static/**/*.js', 'ml/*.py', 'scripts/*.py', 'scripts/launch.cmd',
+    patterns = ('*.bat', 'requirements-win-py315.lock', 'app/*.py', 'app/templates/**/*.html',
+                'app/static/**/*.css', 'app/static/**/*.js', 'ml/*.py', 'ml/group_mlp.json', 'ml/demo_mlp.json', 'scripts/*.py', 'scripts/launch.cmd',
                 'scripts/laporan/*.py', 'tests/test_*.py', 'database/*.py',
                 'database/integrasi_v1.sql', 'database/tests/test_*.py')
     for pattern in patterns:
@@ -140,8 +151,9 @@ def main(mode):
     state = state_for(ROOT)
     python = existing_runtime(state, LOCK)
     if python is None:
-        print('Menyiapkan lingkungan lokal dan paket dari requirements-win-py313.lock. Tunggu hingga selesai.', flush=True)
+        print('Menyiapkan lingkungan lokal dan paket dari requirements-win-py315.lock. Tunggu hingga selesai.', flush=True)
         python = new_runtime(state, LOCK)
+    print('Lingkungan proyek:', quiet([python, '-I', '-B', '--version']), flush=True)
     if mode == 'tests':
         return run_tests(python, state)
     return subprocess.run([python, '-I', '-B', ROOT / 'scripts/desktop.py', mode], cwd=state).returncode
@@ -160,7 +172,7 @@ if __name__ == '__main__':
         raise SystemExit(2)
     except subprocess.CalledProcessError as error:
         step = 'instalasi paket' if 'install' in error.cmd else 'pemeriksaan Python dan versi paket'
-        print(f'Gagal pada tahap {step}. Periksa Python 3.13, koneksi PyPI dan requirements-win-py313.lock.')
+        print(f'Gagal pada tahap {step}. Periksa Python 3.15.3, koneksi PyPI dan requirements-win-py315.lock.')
         raise SystemExit(2)
     except OSError as error:
         print(f'Gagal mengakses {error.filename or "folder instalasi"}. {error.strerror}')

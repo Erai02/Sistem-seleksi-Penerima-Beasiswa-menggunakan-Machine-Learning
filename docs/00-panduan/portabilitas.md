@@ -4,7 +4,7 @@
 
 ### Memilih mode dan menjaga akun
 
-Gunakan launcher pada Windows dan drive lokal. `SETUP.bat` menyiapkan lingkungan Python 3.13 terpisah di `%LOCALAPPDATA%\BeasiswaDesktop` untuk lokasi proyek tersebut; paket mengikuti `requirements-win-py313.lock`. Sediakan akses ke sumber paket tepercaya atau cache yang lengkap. Jangan pindah/hapus folder keadaan lokal untuk mengatasi masalah login. Memindahkan folder proyek berarti instalasi desktop yang berbeda. Jika launcher menyatakan snapshot tidak lengkap/tidak cocok, konfirmasikan sumber dengan pemilik. Jangan mengganti atau melatih ulang model kelompok.
+Gunakan launcher pada Windows dan drive lokal. `SETUP.bat` menyiapkan lingkungan Python 3.15.3 x64 terpisah di `%LOCALAPPDATA%\BeasiswaDesktop` untuk lokasi proyek tersebut; paket mengikuti `requirements-win-py315.lock`. Sediakan akses ke sumber paket tepercaya atau cache yang lengkap. Jangan pindah/hapus folder keadaan lokal untuk mengatasi masalah login. Memindahkan folder proyek berarti instalasi desktop yang berbeda. Jika launcher menyatakan snapshot tidak lengkap/tidak cocok, konfirmasikan sumber dengan pemilik. Jangan mengganti atau melatih ulang model kelompok.
 
 Pada instalasi riset baru, salinan kerja mewarisi akun snapshot. Halaman setup hanya dapat membuat Admin ketika tidak ada Admin. Jangan menggunakan atau menebak sandi orang lain. Admin lokal dapat membuat akun lewat **Kelola pengguna**; bila akses Admin asli tidak tersedia, mintalah pemilik yang berwenang menangani akses. Untuk mengetes setup dari nol, pilih demo. Sandi lokal 1–128 karakter boleh angka/huruf/simbol, tidak boleh kosong atau spasi saja; konfirmasi harus sama. Gunakan sandi unik yang kuat meskipun di lokal, khususnya untuk data nyata. Mode nonlokal tetap memerlukan minimal 12 karakter.
 
@@ -24,7 +24,7 @@ Demo sintetis mengaktifkan menu secara lokal. Pada riset, izin pemilik dataset d
 
 ## 1. Launcher anggota: setup, demo dan website
 
-Pada Windows, buka salinan proyek tepercaya pada drive lokal. Jalankan `SETUP.bat` satu kali; launcher menyiapkan lingkungan Python 3.13 terpisah di `%LOCALAPPDATA%\BeasiswaDesktop` dan memeriksa kesesuaian snapshot yang tersedia. Jika setup gagal atau sumber tidak cocok, berhenti dan hubungi pemilik—jangan pindah/hapus penyimpanan, mengganti snapshot, atau mengganti model. Setelah berhasil:
+Pada Windows, buka salinan proyek tepercaya pada drive lokal. Jalankan `SETUP.bat` satu kali; launcher menyiapkan lingkungan Python 3.15.3 x64 terpisah di `%LOCALAPPDATA%\BeasiswaDesktop` dan memeriksa kesesuaian snapshot yang tersedia. Jika setup gagal atau sumber tidak cocok, berhenti dan hubungi pemilik—jangan pindah/hapus penyimpanan, mengganti snapshot, atau mengganti model. Setelah berhasil:
 
 - `RUN_DEMO.bat`: latihan terpisah dengan fixture sintetis; gunakan untuk eksplorasi dan UAT. Data demo bukan bukti eksperimen penelitian.
 - `RUN_WEBSITE.bat`: situs lokal penelitian hanya jika pemilik dataset mengizinkan penggunaan dataset pada instalasi itu. Aplikasi membuka browser melalui loopback; bukan situs publik.

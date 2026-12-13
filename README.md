@@ -4,14 +4,16 @@ Aplikasi web lokal untuk menilai alternatif dengan Weighted Product (WP) dan mem
 
 ## Menjalankan di Windows
 
-Gunakan Windows 64-bit dengan Python 3.13.15 untuk model riset saat ini. Jika perlu, pasang Python Install Manager dari python.org dan jalankan `pymanager install 3.13.15`. Simpan proyek di drive lokal. Saat pertama dijalankan atau ketika versi paket berubah, peluncur menyiapkan lingkungan sesuai `requirements-win-py313.lock`. Siapkan koneksi ke PyPI atau cache paket lengkap.
+Gunakan Windows x64 dan [Python 3.15.3](https://www.python.org/downloads/windows/) atau rilis stabil 3.15.x yang lebih baru. Jika Python lama masih aktif dan Python Install Manager tersedia, peluncur dapat menyiapkan 3.15.3 khusus proyek. Untuk instalasi manual, jalankan `pymanager install 3.15.3`. Simpan proyek di drive lokal. Saat pertama dijalankan atau ketika versi paket berubah, peluncur menyiapkan lingkungan sesuai `requirements-win-py315.lock`. Siapkan koneksi ke PyPI atau cache paket lengkap.
 
 | Tujuan | Klik dua kali | Alternatif dari terminal di folder proyek |
 |---|---|---|
-| Latihan dan buat admin pertama | `RUN_DEMO.bat` | `py -3.13 -m scripts.desktop_runtime demo` |
-| Penelitian dengan akun dari pengelola | `RUN_WEBSITE.bat` | `py -3.13 -m scripts.desktop_runtime research` |
-| Periksa instalasi dan kecocokan riset | `SETUP.bat` | `py -3.13 -m scripts.desktop_runtime setup` |
-| Jalankan tes otomatis | `RUN_TESTS.bat` | `py -3.13 -m scripts.desktop_runtime tests` |
+| Latihan dan buat admin pertama | `RUN_DEMO.bat` | `py -3.15 -m scripts.desktop_runtime demo` |
+| Penelitian dengan akun dari pengelola | `RUN_WEBSITE.bat` | `py -3.15 -m scripts.desktop_runtime research` |
+| Periksa instalasi dan kecocokan riset | `SETUP.bat` | `py -3.15 -m scripts.desktop_runtime setup` |
+| Jalankan tes otomatis | `RUN_TESTS.bat` | `py -3.15 -m scripts.desktop_runtime tests` |
+
+**Pembaruan Python.** Setelah menarik pembaruan, buka `SETUP.bat` lalu `RUN_WEBSITE.bat`. Lingkungan paket lama tersimpan terpisah. Data akun tetap berada di lokasi yang sama. Model penelitian dilatih di Python 3.13.15. Aplikasi 3.15 memeriksa berkas asli dan memakai parameter dari `ml/group_mlp.json`. Versi yang tercatat di laporan tetap menunjukkan lingkungan pelatihan asli.
 
 **Masuk ke website.** Biarkan terminal terbuka. Gunakan alamat yang tercetak pada sesi tersebut, termasuk nomor port. Jika memakai `localhost` dengan port yang sama, browser diarahkan ke `127.0.0.1`. Akun latihan dan penelitian terpisah. Halaman login menyebut mode aktif. Setelah server dimulai ulang, masuk lagi dari alamat baru. Hentikan server dengan Ctrl+C sebelum menarik pembaruan Git.
 

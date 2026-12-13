@@ -54,25 +54,39 @@ def verified(path, key, pins):
     return data
 
 
-def group(source, pins=None):
-    if pins is None:
-        pins = MINIMAL_PINS
+def _verified_group(source, pins):
     pointer = verified(source / 'models/active', 'active', pins)
     run = checked_id(pointer.decode('ascii').strip())
     parent = source / 'models' / run
     metrics = verified(parent / 'metrics.json', 'metrics', pins)
     report = json.loads(metrics)
-    versions = {'python': platform.python_version(), 'sklearn': version('scikit-learn'), 'numpy': version('numpy')}
     if report['scope'] != 'kelompok':
         raise ValueError('Model riset harus berasal dari eksperimen kelompok.')
+    return run, {Path('models/active'): pointer, Path('models', run, 'metrics.json'): metrics,
+                 Path('models', run, 'model.joblib'): verified(parent / 'model.joblib', 'model', pins)}
+
+
+def group(source, pins=None):
+    """Only the original runtime may deserialize an archived joblib."""
+    run, files = _verified_group(source, MINIMAL_PINS if pins is None else pins)
+    report = json.loads(files[Path('models', run, 'metrics.json')])
+    versions = {'python': platform.python_version(), 'sklearn': version('scikit-learn'), 'numpy': version('numpy')}
     if report['versions'] != versions:
         expected = report['versions']
         if expected.get('python') != versions['python']:
             raise ValueError(f"Model memerlukan Python {expected.get('python')}. Python aktif {versions['python']}. "
-                             "Pasang versi yang sesuai lewat Python Install Manager dan jalankan SETUP.bat.")
-        raise ValueError('Versi paket model berbeda. Periksa requirements-win-py313.lock dan jalankan SETUP.bat.')
-    return run, {Path('models/active'): pointer, Path('models', run, 'metrics.json'): metrics,
-                 Path('models', run, 'model.joblib'): verified(parent / 'model.joblib', 'model', pins)}
+                             "Gunakan lingkungan pelatihan asli untuk ekspor joblib.")
+        raise ValueError('Versi paket model berbeda. Gunakan lingkungan pelatihan asli untuk ekspor joblib.')
+    return run, files
+
+
+def desktop_group(source):
+    """Use the original verified snapshot with its data-only MLP export."""
+    from ml.frozen_mlp import load_export
+    run, files = _verified_group(source, PINS)
+    report = json.loads(files[Path('models', run, 'metrics.json')])
+    model = load_export(run, PINS['model'], report['versions'])
+    return run, files, model
 
 
 def _inputs(source, pins):
