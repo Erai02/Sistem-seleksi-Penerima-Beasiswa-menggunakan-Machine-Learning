@@ -184,6 +184,7 @@ def prediction():
     form_version = request.form.get('model_run', session.get('prediction_version'))
     session['prediction_version'] = bundle['run_id'] if bundle else None
     result = error = None
+    scores = None
     http_status = 200
     if request.method == 'POST':
         if bundle is None:
@@ -203,4 +204,4 @@ def prediction():
     # Derive UI options from the same snapshot, without changing model metadata.
     return render_template('prediction.html', specs=criteria, available=bundle is not None, result=result,
                            error=error, status=status, version=bundle['run_id'] if bundle else None,
-                           display_rule=display_rule), http_status
+                           display_rule=display_rule, scores=scores), http_status
