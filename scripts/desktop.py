@@ -32,6 +32,10 @@ def local(path):
 def state_for(project):
     project = local(project).resolve(strict=True)
     base = local(os.environ.get('LOCALAPPDATA', ''))
+    # Some Windows profiles are Git checkouts, including their AppData folder.
+    if not base.is_relative_to(project) and any(
+            (parent / '.git').exists() for parent in (base, *base.parents)):
+        base = project.parent
     tag = hashlib.sha256(os.fsencode(os.path.normcase(str(project)))).hexdigest()[:24]
     dest = local(base / 'BeasiswaDesktop' / tag)
     if dest.is_relative_to(project) or project.is_relative_to(dest) or any(
@@ -217,11 +221,14 @@ def main(mode):
     if mode == 'setup':
         available = check_research()
         print('SETUP siap. Riset cocok.' if available else 'SETUP siap untuk demo dan tes; snapshot riset tidak tersedia.')
+        print('Instalasi selesai. Tekan tombol apa saja untuk menutup jendela ini.')
+        print('Untuk membuka website, klik dua kali salah satu file berikut.')
+        print('  RUN_DEMO.bat     - latihan dan tugas individual dengan data contoh')
         if available:
-            print('Individual riset NONAKTIF secara default. Hanya dengan izin pemilik untuk instalasi ini:')
-            print('Windows > Edit environment variables for your account > User variables > New')
-            print('Nama: BEASISWA_INDIVIDUAL_INSTALL   Nilai:', state.name)
-            print('Buka kembali RUN_WEBSITE.bat. Hapus variabel untuk mencabut izin pada proses berikutnya.')
+            print('  RUN_WEBSITE.bat  - website penelitian kelompok')
+            if not individual_allowed(state):
+                print('Website kelompok dapat langsung dibuka. Eksperimen individual dengan data riset memerlukan izin pemilik.')
+                print('Jika sudah diizinkan, atur variabel pengguna Windows BEASISWA_INDIVIDUAL_INSTALL =', state.name)
         return 0
     site = loopback_site(mode, state)
     once = os.environ.get('BEASISWA_NONINTERACTIVE') == '1'

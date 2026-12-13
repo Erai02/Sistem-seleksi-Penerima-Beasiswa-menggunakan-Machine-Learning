@@ -1,4 +1,7 @@
 @echo off
+title SPK Beasiswa - RUN_WEBSITE
+echo [RUN_WEBSITE.bat] Membuka website penelitian...
+echo Tunggu browser terbuka. Biarkan jendela ini terbuka selama website digunakan.
 setlocal DisableDelayedExpansion
 set "PYTHONDONTWRITEBYTECODE=1"
 set "PYLAUNCHER_ALLOW_INSTALL="

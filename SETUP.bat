@@ -1,4 +1,6 @@
 @echo off
+title SPK Beasiswa - SETUP
+echo [SETUP.bat] Memeriksa instalasi...
 setlocal DisableDelayedExpansion
 set "PYTHONDONTWRITEBYTECODE=1"
 set "PYLAUNCHER_ALLOW_INSTALL="

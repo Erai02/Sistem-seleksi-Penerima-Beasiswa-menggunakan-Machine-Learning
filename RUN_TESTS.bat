@@ -1,4 +1,6 @@
 @echo off
+title SPK Beasiswa - RUN_TESTS
+echo [RUN_TESTS.bat] Menjalankan pengujian otomatis...
 setlocal DisableDelayedExpansion
 set "PYTHONDONTWRITEBYTECODE=1"
 set "PYLAUNCHER_ALLOW_INSTALL="
