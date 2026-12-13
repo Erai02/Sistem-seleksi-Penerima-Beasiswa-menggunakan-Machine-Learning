@@ -13,7 +13,7 @@
 {%- endmacro %}
 <a href="#main" class="visually-hidden-focusable">Langsung ke isi</a>
 <header class="site"><nav class="container bar" aria-label="Navigasi utama">
-  <a class="brand" href="{{url_for('web.index')}}"><span class="mark" aria-hidden="true">R</span><span>Ruang Beasiswa<small>SPK Weighted Product + prediksi</small></span></a>
+  <a class="brand" href="{{url_for('web.index')}}"><span class="mark" aria-hidden="true">R</span><span>Ruang Beasiswa<small>{% if config.TRAINING_SWITCH %}Mode {{ 'penelitian' if config.RESEARCH_DESKTOP else 'latihan' }}{% else %}SPK Weighted Product + prediksi{% endif %}</small></span></a>
   <div class="links">
     {% if g.user %}
       {{ nav('web.dashboard', 'Dasbor') }}

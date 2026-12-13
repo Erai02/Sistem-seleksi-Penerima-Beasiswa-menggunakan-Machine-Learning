@@ -140,7 +140,7 @@ _FORM = '''{% extends "base.html" %}{% block title %}Impor penilaian{% endblock 
 <p>Gunakan ID dengan awalan 1–4 huruf kapital dan 3–12 digit. Isi <code>consent</code> dengan <strong>ya</strong>
    hanya setelah memeriksa persetujuan asli. Satu baris tidak valid membatalkan seluruh impor.</p>
 {% if error %}<p role="alert" class="alert alert-danger">{{ error }}</p>{% endif %}
-{% if config.RESEARCH_DESKTOP %}<p class="alert alert-info">Impor dinonaktifkan pada salinan penelitian. Untuk perubahan, gunakan RUN_DEMO.bat.</p>{% else %}
+{% if config.RESEARCH_DESKTOP %}<p class="alert alert-info">Impor dinonaktifkan pada salinan penelitian. Untuk perubahan, {% if config.TRAINING_SWITCH %}pilih Latihan di halaman masuk.{% else %}gunakan RUN_DEMO.bat.{% endif %}</p>{% else %}
 <form method="post" enctype="multipart/form-data" class="panel">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <label for="file">Salinan CSV (UTF-8) atau XLSX (satu lembar; tanpa rumus)</label>

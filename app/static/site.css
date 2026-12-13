@@ -226,3 +226,26 @@ th[aria-sort="descending"] .table-sort::after { content: " ↓"; }
 .table-empty { padding: 1rem; color: var(--rb-muted); text-align: center; }
 @media screen { .page-hidden { display: none !important; } }
 @media print { .table-sort::after { content: none !important; } }
+
+.login-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .25rem;
+  background: var(--rb-brand-soft);
+  border-radius: .7rem;
+  padding: .25rem;
+}
+.login-modes :is(a, button, span) {
+  display: block;
+  width: 100%;
+  padding: .6rem .25rem;
+  text-align: center;
+  font-weight: 600;
+  color: var(--rb-brand);
+  background: transparent;
+  border: 0;
+  border-radius: .5rem;
+  text-decoration: none;
+}
+.login-modes :is(a, button):hover { background: #fff; }
+.login-modes [aria-current] { color: #fff; background: var(--rb-brand); }

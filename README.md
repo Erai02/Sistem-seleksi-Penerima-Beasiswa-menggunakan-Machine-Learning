@@ -8,14 +8,16 @@ Gunakan Windows x64 dan [Python 3.15.3](https://www.python.org/downloads/windows
 
 | Tujuan | Klik dua kali | Alternatif dari terminal di folder proyek |
 |---|---|---|
-| Latihan dan buat admin pertama | `RUN_DEMO.bat` | `py -3.15 -m scripts.desktop_runtime demo` |
-| Penelitian dengan akun dari pengelola | `RUN_WEBSITE.bat` | `py -3.15 -m scripts.desktop_runtime research` |
+| Masuk ke Penelitian atau Latihan | `RUN_WEBSITE.bat` | `py -3.15 -m scripts.desktop_runtime research` |
+| Langsung ke Latihan tanpa data penelitian | `RUN_DEMO.bat` | `py -3.15 -m scripts.desktop_runtime demo` |
 | Periksa instalasi dan kecocokan riset | `SETUP.bat` | `py -3.15 -m scripts.desktop_runtime setup` |
 | Jalankan tes otomatis | `RUN_TESTS.bat` | `py -3.15 -m scripts.desktop_runtime tests` |
 
 **Pembaruan Python.** Setelah menarik pembaruan, buka `SETUP.bat` lalu `RUN_WEBSITE.bat`. Lingkungan paket lama tersimpan terpisah. Data akun tetap berada di lokasi yang sama. Model penelitian dilatih di Python 3.13.15. Aplikasi 3.15 memeriksa berkas asli dan memakai parameter dari `ml/group_mlp.json`. Versi yang tercatat di laporan tetap menunjukkan lingkungan pelatihan asli.
 
-**Masuk ke website.** Biarkan terminal terbuka. Gunakan alamat yang tercetak pada sesi tersebut, termasuk nomor port. Jika memakai `localhost` dengan port yang sama, browser diarahkan ke `127.0.0.1`. Akun latihan dan penelitian terpisah. Halaman login menyebut mode aktif. Setelah server dimulai ulang, masuk lagi dari alamat baru. Hentikan server dengan Ctrl+C sebelum menarik pembaruan Git.
+**Masuk sebagai admin.** Buka `RUN_WEBSITE.bat` sekali. Di halaman masuk, pilih **Penelitian** untuk akun dari pengelola atau **Latihan** untuk akun yang dibuat lewat `RUN_DEMO.bat`. Jika belum ada admin latihan, buat di halaman yang muncul. Kedua mode menyimpan akun dan sesi terpisah meskipun nama penggunanya sama. Keluar dari masing-masing mode jika selesai. Jika tidak memiliki akses ke data penelitian, gunakan `RUN_DEMO.bat` secara mandiri.
+
+**Alamat lokal.** Biarkan terminal terbuka. Gunakan alamat yang tercetak pada sesi tersebut, termasuk nomor port. Jika memakai `localhost` dengan port yang sama, browser diarahkan ke `127.0.0.1`. Setelah server dimulai ulang, masuk lagi dari alamat baru. Hentikan server dengan Ctrl+C sebelum menarik pembaruan Git.
 
 **Setelah pull.** Gunakan folder proyek yang sama agar akun lokal tetap terbaca. Setiap lokasi clone memiliki instalasi sendiri. Penyimpanan standar ada di `%LOCALAPPDATA%\BeasiswaDesktop`. Jika profil Windows termasuk dalam Git, peluncur mencoba folder `BeasiswaDesktop` di sebelah proyek. Jika lokasi itu juga berada dalam Git, arahkan variabel pengguna `BEASISWA_DATA_HOME` ke folder pribadi yang sudah ada di luar Git. Perubahan lokasi penyimpanan akan memilih instalasi berbeda.
 
