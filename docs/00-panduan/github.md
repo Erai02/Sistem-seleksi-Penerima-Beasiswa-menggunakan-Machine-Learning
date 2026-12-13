@@ -1,4 +1,8 @@
-# GitHub: keputusan sebelum review
+# GitHub dikelola manual oleh pemilik
+
+Kondisi terkini: [audit HEAD 76cdb2f](audit-lokal.md). Working tree mencakup data sensitif yang sudah terlacak. Bagian di bawah merekam pemeriksaan revisi sebelumnya, **bukan** daftar izin distribusi atau daftar seluruh sumber aplikasi saat ini. Agen hanya menjalankan pemeriksaan Git read-only.
+
+## Arsip keputusan sebelum review
 
 Jangan membagikan clone/ZIP GitHub atau tautan repo bersejarah sebagai paket review. Ada dua daftar untuk tujuan berbeda: [calon runtime](runtime-untuk-review.sha256) adalah 35 file working tree yang diperlukan/diperiksa untuk instalasi lokal, termasuk panduan, lisensi Bootstrap dan lockfile; [lima contoh teks](berkas-untuk-review.txt) adalah daftar sempit untuk penelaahan dokumentasi, bukan paket aplikasi. **Tidak ada file yang di-stage atau disetujui untuk dikirim.** Bagi penerima baru, gunakan hanya revisi terpilih setelah pemilik memeriksa byte, lisensi dan izin; tidak ikut menyertakan histori, artefak model, atau data.
 

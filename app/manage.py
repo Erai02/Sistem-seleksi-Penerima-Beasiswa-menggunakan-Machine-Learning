@@ -3,14 +3,14 @@
 from dataclasses import dataclass
 from .intake import PSEUDONYM
 
-from flask import Blueprint, flash, g, redirect, render_template, request, url_for
+from flask import Blueprint, flash, redirect, render_template, request, url_for
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import joinedload, selectinload
-from werkzeug.security import generate_password_hash
+from .accounts import manage_user
 
 from .security import roles
 from .store import (
-    KINDS, ROLES, Assessment, Criterion, Scale, Student, User, category_key,
+    KINDS, Assessment, Criterion, Scale, Student, User, category_key,
     convert, criterion_spec, db, number, positive_weight, raw_text, valid_code,
     scale_model, scale_relation, rules_for,
 )
@@ -160,18 +160,7 @@ def _check_scales(criterion, replace_id, new_rule=None, score=None):
 
 def _save(key, obj, new):
     form = request.form
-    if key == 'users':
-        username = valid_code(_field('username', 64))
-        role = _choice('role', ROLES)
-        if not new and obj.id == g.user.id and role != obj.role:
-            raise ValueError('Tidak dapat mengubah peran akun yang sedang dipakai.')
-        password = form.get('password', '')
-        if new or password:
-            if not 8 <= len(password) <= 128:
-                raise ValueError('Kata sandi harus terdiri dari 8–128 karakter.')
-            obj.password_hash = generate_password_hash(password)
-        obj.username, obj.role = username, role
-    elif key == 'students':
+    if key == 'students':
         if new and form.get('consent') != 'yes':
             raise ValueError('Konfirmasi persetujuan responden diperlukan.')
         code = _field('code', 64)
@@ -208,8 +197,6 @@ def _save(key, obj, new):
 
 
 def _remove(key, obj):
-    if key == 'users' and obj.id == g.user.id:
-        raise ValueError('Tidak dapat menghapus akun yang sedang dipakai.')
     if key == 'criteria' and Assessment.query.filter_by(criterion_id=obj.id).first():
         raise ValueError('Kriteria yang masih dipakai untuk penilaian tidak dapat dihapus.')
     if key == 'scales':
@@ -241,6 +228,8 @@ def _form(key, action, obj, error=None):
 
 
 def _dispatch(key, action, item_id=None):
+    if key == 'users':
+        return manage_user(action, item_id)
     if action == 'list':
         return _listing(key)
     model = scale_model() if key == 'scales' else RESOURCES[key].model
@@ -271,3 +260,9 @@ def _register(key, resource):
 
 for _key, _resource in RESOURCES.items():
     _register(_key, _resource)
+
+
+@bp.route('/users/<int:item_id>/reset', methods=['GET', 'POST'])
+@roles('admin')
+def users_reset(item_id):
+    return manage_user('reset', item_id)

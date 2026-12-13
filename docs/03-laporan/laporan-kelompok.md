@@ -3,7 +3,7 @@
 ## Weighted Product dan machine learning berbasis web
 
 **Laporan kelompok · Ujian Akhir Semester Sistem Informasi**  
-Empat anggota · Ketua: akhiran NIM 0088 · Naskah untuk ditinjau kelompok
+Kelompok 4 anggota · Studi kasus percontohan; naskah untuk ditinjau kelompok
 
 ### Abstrak
 
@@ -11,13 +11,15 @@ Penerima GenBI yang diwawancarai menginginkan informasi beasiswa yang lebih muda
 
 Survei memuat 131 respons; 110 alternatif lolos pemeriksaan. Dua model dibandingkan pada pembagian 70:30 dan 80:20. Pada uji 70:30, akurasi MLP terhadap label WP adalah 93,94%. Terhadap 10 penilaian manual yang disisihkan dari eksperimen tambahan, kesesuaian WP adalah 60,00% dan model 50,00%. Minimum sepuluh pasangan sah tercapai. Perbedaan ini membatasi penggunaan prediksi sebagai nasihat bagi pemohon.
 
+**Batas versi:** kode, uji otomatis, observasi browser dan evaluasi manusia adalah bukti berlainan. Hasil teknis yang belum dijalankan ulang tidak dilabeli sebagai uji terbaru. Arsip bukti pribadi/berbaris tidak disertakan ke PDF ini.
+
 **Kata kunci:** sistem pendukung keputusan; Weighted Product; klasifikasi; beasiswa; validasi narasumber.
 
 | Isi laporan | Halaman |
 |---|---:|
 | Wawancara, pustaka dan parameter | 2–4 |
 | Dataset, aliran informasi dan rancangan data | 5–8 |
-| Antarmuka, pelatihan dan hasil evaluasi | 9–12 |
+| Implementasi, individual, hasil kelompok dan validasi narasumber | 9–12 |
 | Pengujian, kesimpulan, pustaka dan lampiran | 13–15 |
 
 ---
@@ -119,12 +121,12 @@ Seri mendapat peringkat sama, dengan urutan masukan tetap. Median deskriptif buk
 
 | Aktor | Tugas dan keluaran yang dapat diperiksa |
 |---|---|
-| Admin | Masuk, kelola akun/peran, ubah kriteria, bobot, jenis dan skala. Lihat ringkasan serta evaluasi model. |
-| Penilai | Impor atau isi alternatif anonim dan lima nilainya; jalankan WP, lihat S/V dan peringkat; ekspor matriks skor. |
+| Admin | Masuk, kelola akun/peran, ubah kriteria, bobot, jenis dan skala; lihat evaluasi agregat; gunakan eksperimen individual hanya jika instalasi mengizinkannya. |
+| Penilai | Impor atau isi alternatif anonim dan lima nilainya; jalankan WP, lihat S/V dan peringkat; ekspor skor aktif; boleh menjalankan eksperimen individual pada instalasi ber-opt-in. |
 | Pimpinan | Baca arsip peringkat dan evaluasi agregat; ekspor laporan CSV untuk satu run. Tidak menjalankan ulang WP. |
-| Mahasiswa | Akses halaman prediksi tanpa login; isi nilai kriteria tanpa identitas atau bobot. Tidak dapat melihat alternatif lain. |
+| Mahasiswa/tamu | Akses informasi dan formulir prediksi tanpa login; isi kriteria tanpa bobot/identitas; tidak melihat peserta atau hasil orang lain. |
 
-Hak dilaksanakan pada rute server; menyembunyikan tombol tidak cukup. Model dilatih melalui perintah operator lokal. Kehadiran proses pelatihan dalam rancangan tidak berarti tersedia tombol pelatihan publik. Seluruh petugas memakai akun masing-masing; tidak ada kata sandi bawaan.
+Opt-in adalah per-pemasangan dan nonaktif secara baku, bukan hak baru pada sesi web; rute membaca C1–C5 dari salinan kerja dan menyimpan per-run di arsip SQLite di luar repository. Lihat [aliran akses dan arsip individual](../02-perancangan/akses-individual.md). Lembar unduhan memuat nilai mentah tiga kasus, sedangkan JSON hanya agregat. Server menguji peran/pemilik; ACL OS tetap wajib diatur operator. Pelatihan kelompok bukan tombol web; tiap petugas memakai akunnya sendiri.
 
 ---
 
@@ -134,7 +136,7 @@ Hak dilaksanakan pada rute server; menyembunyikan tombol tidak cukup. Model dila
 
 *Gambar 2. DFD level 1 · versi integrasi untuk tinjauan tim.*
 
-Gambar menunjukkan lembar 1 dari 4. Lembar 2–4 pada lampiran DFD merinci WP, evaluasi, prediksi dan eksperimen CLI. Penilai memasukkan nilai, bukan S atau V. Proses WP mengambil kriteria dan aturan skala aktif, menolak penilaian yang belum lengkap, lalu menyimpan hasil dengan konfigurasi saat perhitungan. Ekspor pimpinan merujuk satu arsip, sehingga perubahan bobot hari ini tidak menulis ulang peringkat kemarin. Definisi label menyertai arsip: median seluruh alternatif dan ambang milik model menjawab pertanyaan berbeda.
+Gambar menunjukkan lembar 1 dari 4. Lembar 2–4 dalam [lampiran DFD](../02-perancangan/dfd/README.md) merinci WP, evaluasi, prediksi dan eksperimen CLI. Penilai memasukkan nilai mentah, bukan S/V. WP menolak nilai tidak lengkap dan menyimpan skor/parameter beku; ekspor pimpinan mengambil satu arsip. Median deskriptif satu run berbeda dari ambang latih model. Eksperimen individual bersifat opsional dan disimpan terpisah; jangan menambahkan arusnya ke DFD kelompok. Lihat [diagram pelengkap](../02-perancangan/akses-individual.svg).
 
 Pada jalur prediksi, aplikasi mengonversi nilai dengan skala yang sama dan memeriksa kecocokan konfigurasi terhadap model kelompok aktif. Jika bobot atau skala berubah, model lama tidak digunakan. Pada jalur evaluasi, admin dan pimpinan membaca metrik run yang sesuai; pengunjung hanya mendapat prediksi atas masukan sendiri.
 
@@ -164,7 +166,7 @@ Rancangan anggota membedakan bobot versi, hasil per alternatif dan skor per krit
 
 Kedua tangkapan berasal dari peramban Chrome yang membuka server Flask lokal. Dari beranda, tautan **Buka mode prediksi** membawa pengunjung ke formulir lima kriteria. Formulir aktif pada saat pengambilan gambar; tidak ada identitas, nilai, atau hasil prediksi individu dalam gambar. Tidak ada pengiriman formulir pada observasi ini.
 
-Dalam uji Chrome lokal pada 60 alternatif kontrol × 5 kriteria, waktu terlama dari lima klik WP adalah 201,53 ms; untuk prediksi 162,10 ms. Setelah server Flask dimulai ulang tanpa model, arsip tetap terbaca dan prediksi tidak tersedia. Ini uji teknis satu pengguna pada SQLite, bukan UAT, uji beban server atau pemulihan bencana.
+Catatan pengujian browser lokal dan mulai ulang server adalah observasi teknis terdahulu dengan fixture/snapshot konfigurasi tercatat di [inventaris pemeriksaan](../00-panduan/checklist.md); angka lama bukan pengukuran performa ulang untuk kode/dokumen ini. Uji lokal satu pengguna/SQLite tidak membuktikan UAT, uji beban atau pemulihan bencana. Jangan menggabungkan durasi lama dengan hasil skripsi/penelitian.
 
 ---
 
@@ -172,7 +174,7 @@ Dalam uji Chrome lokal pada 60 alternatif kontrol × 5 kriteria, waktu terlama d
 
 ### Empat percobaan yang sebanding
 
-Untuk setiap pembagian 70:30 dan 80:20, `train_test_split` memakai seed 88. Dalam satu pembagian kedua model memakai indeks latih dan uji yang sama. Eksperimen kelompok memakai seluruh kumpulan valid; perbandingan dengan narasumber memakai run tersendiri (hlm. 12). ID, S, V, peringkat, penilaian manual dan label tidak menjadi fitur.
+Untuk pembagian 70:30 dan 80:20, kedua model pada split yang sama berbagi indeks latih/uji. ID, S, V, peringkat, nilai manual dan label tidak menjadi fitur. Evaluasi manual dipisahkan dari eksperimen model terpisah; tidak menggantikan evaluasi kelompok pada data uji.
 
 | Tahap | Perlakuan terhadap data |
 |---|---|
@@ -184,7 +186,7 @@ Untuk setiap pembagian 70:30 dan 80:20, `train_test_split` memakai seed 88. Dala
 
 Pada pemilihan internal, rerata F1 makro adalah 0,9092 untuk MLP dan 0,8176 untuk pohon; model kelompok terpilih ialah **MLP**. Nilai ini berasal dari validasi silang bagian latih, bukan akurasi pada set uji.
 
-Artefak menyimpan versi model, fitur terurut, bobot, aturan, seed, rasio dan ambang. Aplikasi memakai bundle **kelompok**, bukan bundle individual atau bundle validasi independen. Jangan memuat joblib yang asalnya tidak dipercaya. Eksperimen ketua memakai bobot `(1, 1, 9, 9, 4)`; seed dan pembagiannya berasal dari aturan NIM dan dibahas di lampiran individual terpisah.
+Artefak kelompok menyimpan versi, fitur terurut, bobot, aturan, seed, rasio dan ambang; pemuatan tetap dibatasi ke artefak yang diverifikasi. Run validasi narasumber adalah percobaan terpisah, tidak mengganti model kelompok yang melayani mode publik. Run individual opsional juga bukan artefak kelompok dan bukan dasar prediksi publik. Parameter profil dan contoh hitung individual diserahkan terpisah oleh mahasiswa terkait, tidak dianggap sebagai hasil kelompok.
 
 ---
 
@@ -220,7 +222,7 @@ Pada 70:30, pohon berbeda dari label WP pada 3 kasus dan MLP pada 2 kasus. Pada 
 
 ### Mengapa perlu run terpisah?
 
-Sepuluh penilaian awal dicocokkan berdasarkan lima nilai mentah. Satu kasus tidak sah karena tanggungan nol. Pengganti dipilih acak dari 101 alternatif valid yang belum dinilai (ID diurutkan, seed 88). Profil disajikan tanpa hasil sistem. Ketua meneruskan keputusan narasumber, lalu seluruh kasus sah dievaluasi ulang. Daftar kasus tidak diterbitkan.
+Sebelas penilaian yang diserahkan dicocokkan dengan profil yang dapat diperiksa. Sepuluh pasangan memenuhi syarat; satu pasangan tidak masuk pembanding sehingga bukan hasil positif maupun negatif. Profil pembanding yang layak dibentuk sebelum hasil sistem diperlihatkan; label manual dianalisis terpisah dari evaluasi model terhadap label WP. Hanya jumlah dan metrik agregat diterbitkan, tanpa ID atau pasangan per kasus; hasil matematis melaporkan 10 kasus sah dan 0 irisan latih. Daftar baris dan sumber jawabannya tetap dibatasi ke pemeriksa berizin.
 
 Dari 11 penilaian, 11 cocok unik dan 10 memenuhi syarat validasi. Minimum sepuluh pasangan sah tercapai. Penilaian tambahan dalam berkas sumber bukan fitur maupun label latih. Untuk run khusus ini, 10 kasus disisihkan sebelum semua fit; 100 tersisa, 70 dipakai melatih dan 30 untuk uji luar. Irisan kasus validasi dengan kumpulan eksperimen tambahan: 0. Ambang S latihnya **1,551432**, bukan median seluruh survei.
 
@@ -233,7 +235,7 @@ WP: 2 label manual 0 dipetakan ke 1, dan 2 label manual 1 dipetakan ke 0. MLP ta
 
 ### Apa arti ketidaksesuaian?
 
-Kesesuaian WP dan MLP berbeda satu kasus. Dari tiga alternatif yang dinilai tidak layak oleh narasumber, WP sesuai pada satu dan MLP tidak sesuai pada ketiganya. Keduanya sesuai pada lima dari tujuh penilaian layak. Sampel kecil dari satu narasumber tidak cukup untuk menyimpulkan metode mana yang lebih baik bagi pemohon lain.
+Kesesuaian manual–WP dan manual–ML merujuk sepuluh kasus yang sama, disisihkan dari pelatihan pembanding. Kedua angka menjawab seberapa dekat keluaran dengan penilaian penerima ini—bukan akurasi klasifikasi umum dan bukan peluang memperoleh beasiswa. Sampel terbatas dari satu perspektif tidak cukup untuk mengukur kinerja di angkatan atau program lain.
 
 ---
 
@@ -241,10 +243,10 @@ Kesesuaian WP dan MLP berbeda satu kasus. Dari tiga alternatif yang dinilai tida
 
 | Pertanyaan | Bukti dan batas klaim |
 |---|---|
-| Apakah alur aplikasi konsisten? | Pada salinan SQLite, login tiga peran, WP, prediksi dan ekspor 110 baris diperiksa. Demo portabel memakai data sintetis. Untuk komputer berizin, model dan agregat dapat dipulihkan tanpa menyalin daftar mahasiswa. MySQL diuji terpisah. |
+| Apakah alur aplikasi konsisten? | Catatan uji historis berlaku untuk snapshot/konfigurasi yang tertulis pada checklist, bukan bukti regresi pada setiap revisi dokumen. Peluncur kelompok dan demo memakai salinan lokal; mode individual opsional dipisahkan per akun/folder. |
 | Apa dampak perubahan bobot? | Hitung dua arsip pada matriks yang sama; bandingkan eksponen, S, V dan urutan. Peringkat bisa tetap sama. Model usang tidak boleh menerbitkan prediksi dengan parameter baru. |
 | Apakah pengguna berhasil? | Dua skenario UAT yang berbeda perlu dijalankan sendiri oleh tiap anggota, dengan hasil aktual. Durasi demo perubahan maksimal sepuluh menit perlu diukur saat demo; durasi pytest bukan buktinya. |
-| Apakah tersedia audit manual? | Pembanding program lokal tersedia untuk tiga alternatif. Tulisan tangan bertanggal, rekonsiliasi perbedaan, jurnal, refleksi dan commit mahasiswa bukan keluaran mesin. |
+| Apakah tersedia audit manual? | Perhitungan individual aplikasi adalah bahan pembanding untuk tiga alternatif, bukan bukti hitungan tangan. Tulisan tangan bertanggal, rekonsiliasi selisih, screenshot/wawancara UAT, jurnal, refleksi dan riwayat kontribusi harus berasal dari masing-masing mahasiswa. |
 
 ![Akurasi terhadap label WP](gambar/evaluasi-kelompok.svg)
 
@@ -270,10 +272,10 @@ Keterbatasan utama adalah satu sumber pengalaman lapangan, data survei yang tida
 
 | Lampiran | Lokasi dan cara akses |
 |---|---|
-| Rancangan dan use case | `docs/02-perancangan/`; versi anggota dan versi integrasi dibedakan. |
+| Rancangan dan use case | Diagram anggota asli dipertahankan di `docs/02-perancangan/`; integrasi dibedakan dan belum disahkan. [Arsip individual](../02-perancangan/akses-individual.md) adalah diagram tambahan, bukan perubahan diagram pemilik. |
 | Metode dan hasil | `docs/01-analisis/`; `tests/evaluasi-ml.md` dan `tests/validasi-narasumber.md`; angka dari agregat keluaran penelitian. |
 | Bukti teknis, sumber, dan AI | `docs/03-laporan/lampiran.md`, `referensi.md`, `deklarasi-ai.md`, dan `gambar/observasi.json`. |
-| Bagian individual dan lapangan | `docs/04-individual/` memuat petunjuk/hasil terpisah. Bukti bertanggal atau bertanda tangan hanya untuk pemeriksa berizin. |
+| Eksperimen individual | [Rancangan pelengkap](../02-perancangan/akses-individual.md); contoh atau lampiran pribadi anggota dibuat/diperiksa tiap pemilik di luar laporan kelompok. |
 
 Hermes Agent membantu penelaahan sumber, dokumentasi, implementasi dan uji teknis. Kelompok perlu memeriksa pekerjaan tersebut dan mengungkapkan kontribusi sebenarnya. Tanggal pekerjaan historis, commit, penilaian manual, tanda tangan dan tanggapan pribadi mahasiswa tidak dibuat oleh agen.
 
@@ -285,4 +287,4 @@ Hermes Agent membantu penelaahan sumber, dokumentasi, implementasi dan uji tekni
 
 *Gambar 6. Use case · versi integrasi untuk tinjauan tim.*
 
-Diagram memisahkan tindakan pengguna dari operasi internal. Pimpinan mengunduh peringkat tersimpan; penilai mengunduh skor kriteria aktif. Pelatihan melalui CLI merupakan tindakan operator lokal, bukan hak tambahan pengguna web. Persetujuan tim atas matriks akses tidak disimpulkan dari keberadaan diagram.
+Diagram memisahkan tindakan pengguna dari operasi internal. Pimpinan mengunduh peringkat tersimpan; penilai mengunduh skor aktif. Pelatihan kelompok melalui CLI tetap di luar hak web. Eksperimen individual ditampilkan pada [diagram tambahan](../02-perancangan/akses-individual.md), bukan perubahan use case pemilik. Persetujuan tim atas matriks akses tidak disimpulkan dari keberadaan diagram.

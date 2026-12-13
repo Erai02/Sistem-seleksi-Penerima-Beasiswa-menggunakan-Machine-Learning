@@ -38,15 +38,28 @@ def index():
 
 @bp.route('/login', methods=['GET', 'POST'])
 def login():
+    from flask import current_app
+    from .accounts import has_admin
+    from .security import MAX_PASSWORD, local_account_mode
+    offer_setup = ('accounts' in current_app.blueprints and local_account_mode() and not has_admin())
     if request.method == 'POST':
+        budget = current_app.extensions['local_login_budget'] if current_app.config.get('LOCAL_ACCOUNT_MODE') is True else None
+        ticket = None
+        if budget is not None:
+            ticket, retry = budget.reserve()
+            if retry:
+                return render_template('login.html', offer_setup=offer_setup,
+                    error=f'Terlalu banyak percobaan masuk. Coba lagi dalam {retry} detik.'), 429, {'Retry-After': str(retry)}
         username = request.form.get('username', '').strip()
         user = db.session.scalar(db.select(User).filter_by(username=username))
         pwd = request.form.get('password', '')
-        if not user or len(pwd) > 1024 or not check_password_hash(user.password_hash, pwd):
-            return render_template('login.html', error='Nama pengguna atau kata sandi salah.'), 401
+        if not user or len(pwd) > MAX_PASSWORD or not check_password_hash(user.password_hash, pwd):
+            return render_template('login.html', offer_setup=offer_setup, error='Nama pengguna atau kata sandi salah.'), 401
+        if budget is not None:
+            budget.succeeded(ticket)
         bind_login(user)
         return redirect(url_for('web.dashboard'))
-    return render_template('login.html')
+    return render_template('login.html', offer_setup=offer_setup)
 
 
 @bp.post('/logout')

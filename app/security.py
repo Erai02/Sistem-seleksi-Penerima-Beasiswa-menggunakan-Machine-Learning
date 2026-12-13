@@ -1,9 +1,57 @@
 """Session verification, anti-CSRF and server-side access policy."""
+from collections import deque
 from functools import wraps
+from math import ceil
+from threading import Lock
+from time import monotonic
+from ipaddress import ip_address
+import re
 import hashlib
 import hmac
 import secrets
-from flask import abort, g, redirect, request, session, url_for
+from flask import abort, current_app, g, has_request_context, redirect, request, session, url_for
+
+
+MAX_PASSWORD = 128
+STRONG_MIN = 12
+USERNAME_PATTERN = r'[A-Za-z0-9_.\-]{1,64}'
+
+
+def local_account_mode():
+    """Only a trusted loopback launcher may opt in; headers cannot enable it."""
+    if current_app.config.get('LOCAL_ACCOUNT_MODE') is not True or not has_request_context():
+        return False
+    if any(k == 'Forwarded' or k.startswith('X-Forwarded-') or k == 'X-Real-Ip'
+           for k in request.headers.keys()):
+        return False
+    try:
+        peer = ip_address(request.remote_addr or '')
+        # Validate the whole authority, including brackets/port, not a prefix.
+        host = re.fullmatch(r'(localhost|127\.0\.0\.1|\[::1\])(?::[0-9]{1,5})?',
+                            request.host, re.IGNORECASE)
+        return peer.is_loopback and host is not None
+    except ValueError:
+        return False
+
+
+def password_min():
+    return 1 if local_account_mode() else STRONG_MIN
+
+
+def account_username(value):
+    if not re.fullmatch(USERNAME_PATTERN, value):
+        raise ValueError('Gunakan nama pengguna 1–64 karakter: huruf Latin, angka, titik, garis bawah, atau tanda hubung.')
+    return value
+
+
+def account_hash(value, confirmation):
+    from werkzeug.security import generate_password_hash
+    minimum = password_min()
+    if not value.strip() or not minimum <= len(value) <= MAX_PASSWORD:
+        raise ValueError(f'Kata sandi harus berisi {minimum}–{MAX_PASSWORD} karakter dan bukan hanya spasi.')
+    if value != confirmation:
+        raise ValueError('Konfirmasi kata sandi tidak cocok.')
+    return generate_password_hash(value)
 
 
 def csrf_token():
@@ -19,19 +67,59 @@ def bind_login(user):
     session['auth'] = _auth_stamp(user)
 
 
+def _session_generations(uid):
+    from .store import _Seed
+    return _Seed.key.startswith(f'web-auth:{uid}:')
+
+
+def retire_sessions(user, *, deleted=False):
+    """Jangan hidupkan sesi lama jika nama atau peran dikembalikan."""
+    from .store import _Seed, db
+    db.session.execute(db.delete(_Seed).where(_session_generations(user.id)))
+    if not deleted:
+        db.session.add(_Seed(key=f'web-auth:{user.id}:{secrets.token_hex(16)}'))
+
+
 def _auth_stamp(user):
     # Never put the database password hash in the signed (readable) cookie.
-    from flask import current_app
+    from .store import _Seed, db
+    marker = db.session.scalar(db.select(_Seed.key).where(_session_generations(user.id))) or ''
     key = current_app.secret_key
     if not key:
         raise RuntimeError('Kunci sesi belum dikonfigurasi.')
     return hmac.new(key.encode() if isinstance(key, str) else key,
-                    f'{user.id}:{user.role}:{user.password_hash}'.encode(), hashlib.sha256).hexdigest()
+                    f'{user.id}:{user.username}:{user.role}:{user.password_hash}:{marker}'.encode(), hashlib.sha256).hexdigest()
+
+
+class LocalLoginBudget:
+    """One desktop process, no names, cookies, passwords or persistent lockouts."""
+    def __init__(self):
+        self.lock = Lock()
+        self.attempts = deque()
+
+    def reserve(self):
+        with self.lock:
+            now = monotonic()
+            while self.attempts and self.attempts[0][0] <= now - 30:
+                self.attempts.popleft()
+            if len(self.attempts) >= 5:
+                return None, max(1, ceil(self.attempts[0][0] + 30 - now))
+            ticket = (now, object())
+            self.attempts.append(ticket)
+            return ticket, 0
+
+    def succeeded(self, ticket):
+        with self.lock:
+            if ticket in self.attempts:
+                self.attempts.remove(ticket)
 
 
 def secure(app):
     from .store import User, db
-    app.jinja_env.globals['csrf_token'] = csrf_token
+    app.config.setdefault('LOCAL_ACCOUNT_MODE', False)
+    app.extensions['local_login_budget'] = LocalLoginBudget()
+    app.jinja_env.globals.update(csrf_token=csrf_token, password_min=password_min,
+                                 max_password=MAX_PASSWORD, username_pattern=USERNAME_PATTERN)
 
     @app.before_request
     def check_request():

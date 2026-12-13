@@ -25,11 +25,7 @@
 {% if error %}<p class="alert alert-danger" role="alert">{{ error }}</p>{% endif %}
 <form method="post">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-  {% if key == 'users' %}
-    {{ field('username', 'Nama pengguna', 64) }}
-    {{ select('role', 'Peran', [('admin','Admin'), ('penilai','Penilai'), ('pimpinan','Pimpinan')]) }}
-    {{ field('password', 'Kata sandi (8–128 karakter)' if action == 'new' else 'Kata sandi baru (kosongkan jika tidak diubah)', 128, action == 'new', 'password') }}
-  {% elif key == 'students' %}
+  {% if key == 'students' %}
     {{ field('code', 'Kode alternatif anonim', 64) }}
     {% if action == 'new' %}{{ check('consent', 'Saya sudah memeriksa persetujuan responden untuk penggunaan data ini.') }}{% endif %}
   {% elif key == 'criteria' %}

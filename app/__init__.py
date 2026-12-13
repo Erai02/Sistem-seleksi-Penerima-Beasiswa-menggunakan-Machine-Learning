@@ -3,7 +3,7 @@ import os
 import secrets
 from datetime import timedelta
 from pathlib import Path
-from flask import Flask, render_template
+from flask import Flask, abort, render_template, request
 from werkzeug.exceptions import HTTPException
 
 
@@ -12,6 +12,8 @@ def create_app(test_config=None):
     app.config.from_mapping(
         SQLALCHEMY_DATABASE_URI=os.environ.get('DATABASE_URL') or 'sqlite:///beasiswa.sqlite3',
         SQLALCHEMY_TRACK_MODIFICATIONS=False,
+        LOCAL_ACCOUNT_MODE=False, INDIVIDUAL_ENABLED=False, INDIVIDUAL_DIR=None,
+        RESEARCH_DESKTOP=False,
         SECRET_KEY=os.environ.get('SECRET_KEY') or secrets.token_hex(32),
         MAX_CONTENT_LENGTH=5 * 1024 * 1024,
         MODEL_DIR=os.path.join(app.instance_path, 'models'),
@@ -30,9 +32,21 @@ def create_app(test_config=None):
     if app.config.get('SCHEMA_RELATIONAL'):
         from . import relational  # register the v2 relations before any request
     secure(app)
-    for bp in (web, manage, intake):
+    if app.config.get('RESEARCH_DESKTOP'):
+        @app.before_request
+        def protect_research_inputs():
+            args = request.view_args or {}
+            editing = (request.blueprint == 'manage' and args.get('key') in
+                       {'criteria', 'scales', 'students', 'assessments'} and args.get('action') != 'list')
+            if editing or (request.method == 'POST' and request.endpoint in ('web.wp', 'intake.import_file')):
+                abort(403, description='Data penelitian tidak diubah. Untuk latihan perubahan gunakan RUN_DEMO.bat.')
+
+    from .accounts import bp as accounts
+    from .individual import bp as individual
+    for bp in (web, manage, intake, accounts, individual):
         app.register_blueprint(bp)
     register(app)
+    app.config['ACCOUNT_ROUTES'] = True
 
     @app.errorhandler(HTTPException)
     def http_error(err):

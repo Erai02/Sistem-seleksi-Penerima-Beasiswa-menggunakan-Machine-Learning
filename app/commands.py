@@ -2,13 +2,12 @@
 import csv
 import hashlib
 import json
-import re
 from pathlib import Path
 import click
-from werkzeug.security import generate_password_hash
+from .accounts import account_write, add_account
 from ml.engine import train, rank, predict, agreement
 from .modelio import publish, active_bundle, compatible_bundle
-from .store import db, User, spec, matrix, seed_parameters
+from .store import db, spec, matrix, seed_parameters
 
 
 def _key(code):
@@ -39,14 +38,15 @@ def register(app):
 
     @app.cli.command('create-admin')
     @click.option('--username', prompt='Nama pengguna')
-    @click.password_option(prompt='Kata sandi baru', confirmation_prompt=True)
-    def create_admin(username, password):
-        if not re.fullmatch(r'[a-zA-Z0-9_.-]{1,48}',username) or not 12 <= len(password) <= 128:
-            raise click.ClickException('Nama akun tidak valid atau panjang kata sandi bukan 12–128 karakter.')
-        if db.session.scalar(db.select(User).filter_by(username=username)):
-            raise click.ClickException('Nama pengguna sudah terpakai.')
-        db.session.add(User(username=username,role='admin',password_hash=generate_password_hash(password)))
-        db.session.commit(); click.echo('Akun admin dibuat.')
+    def create_admin(username):
+        """Buat admin dengan prompt rahasia. CLI selalu memakai kebijakan nonlokal."""
+        password = click.prompt('Kata sandi baru', hide_input=True, confirmation_prompt='Konfirmasi kata sandi')
+        try:
+            with account_write():
+                add_account(username, 'admin', password, password)
+        except ValueError as exc:
+            raise click.ClickException(str(exc)) from None
+        click.echo('Akun admin dibuat.')
 
     @app.cli.command('train')
     @click.option('--seed', type=click.IntRange(0,2**32-1), default=88, show_default=True)

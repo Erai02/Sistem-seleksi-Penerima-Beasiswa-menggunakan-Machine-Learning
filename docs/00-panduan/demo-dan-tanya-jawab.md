@@ -4,14 +4,7 @@
 
 ## Buka hasil final secara lokal
 
-Dari PowerShell di root repository dengan venv proyek terpasang:
-
-```powershell
-Remove-Item Env:RELATIONAL_SNAPSHOT, Env:VALIDATION_SNAPSHOT -ErrorAction SilentlyContinue
-& .\.venv\Scripts\python.exe -m flask --app app.relational_site run --host 127.0.0.1 --port 5000
-```
-
-Buka `http://127.0.0.1:5000/evaluasi` sebagai admin/pimpinan: 10 sah dari 11, WP 6/10, MLP pembanding 5/10. Kedua variabel tidak diperlukan pada sesi baru. Perintah pertama hanya membersihkan pilihan sesi lama; bila dikonfigurasi permanen atau di `.env` lokal, pemilik perlu menghapus pilihan latihan di sana.
+Klik `SETUP.bat` sekali, lalu `RUN_WEBSITE.bat` untuk melihat hasil penelitian sebagai petugas berizin. Buka Evaluasi: 10 sah dari 11 penilaian, WP 6/10, MLP pembanding 5/10. Gunakan `RUN_DEMO.bat` untuk mengubah data, bukan snapshot penelitian. Pada instalasi demo baru, buat Admin pertama di halaman setup. Siapkan akun Penilai dan Pimpinan lewat menu pengguna.
 
 ## Sebelum membuka proyektor
 

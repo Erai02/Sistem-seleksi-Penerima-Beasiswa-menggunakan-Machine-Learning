@@ -140,12 +140,13 @@ _FORM = '''{% extends "base.html" %}{% block title %}Impor penilaian{% endblock 
 <p>Gunakan ID dengan awalan 1–4 huruf kapital dan 3–12 digit. Isi <code>consent</code> dengan <strong>ya</strong>
    hanya setelah memeriksa persetujuan asli. Satu baris tidak valid membatalkan seluruh impor.</p>
 {% if error %}<p role="alert" class="alert alert-danger">{{ error }}</p>{% endif %}
+{% if config.RESEARCH_DESKTOP %}<p class="alert alert-info">Impor dinonaktifkan pada salinan penelitian. Untuk perubahan, gunakan RUN_DEMO.bat.</p>{% else %}
 <form method="post" enctype="multipart/form-data" class="panel">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <label for="file">Salinan CSV (UTF-8) atau XLSX (satu lembar; tanpa rumus)</label>
   <input class="form-control my-2" id="file" type="file" name="file" accept=".csv,.xlsx" required>
   <button class="btn btn-primary">Validasi dan simpan</button>
-</form>
+</form>{% endif %}
 <h2 class="mt-3">Unduh skor saat ini</h2>
 <p>Hanya ID dan skor kriteria, tanpa nilai mentah. Simpan di lokasi terbatas di luar Git.</p>
 <a href="{{ url_for('intake.export_scores', fmt='csv') }}">Unduh CSV</a> ·

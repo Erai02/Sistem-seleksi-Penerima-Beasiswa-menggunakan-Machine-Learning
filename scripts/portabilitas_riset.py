@@ -44,6 +44,11 @@ def verified(path, key, pins):
         raise ValueError('Berkas wajib tidak tersedia.')
     with path.open('rb') as f:
         data = f.read(2**20 + 1)
+    if len(data) <= 2**20 and key in ('metrics', 'summary'):
+        from app.research_summary import matching_json_bytes
+        pinned = matching_json_bytes(data, pins[key])
+        if pinned is not None:
+            return pinned
     if len(data) > 2**20 or hashlib.sha256(data).hexdigest() != pins[key]:
         raise ValueError('Artefak berbeda dari salinan tepercaya.')
     return data

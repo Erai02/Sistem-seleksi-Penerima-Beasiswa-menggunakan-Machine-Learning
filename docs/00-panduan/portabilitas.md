@@ -1,6 +1,18 @@
 # Menjalankan aplikasi di komputer anggota
 
-Pilih mode menurut kebutuhan. Clone pada HEAD lokal `e7ab01a` hanya memuat README di `app/` dan `ml/`; **tidak dapat menjalankan rilis ini**. Gunakan revisi sumber lengkap setelah ketua menyetujui dan mengirimkannya. Pengguna baru tidak memerlukan riwayat Git privat, data survei atau model penelitian untuk demo. Jangan menyalin seluruh folder proyek atau `instance/`.
+**Jalur untuk anggota:** gunakan empat launcher di [root proyek](../../README.md). `SETUP.bat` menyiapkan lingkungan Python dan memeriksa sumber lokal; `RUN_WEBSITE.bat` menjalankan salinan kerja penelitian hanya untuk penggunaan dataset yang diizinkan; `RUN_DEMO.bat` menjalankan latihan sintetis terpisah; `RUN_TESTS.bat` menjalankan pengujian otomatis. Jangan menyalin seluruh checkout kepada penerima yang hanya berhak memakai demo. Pengembangan dan pengiriman perubahan melalui GitHub tetap manual oleh pemilik sesuai aturan kontribusi.
+
+### Memilih mode dan menjaga akun
+
+Gunakan launcher pada Windows dan drive lokal. `SETUP.bat` menyiapkan lingkungan Python 3.13 terpisah di `%LOCALAPPDATA%\BeasiswaDesktop` untuk lokasi proyek tersebut; paket mengikuti `requirements-win-py313.lock`. Sediakan akses ke sumber paket tepercaya atau cache yang lengkap. Jangan pindah/hapus folder keadaan lokal untuk mengatasi masalah login. Memindahkan folder proyek berarti instalasi desktop yang berbeda. Jika launcher menyatakan snapshot tidak lengkap/tidak cocok, konfirmasikan sumber dengan pemilik. Jangan mengganti atau melatih ulang model kelompok.
+
+Pada instalasi riset baru, salinan kerja mewarisi akun snapshot. Halaman setup hanya dapat membuat Admin ketika tidak ada Admin. Jangan menggunakan atau menebak sandi orang lain. Admin lokal dapat membuat akun lewat **Kelola pengguna**; bila akses Admin asli tidak tersedia, mintalah pemilik yang berwenang menangani akses. Untuk mengetes setup dari nol, pilih demo. Sandi lokal 1–128 karakter boleh angka/huruf/simbol, tidak boleh kosong atau spasi saja; konfirmasi harus sama. Gunakan sandi unik yang kuat meskipun di lokal, khususnya untuk data nyata. Mode nonlokal tetap memerlukan minimal 12 karakter.
+
+### Mengaktifkan eksperimen pada data penelitian
+
+Demo sintetis mengaktifkan menu secara lokal. Pada riset, izin pemilik dataset diperlukan dan fitur default **nonaktif**. Hanya setelah izin dikonfirmasi, pemilik instalasi dapat membuka pengaturan Windows **Edit environment variables for your account → User variables → New**, memberi nama `BEASISWA_INDIVIDUAL_INSTALL` dan nilai nama folder instalasi persis seperti yang ditampilkan launcher oleh `SETUP.bat`. Tutup server lama dan jalankan ulang `RUN_WEBSITE.bat` dari sesi Windows yang sudah membaca pengaturan baru. Untuk menonaktifkan, hapus variabel tersebut dan mulai ulang. Pengaturan ini tidak mengubah Git/snapshot, tidak memberi peran petugas, dan bukan bukti izin dataset atau distribusi. Jangan menjalankan beberapa instalasi dengan satu nilai yang ditebak.
+
+### Referensi teknis jalur terdahulu (bukan prosedur instalasi desktop)
 
 | Tujuan | Factory Flask | Isi awal |
 |---|---|---|
@@ -10,48 +22,22 @@ Pilih mode menurut kebutuhan. Clone pada HEAD lokal `e7ab01a` hanya memuat READM
 | Periksa 110 alternatif dan arsip penelitian | `app.relational_site`, `RELATIONAL_SNAPSHOT=research-v2` | Hanya pada mesin dengan snapshot penuh yang sudah diizinkan. SQLite, bukan MySQL. Jangan mengubah bobot, mengimpor atau menjalankan latihan di sini. |
 | UAT untuk perubahan kriteria, atau MySQL terisolasi | `app.relational_site`, `RELATIONAL_SNAPSHOT=latihan-v2` | SQLite latihan, atau database MySQL **latihan** yang baru dan kosong melalui `RELATIONAL_DATABASE_URL`. Perintah ada di [skema v2](../../database/relasional-v2.md). |
 
-## 1. Instalasi dan demo aman
+## 1. Launcher anggota: setup, demo dan website
 
-Dari root salinan sumber di PowerShell Windows, gunakan direktori lokal baru. Prasyarat: `uv`, Python **3.13.15** yang sudah terpasang dan cache `uv` berisi semua paket Windows pada lockfile. Perintah berikut tidak mengunduh Python atau dependensi. Jika cache belum lengkap, berhenti dan minta paket yang sesuai dari pengelola; jangan mengganti versi model. Untuk wheelhouse lokal tepercaya, tambahkan `--no-index --find-links $wheelhouse` pada perintah instalasi, dengan `$wheelhouse` menunjuk folder wheel tersebut.
+Pada Windows, buka salinan proyek tepercaya pada drive lokal. Jalankan `SETUP.bat` satu kali; launcher menyiapkan lingkungan Python 3.13 terpisah di `%LOCALAPPDATA%\BeasiswaDesktop` dan memeriksa kesesuaian snapshot yang tersedia. Jika setup gagal atau sumber tidak cocok, berhenti dan hubungi pemilik—jangan pindah/hapus penyimpanan, mengganti snapshot, atau mengganti model. Setelah berhasil:
 
-```powershell
-$ErrorActionPreference = 'Stop'
-uv --offline --no-python-downloads venv --python 3.13.15 .venv
-if ($LASTEXITCODE -ne 0) { throw 'Python lokal tidak siap.' }
-$py = '.\.venv\Scripts\python.exe'
-uv --offline pip install --python $py -r requirements-win-py313.lock
-if ($LASTEXITCODE -ne 0) { throw 'Paket lokal belum lengkap.' }
-uv --offline pip check --python $py
-if ($LASTEXITCODE -ne 0) { throw 'Dependensi belum cocok.' }
-& $py -m scripts.portabilitas demo
-& $py -m flask --app scripts.portabilitas:demo_app create-admin
-& $py -m flask --app scripts.portabilitas:demo_app run --host 127.0.0.1 --port 5000
-```
+- `RUN_DEMO.bat`: latihan terpisah dengan fixture sintetis; gunakan untuk eksplorasi dan UAT. Data demo bukan bukti eksperimen penelitian.
+- `RUN_WEBSITE.bat`: situs lokal penelitian hanya jika pemilik dataset mengizinkan penggunaan dataset pada instalasi itu. Aplikasi membuka browser melalui loopback; bukan situs publik.
+- `RUN_TESTS.bat`: jalankan tes otomatis pada salinan tes terisolasi; tes bukan UAT mahasiswa.
 
-Buka `http://127.0.0.1:5000/prediksi`. Buat sandi lokal saat diminta; tidak ada akun bawaan. Gunakan admin untuk membuat akun penilai dan pimpinan. Penilai menghitung WP dan mengekspor skor; pimpinan membuka arsip dan mengunduh laporan peringkat. Pada `/evaluasi`, metrik demo berasal dari kontrol sintetis, bukan survei. Hentikan server dengan Ctrl+C. Inisialisasi `demo` hanya sekali; setelah restart cukup gunakan `run`. Untuk mode kosong, ganti `demo` dengan `kosong` dan `demo_app` dengan `kosong_app`. Tidak membutuhkan `.env`, snapshot, ekspor formulir, atau akses MySQL. Tes lengkap hanya tersedia di salinan sumber yang menyertakan `tests/` dan `database/tests/`, bukan daftar runtime minimal.
+Pada browser, `/setup` hanya ditawarkan bila belum ada Admin. Buat akun Admin pertama sendiri; launcher riset baru dapat mewarisi akun snapshot, sehingga biasanya masuk lewat `/login`. Tidak ada akun atau sandi bawaan. Jangan menebak atau memakai kredensial orang lain. Admin menambahkan akun pribadi petugas melalui **Dasbor → Kelola pengguna**; pemegang akun mengubah sandi sendiri melalui **Pengaturan akun** dan memasukkan sandi saat ini. Dalam launcher lokal, sandi 1–128 karakter diperbolehkan, asalkan bukan kosong/spasi saja dan konfirmasi sama; pilih sandi kuat dan unik. Batas minimal 12 karakter tetap berlaku di luar mode lokal tepercaya.
 
-## 2. Pemulihan model penelitian tanpa daftar individu
+Untuk mengembangkan atau menyerahkan perubahan, GitHub tetap dikelola manual oleh pemilik: pilih hanya perubahan yang memang diizinkan, tinjau status dan diff sebelum commit/push, lalu minta tinjauan anggota sesuai [aturan kontribusi](../../CONTRIBUTING.md). Launcher tidak melakukan Git, dan commit bukan bukti otomatis kepengarangan. Jangan masukkan dataset, DB/keadaan lokal, hasil individual, arsip privat, kredensial, atau tangkapan browser yang memuat data pribadi ke GitHub. Tanpa log dan tangkapan mahasiswa yang benar-benar dilakukan, jangan mengklaim UAT atau bukti browser.
 
-Model sumber bukan berkas untuk Git: bundle asli berisi sidik ID anggota kohor. **Jangan mengirim `model.joblib` asli**, termasuk bersama snapshot SQLite, backup v1, CSV, atau manifest split. Hak berbagi model dan hasil agregat harus dinilai terpisah dari izin riset. Tanpa persetujuan, gunakan demo sintetis. Tidak ada mekanisme yang dapat memulihkan 110 baris nyata dari agregat saja.
+Rujukan factory Flask dan perintah operator di bawah adalah jalur teknis terdahulu, **bukan** cara menjalankan situs desktop anggota. `create-admin` pada CLI tersebut memakai kebijakan nonlokal (minimal 12 karakter), tidak membuat akun melalui mode lokal launcher, dan tidak perlu dijalankan untuk alur desktop di atas. Tes lengkap memerlukan salinan sumber dengan `tests/` dan `database/tests/`.
 
-Hanya pemilik pada mesin riset, setelah izin serta penerima ditetapkan: pilih direktori lokal **baru** dalam lokasi dengan izin sistem berkas terbatas. Di root proyek sesudah `$py` ditetapkan:
+Jika login lokal gagal lima kali dalam 30 detik, tunggu sesuai pesan sebelum mencoba lagi. Batas berlaku untuk proses situs lokal, bukan kunci permanen pada akun. Gunakan akun Windows pribadi: localhost tidak memisahkan pengguna atau proses lain pada komputer yang sama.
 
-```powershell
-& $py -m scripts.portabilitas siapkan --sumber instance/research-v2 --tujuan instance/paket-inferensi --berizin
-& $py -m scripts.portabilitas periksa --sumber instance/paket-inferensi
-```
+## 2. Batasan artefak model penelitian
 
-Perintah pertama memverifikasi hash empat berkas sumber serta versi runtime sebelum membaca model. Ia mempertahankan estimator yang sudah terlatih dan ambangnya, bukan melatih ulang; hanya menerbitkan pointer model, model inferensi tanpa daftar sidik ID, metrik agregat tanpa sidik split, dan ringkasan validasi. Tidak mengikutkan DB, akun, manifest ataupun data per alternatif. Empat berkas terpilih tetap terbatas, bukan dataset anonim atau izin publikasi. `--berizin` menegaskan keputusan pemilik, bukan menggantikannya. Jangan memasukkan atau menyalin berkas lain ke dalam direktori itu. Jangan memakai kanal publik.
-
-Pada mesin penerima berizin, simpan empat berkas dalam struktur aslinya di folder terbatas yang baru. Ketik lokasinya saat diminta; jalankan dari sumber aplikasi tepercaya yang sama:
-
-```powershell
-$paket = Read-Host 'Lokasi folder paket inferensi dari pemilik'
-& $py -m scripts.portabilitas periksa --sumber $paket
-# Hanya lanjut bila periksa exit 0
-& $py -m scripts.portabilitas restore --sumber $paket --berizin
-& $py -m flask --app scripts.portabilitas:riset_app create-admin
-& $py -m flask --app scripts.portabilitas:riset_app run --host 127.0.0.1 --port 5000
-```
-
-Hasil ada di `instance/portabilitas-riset/`; `/evaluasi` untuk admin/pimpinan dan `/prediksi` untuk publik lokal. Jangan mengubah model/parameter atau memakai mode ini untuk menguji kontribusi personal. Gunakan drive lokal dengan akses terbatas; drive jaringan terpetakan, UNC dan junction ditolak di Windows. Jangan gunakan direktori yang disinkronkan ke cloud. Sumber dan tujuan harus terpisah; tujuan yang sudah ada ditolak. Saat startup, aplikasi memeriksa paket dan memuat model dari byte yang telah diperiksa. Prediksi dan evaluasi memakai salinan proses itu, bukan membaca ulang berkas paket; restart kembali memeriksa berkas. Jika cek versi atau hash gagal, hentikan; **jangan** mengganti pin dengan hash berkas yang diterima. Pin ini untuk baseline sembilan pasangan sah; evaluasi lanjutan yang berbeda perlu verifikasi dan peninjauan baru. Di mesin riset, `app.relational_site` memilih [validasi final sepuluh kasus](../../tests/validasi-narasumber.md) otomatis dan menolak berjalan bila ringkasannya tidak tersedia. Demo penerima bukan situs hasil final.
+`RUN_WEBSITE.bat` memverifikasi model kelompok dan ringkasan evaluasinya sebelum memakai keduanya. Anggota tidak perlu menyiapkan paket model, melatih ulang model kelompok, atau menggantinya untuk eksperimen personal. Bundle model sumber memuat sidik ID anggota kohor. **Jangan mengirim `model.joblib` asli**, snapshot SQLite, backup, CSV mentah, manifest split, arsip individual atau hasil unduhan ke GitHub maupun kanal publik. Izin penggunaan dataset, izin penggunaan model, dan izin distribusi adalah keputusan terpisah. Tanpa izin yang sesuai, gunakan `RUN_DEMO.bat` dengan data sintetis. Prosedur pemulihan artefak penelitian bukan petunjuk untuk anggota atau tugas eksperimen individual; pemilik yang berwenang harus mengelolanya melalui proses terkontrol.

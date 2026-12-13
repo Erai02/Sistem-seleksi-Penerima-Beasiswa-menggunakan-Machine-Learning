@@ -6,6 +6,8 @@
 <p class="mt-2">Alternatif valid: {{valid_count}} (semua nilai cocok dengan skala aktif).</p>
 <section class="panel my-3"><h2>Alat kerja</h2><div class="actions">
   {% if g.user.role in ('admin','penilai') %}<a class="btn btn-outline-primary" href="{{ url_for('manage.index') }}">Manajemen data</a>{% endif %}
+  {% if g.user.role == 'admin' %}<a class="btn btn-outline-primary" href="{{ url_for('manage.users') }}">Kelola pengguna</a>{% endif %}
+  {% if config.INDIVIDUAL_ENABLED and g.user.role in ('admin','penilai') %}<a class="btn btn-primary" href="{{ url_for('individual.index') }}">Eksperimen Individual</a>{% endif %}
   {% if g.user.role == 'penilai' %}<a class="btn btn-outline-primary" href="{{ url_for('intake.import_file') }}">Impor dan unduh skor</a>{% endif %}
   {% if g.user.role in ('penilai','pimpinan') %}<a class="btn btn-outline-primary" href="{{ url_for('web.wp') }}">Riwayat dan peringkat</a>{% endif %}
 </div></section>

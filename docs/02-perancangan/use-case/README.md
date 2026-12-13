@@ -16,4 +16,4 @@ Versi integrasi mempertahankan asosiasi sebagai **partisipasi, bukan urutan**. A
 | Mahasiswa/tamu | UC10–11 | Informasi dan prediksi dari nilai kriteria, tanpa bobot, identitas atau login. Jika model tidak cocok, tidak ada label pengganti. |
 | Operator lokal | UC12–13 | Pelatihan dua model dan validasi manual adalah dua perintah CLI berbeda; bukan hak akun admin, penilai ataupun pimpinan. |
 
-[Rute, kriteria penerimaan dan pengujian](../../01-analisis/audit-integrasi.md) · [balancing DFD](../dfd/README.md).
+Rute dan kriteria penerimaan individual dijelaskan dalam [diagram pelengkap terpisah](../akses-individual.md); hal itu bukan persetujuan/perubahan use case asli. [Audit kebutuhan/akses](../../01-analisis/audit-integrasi.md) · [balancing DFD](../dfd/README.md).

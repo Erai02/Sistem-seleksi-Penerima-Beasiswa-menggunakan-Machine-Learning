@@ -37,4 +37,4 @@ Setiap baris di bawah mewakili **dua arus**. Akhiran `i`: aktor → proses; `o`:
 | D5 Model & metrik | Model kelompok, versi, ambang, metadata kohor dan metrik per model/split; meliputi artefak lokal. |
 | D6 Jejak prediksi | Label dan sidik parameter untuk prediksi yang berhasil; bukan sumber CSV peringkat. |
 
-ID simpanan yang berulang menunjuk kelompok yang sama. Model fisik tidak diturunkan dari jumlah kotak. [Pemetaan rute dan bukti uji](../../01-analisis/audit-integrasi.md).
+ID simpanan yang berulang menunjuk kelompok yang sama. Model fisik tidak diturunkan dari jumlah kotak. Arsip SQLite individual opsional terpisah dari D1–D6 dan tidak ditulis kembali ke penyimpanan kelompok; lihat [rancangan pelengkap](../akses-individual.md). [Pemetaan rute dan kriteria](../../01-analisis/audit-integrasi.md).

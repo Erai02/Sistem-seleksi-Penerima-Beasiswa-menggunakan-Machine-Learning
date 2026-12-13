@@ -1,6 +1,6 @@
 # Indeks penyerahan akhir UAS
 
-Semua path relatif terhadap root repository. Ini daftar untuk menyiapkan penyerahan kepada dosen, **bukan daftar staging atau instruksi menyalin folder**. Tentukan penerima, izin dan kanal lebih dahulu. Tanpa izin distribusi data/model, serahkan sumber demo yang ditinjau; presentasikan hasil penelitian hanya kepada pemeriksa yang berhak.
+Path sumber relatif terhadap root repository. Pengecualian: struktur bukti `submissions/individual/` berada di direktori privat **di luar repository**; aturan `.gitignore` saat ini tidak aktif. Ini daftar untuk menyiapkan penyerahan kepada dosen, **bukan daftar staging atau instruksi menyalin folder**. Tentukan penerima, izin dan kanal lebih dahulu. Tanpa izin distribusi data/model, serahkan sumber demo yang ditinjau; presentasikan hasil penelitian hanya kepada pemeriksa yang berhak.
 
 ## Apa yang diserahkan, dan kepada siapa
 

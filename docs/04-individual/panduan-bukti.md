@@ -4,7 +4,7 @@ Ada dua pekerjaan yang tidak boleh dicampur: **hitung tangan dan interpretasi** 
 
 ## 1. Siapkan tempat bukti privat
 
-Semua lokasi berikut relatif terhadap root repo. Untuk 0088, akar paketnya `submissions/individual/0088/`. Buat subfolder berikut **secara lokal saat dibutuhkan**. Anggota lain memakai struktur yang sama di akar masing-masing pada [formulir anggota](formulir-anggota.md).
+Semua lokasi bukti berikut relatif terhadap direktori privat milik mahasiswa **di luar checkout**. Untuk 0088, akar paketnya `submissions/individual/0088/`. Buat subfolder berikut **secara lokal saat dibutuhkan**. Anggota lain memakai struktur yang sama di akar masing-masing pada [formulir anggota](formulir-anggota.md).
 
 | Di bawah akar paket | Apa yang disimpan mahasiswa |
 |---|---|
@@ -14,7 +14,7 @@ Semua lokasi berikut relatif terhadap root repo. Untuk 0088, akar paketnya `subm
 | `uat-1/`, `uat-2/` | Satu folder per skenario: `log.md` untuk langkah dan hasil aktual, `layar/` untuk tangkapan yang dirujuk log. |
 | `jurnal/`, `refleksi/` | Catatan harian aktual dan jawaban refleksi masing-masing, beserta rujukan bukti yang boleh diperiksa. |
 
-Uji aturan tanpa membuat berkas: `git check-ignore -v -- submissions/individual/0088/uat-1/log.md` harus menunjuk `/submissions/` di [.gitignore](../../.gitignore). Jika tidak, jangan taruh bukti di checkout itu. Git ignore **bukan** enkripsi, izin berbagi, atau perlindungan berkas yang sudah terlacak. Gunakan penyimpanan terbatas; jangan pakai `git add -f`, sinkronisasi publik, chat, atau tautan terbuka. Di dokumen bersama cukup status dan jumlah bukti, tanpa NIM lengkap, isi per kasus, alamat privat, atau kredensial.
+Jangan menyimpan bukti di checkout, chat, drive bersama, atau sinkronisasi publik. Di dokumen bersama cukup status dan jumlah bukti. Jangan sertakan nama akun, NIM lengkap, profil responden, foto atau kredensial.
 
 ## 2. Hitung tangan tiga alternatif nyata → `wp-manual/`
 
@@ -33,17 +33,7 @@ Uji aturan tanpa membuat berkas: `git check-ignore -v -- submissions/individual/
 
 ## 4. Siapkan demo dan UAT pada fixture
 
-Dari root repo, gunakan sesi PowerShell khusus untuk SQLite latihan. Perintah ini untuk mahasiswa ketika siap; jangan tampilkan nilai variabel koneksi. [Panduan basis latihan dan pemulihan](../../database/relasional-v2.md) menjelaskan instalasi kosong; [factory](../../app/relational_site.py) memilih snapshot penelitian bila mode latihan tidak disetel.
-
-```powershell
-$env:FLASK_SKIP_DOTENV = '1'
-$env:RELATIONAL_SNAPSHOT = 'latihan-v2'
-if ($env:RELATIONAL_DATABASE_URL) { throw 'Hentikan: panduan ini khusus SQLite latihan tanpa URL eksternal.' }
-$py = '.\.venv\Scripts\python.exe'
-& $py -m flask --app app.relational_site run --host 127.0.0.1 --port 5000
-```
-
-Jika latihan masih kosong, hentikan server; ikuti bagian *Instalasi kosong/latihan* untuk `init-db` dan `create-admin` **hanya dalam sesi latihan yang sama**. Admin mengelola akun latihan penilai di `/manage/users`. Siapkan fixture sesuai [prasyarat UAT](../../tests/uat.md): hanya C1–C5 dan **dua** alternatif kontrol bernilai lengkap, dengan skor C4 berbeda. Penilai dapat memeriksa alternatif di `/manage/students` dan kelengkapan di `/manage/assessments`. Jangan impor survei, menyalin snapshot penelitian, memigrasi, atau melatih model untuk demo. Bila fixture/peran tidak tersedia, catat prasyarat yang kurang dan berhenti.
+Klik `SETUP.bat`, kemudian `RUN_DEMO.bat`. Pada latihan baru buat Admin di `/setup`, masuk, lalu buat akun Penilai lewat **Kelola pengguna**. Jika Admin sudah ada, gunakan akun yang tersedia. Latihan ini terpisah dari `RUN_WEBSITE.bat`; jangan salin survei atau mengosongkan basis demo milik anggota. Prasyarat dua kontrol pada [rancangan UAT](../../tests/uat.md) berbeda dari demo awal dengan 64 kontrol. Untuk skenario yang mensyaratkan tepat dua kontrol, siapkan instalasi latihan tersendiri dan cek kondisi awal; jika berbeda, jangan mencatatnya sebagai eksekusi skenario tersebut.
 
 Sebelum mulai, hentikan server dan siapkan titik pemulihan basis **latihan** sesuai prosedur lokal. Mulai tiap skenario dari titik yang sama. Catat versi aplikasi, tanggal dan jam aktual, peran (bukan nama akun), konfigurasi awal, dan tujuan. Cocokkan pembagian skenario dengan tim: ID atau gambar yang berbeda tidak membuat dua tujuan uji menjadi berbeda. Keunikan lintas anggota belum terverifikasi.
 

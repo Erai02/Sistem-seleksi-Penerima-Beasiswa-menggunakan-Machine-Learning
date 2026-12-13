@@ -130,7 +130,7 @@ def test_user_crud_and_roles(app):
     assert pimpinan.get('/manage/students').status_code == 403
     assert admin.get('/manage/assessments').status_code == 403
     assert admin.get(url).status_code == 200
-    assert post_form(admin, url + '/new', username='uji_baru', password=initial, role='penilai').status_code == 302
+    assert post_form(admin, url + '/new', username='uji_baru', password=initial, confirm_password=initial, role='penilai').status_code == 302
     with app.app_context():
         user = User.query.filter_by(username='uji_baru').one()
         assert check_password_hash(user.password_hash, initial)

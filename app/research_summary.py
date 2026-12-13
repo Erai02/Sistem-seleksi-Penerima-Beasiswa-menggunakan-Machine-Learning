@@ -4,6 +4,19 @@ import json
 from pathlib import Path
 
 
+def matching_json_bytes(data, digest):
+    """Accept only the pinned bytes or the same text after Git's EOL conversion."""
+    if hashlib.sha256(data).hexdigest() == digest:
+        return data
+    lf = data.replace(b'\r\n', b'\n')
+    crlf = lf.replace(b'\n', b'\r\n')
+    if b'\r' not in lf and data in (lf, crlf):
+        for candidate in (lf, crlf):
+            if hashlib.sha256(candidate).hexdigest() == digest:
+                return candidate
+    return None
+
+
 def final_summary_for(baseline_bytes, validation_bytes, active_run, provenance_bytes):
     """Return a bound final aggregate only when its snapshot provenance is valid."""
     try:
@@ -12,7 +25,7 @@ def final_summary_for(baseline_bytes, validation_bytes, active_run, provenance_b
         provenance = json.loads(provenance_bytes)
         group_run = baseline['runs']['kelompok']
         if (not isinstance(group_run, str) or not group_run or active_run != group_run
-                or provenance['baseline_summary_sha256'] != hashlib.sha256(baseline_bytes).hexdigest()
+                or matching_json_bytes(baseline_bytes, provenance['baseline_summary_sha256']) is None
                 or validation['n_valid'] != baseline['n_valid']):
             return None
         agg = validation_for(validation_bytes, group_run)
