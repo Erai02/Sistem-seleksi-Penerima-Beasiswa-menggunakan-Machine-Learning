@@ -63,8 +63,14 @@ def group(source, pins=None):
     metrics = verified(parent / 'metrics.json', 'metrics', pins)
     report = json.loads(metrics)
     versions = {'python': platform.python_version(), 'sklearn': version('scikit-learn'), 'numpy': version('numpy')}
-    if report['scope'] != 'kelompok' or report['versions'] != versions:
-        raise ValueError('Lingkup/versi model tidak cocok. Jangan memuat joblib.')
+    if report['scope'] != 'kelompok':
+        raise ValueError('Model riset harus berasal dari eksperimen kelompok.')
+    if report['versions'] != versions:
+        expected = report['versions']
+        if expected.get('python') != versions['python']:
+            raise ValueError(f"Model memerlukan Python {expected.get('python')}. Python aktif {versions['python']}. "
+                             "Pasang versi yang sesuai lewat Python Install Manager dan jalankan SETUP.bat.")
+        raise ValueError('Versi paket model berbeda. Periksa requirements-win-py313.lock dan jalankan SETUP.bat.')
     return run, {Path('models/active'): pointer, Path('models', run, 'metrics.json'): metrics,
                  Path('models', run, 'model.joblib'): verified(parent / 'model.joblib', 'model', pins)}
 

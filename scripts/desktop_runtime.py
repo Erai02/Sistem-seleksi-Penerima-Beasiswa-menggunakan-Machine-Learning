@@ -28,11 +28,14 @@ def locked_python(exe, lock):
 from pathlib import Path
 folder = Path(sys.argv[1])
 assert sys.version_info[:2] == (3, 13) and Path(sys.prefix) == folder and sys.prefix != sys.base_prefix
+if sys.argv[3] == '3.13.15':
+ assert sys.version_info[:3] == (3, 13, 15)
 for line in Path(sys.argv[2]).read_text('ascii').splitlines():
  if line and not line.startswith('#'):
   name, version = line.split('=='); assert m.version(name) == version
 """
-    quiet([exe, '-I', '-B', '-c', check, exe.parents[1], lock], cwd=exe.parents[1])
+    import platform
+    quiet([exe, '-I', '-B', '-c', check, exe.parents[1], lock, platform.python_version()], cwd=exe.parents[1])
     return exe
 
 
@@ -55,12 +58,11 @@ def existing_runtime(state, lock):
 
 
 def new_runtime(state, lock):
-    base = state / ('venv-' + uuid4().hex)
-    base.mkdir(mode=0o700)  # never install into an existing or foreign environment
-    exe = base / 'Scripts/python.exe'
+    # Pick the interpreter before allocating a new folder. A project may have
+    # been set up for demo with another 3.13 patch before receiving the model.
+    python = sys.executable if sys.version_info[:2] == (3, 13) else None
     uv = shutil.which('uv')
-    if uv:
-        # Prefer the exact reviewed patch version if installed. Never download Python.
+    if uv and sys.version_info[:3] != (3, 13, 15):
         for version in ('3.13.15', '3.13'):
             try:
                 python = quiet([uv, 'python', 'find', '--system', '--no-config',
@@ -68,31 +70,41 @@ def new_runtime(state, lock):
                 break
             except subprocess.CalledProcessError:
                 continue
-        else:
-            raise RuntimeError('Python 3.13 lokal belum ditemukan.')
+    if not python and shutil.which('py'):
+        try:
+            python = quiet(['py', '-3.13', '-I', '-B', '-c', 'import sys; print(sys.executable)'], cwd=state)
+        except subprocess.CalledProcessError:
+            pass
+    if not python:
+        raise RuntimeError('Pasang Python Install Manager dari python.org, jalankan pymanager install 3.13.15, lalu buka kembali launcher.')
+
+    base = state / ('venv-' + uuid4().hex)
+    base.mkdir(mode=0o700)
+    exe = base / 'Scripts/python.exe'
+    if uv:
         quiet([uv, 'venv', '--no-project', '--no-config', '--no-python-downloads',
                '--python', python, base], cwd=state)
         quiet([uv, 'pip', 'install', '--no-config', '--only-binary', ':all:', '--link-mode', 'copy',
                '--python', exe, '-r', lock], cwd=state)
     else:
-        launcher = ([sys.executable] if sys.version_info[:2] == (3, 13) else ['py', '-3.13'])
-        quiet([*launcher, '-I', '-B', '-m', 'venv', base], cwd=state)
+        quiet([python, '-I', '-B', '-m', 'venv', base], cwd=state)
         quiet([exe, '-I', '-B', '-m', 'pip', '--isolated', 'install', '--no-input',
                '--no-compile', '--only-binary=:all:', '-r', lock], cwd=state)
     locked_python(exe, lock)
     (base / 'desktop-owner').write_text(str(state), encoding='utf-8')
     marker = local(state / 'runtime-v1.json')
-    # Preserve unrelated files or invalid metadata rather than overwriting user work.
-    if marker.exists():
-        marker.rename(state / ('old-runtime-' + uuid4().hex + '.json'))
-    with marker.open('x', encoding='ascii') as stream:
+    pending = state / (base.name + '.json')
+    with pending.open('x', encoding='ascii') as stream:
         json.dump(base.name, stream)
+    if marker.exists():
+        shutil.copyfile(marker, state / ('old-runtime-' + uuid4().hex + '.json'))
+    pending.replace(marker)
     return exe
 
 
 def test_tree(project, dest):
     patterns = ('*.bat', 'requirements-win-py313.lock', 'app/*.py', 'app/templates/**/*.html',
-                'app/static/**/*.css', 'app/static/**/*.js', 'ml/*.py', 'scripts/*.py',
+                'app/static/**/*.css', 'app/static/**/*.js', 'ml/*.py', 'scripts/*.py', 'scripts/launch.cmd',
                 'scripts/laporan/*.py', 'tests/test_*.py', 'database/*.py',
                 'database/integrasi_v1.sql', 'database/tests/test_*.py')
     for pattern in patterns:
@@ -128,9 +140,7 @@ def main(mode):
     state = state_for(ROOT)
     python = existing_runtime(state, LOCK)
     if python is None:
-        if mode != 'setup':
-            print('Lingkungan belum siap. Jalankan SETUP.bat terlebih dahulu.')
-            return 2
+        print('Menyiapkan lingkungan lokal dan paket dari requirements-win-py313.lock. Tunggu hingga selesai.', flush=True)
         python = new_runtime(state, LOCK)
     if mode == 'tests':
         return run_tests(python, state)
@@ -142,6 +152,16 @@ if __name__ == '__main__':
         raise SystemExit(main(sys.argv[1]))
     except KeyboardInterrupt:
         raise SystemExit(130)
-    except Exception:
-        print('Gagal: periksa Python 3.13, requirements-win-py313.lock, akses paket dan folder lokal. Data lama tidak dihapus.')
+    except (ValueError, RuntimeError) as error:
+        print(f'Peluncur berhenti. {error}')
+        raise SystemExit(2)
+    except subprocess.TimeoutExpired:
+        print('Waktu instalasi habis. Periksa koneksi ke sumber paket dan ulangi SETUP.bat.')
+        raise SystemExit(2)
+    except subprocess.CalledProcessError as error:
+        step = 'instalasi paket' if 'install' in error.cmd else 'pemeriksaan Python dan versi paket'
+        print(f'Gagal pada tahap {step}. Periksa Python 3.13, koneksi PyPI dan requirements-win-py313.lock.')
+        raise SystemExit(2)
+    except OSError as error:
+        print(f'Gagal mengakses {error.filename or "folder instalasi"}. {error.strerror}')
         raise SystemExit(2)

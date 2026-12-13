@@ -67,6 +67,11 @@ def create_app(*, working_db=None, local_accounts=False, individual_enabled=Fals
         except (OSError, ValueError, KeyError, TypeError) as exc:
             raise RuntimeError('Evaluasi lanjutan tidak lengkap atau berbeda baseline.') from exc
         summary = overlay_summary
+    # Direct Flask launches on Windows must never write predictions or accounts
+    # into the pinned database that future desktop launches verify.
+    if final and working_db is None and os.name == 'nt' and os.environ.get('FLASK_RUN_FROM_CLI') == 'true':
+        from scripts.desktop import research_db, state_for
+        working_db = research_db(directory / 'web.sqlite3', state_for(root.parent))
     config = {'SCHEMA_RELATIONAL':True, 'SQLALCHEMY_DATABASE_URI':uri,
               'MODEL_DIR':str(directory/'models'), 'RESEARCH_SUMMARY':summary}
     if working_db is None:

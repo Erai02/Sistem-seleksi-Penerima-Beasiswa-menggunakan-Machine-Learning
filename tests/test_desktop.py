@@ -17,6 +17,7 @@ def test_installation_scope(tmp_path, monkeypatch):
     d = desktop()
     project = tmp_path / 'a project'; project.mkdir()
     other = tmp_path / 'other project'; other.mkdir()
+    monkeypatch.delenv('BEASISWA_DATA_HOME', raising=False)
     monkeypatch.setenv('LOCALAPPDATA', str(tmp_path / 'local app data'))
     state = d.state_for(project)
     assert state == d.state_for(project) and state != d.state_for(other)
@@ -118,3 +119,68 @@ def test_setup_accepts_absent_research_but_rejects_partial(tmp_path, monkeypatch
     (tmp_path / 'instance/validasi-berikut').mkdir(parents=True)
     with pytest.raises((ValueError, OSError)):
         d.check_research()
+
+def test_profile_in_git_uses_sibling_storage(tmp_path, monkeypatch):
+    d = desktop()
+    profile = tmp_path / 'profile'
+    (profile / '.git').mkdir(parents=True)
+    project = tmp_path / 'source'
+    project.mkdir()
+    monkeypatch.delenv('BEASISWA_DATA_HOME', raising=False)
+    monkeypatch.setenv('LOCALAPPDATA', str(profile / 'AppData'))
+    state = d.state_for(project)
+    assert state.parent == tmp_path / 'BeasiswaDesktop'
+    monkeypatch.setenv('BEASISWA_DATA_HOME', str(profile))
+    with pytest.raises(ValueError):
+        d.state_for(project)
+
+
+def test_login_survives_opening_another_local_server(tmp_path):
+    import re
+    import secrets
+    from http.cookiejar import CookieJar
+    from urllib.parse import urlencode, urlsplit
+    from urllib.request import build_opener, HTTPCookieProcessor, ProxyHandler
+    from app.relational import initialize
+    from app.store import db
+
+    d = desktop()
+    browser = build_opener(ProxyHandler({}), HTTPCookieProcessor(CookieJar()))
+    password = secrets.token_urlsafe(20)
+
+    def page(url, data=None):
+        with browser.open(url, data, timeout=10) as response:
+            return response.url, response.read().decode()
+
+    def form(html):
+        token = re.search(r'name="csrf_token" value="([^"]+)"', html).group(1)
+        return urlencode(dict(csrf_token=token, username='fixture', password=password,
+                               confirm_password=password)).encode()
+
+    def second_server(url):
+        page(url)
+
+    def first_server(url):
+        canonical, html = page(url.replace('127.0.0.1', 'localhost'))
+        assert canonical == url
+        login, html = page(url, form(html))
+        assert urlsplit(login).path == '/login'
+        d.serve(other, '/login', opener=second_server, once=True)
+        dashboard, _ = page(login, form(html))
+        assert urlsplit(dashboard).path == '/dashboard'
+        assert urlsplit(page(dashboard)[0]).path == '/dashboard'
+
+    (tmp_path / 'first').mkdir()
+    (tmp_path / 'other').mkdir()
+    first = d.demo_at(tmp_path / 'first')
+    other = d.demo_at(tmp_path / 'other')
+    for site in (first, other):
+        with site.app_context():
+            initialize()
+    try:
+        d.serve(first, '/setup', opener=first_server, once=True)
+    finally:
+        for site in (first, other):
+            with site.app_context():
+                db.session.remove()
+                db.engine.dispose()

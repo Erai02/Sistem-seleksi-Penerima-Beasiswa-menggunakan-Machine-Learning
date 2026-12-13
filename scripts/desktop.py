@@ -31,12 +31,17 @@ def local(path):
 
 def state_for(project):
     project = local(project).resolve(strict=True)
-    base = local(os.environ.get('LOCALAPPDATA', ''))
+    base = local(os.environ.get('BEASISWA_DATA_HOME') or os.environ.get('LOCALAPPDATA', ''))
+    # Windows profiles can themselves be Git checkouts. Keep the previous sibling
+    # location for installations that already used it on those machines.
+    if not os.environ.get('BEASISWA_DATA_HOME') and not base.is_relative_to(project) and any(
+            (parent / '.git').exists() for parent in (base, *base.parents)):
+        base = project.parent
     tag = hashlib.sha256(os.fsencode(os.path.normcase(str(project)))).hexdigest()[:24]
     dest = local(base / 'BeasiswaDesktop' / tag)
     if dest.is_relative_to(project) or project.is_relative_to(dest) or any(
             (p / '.git').exists() for p in (dest, *dest.parents)):
-        raise ValueError('Penyimpanan privat harus di luar repositori.')
+        raise ValueError('Pilih BEASISWA_DATA_HOME di folder lokal pribadi di luar repositori Git.')
     for p in (base / 'BeasiswaDesktop', dest):
         p.mkdir(mode=0o700, parents=True, exist_ok=True)
     return dest
@@ -154,6 +159,7 @@ def entry_page(site):
 
 
 def serve(site, entry, *, opener, once=False):
+    from flask import redirect, request
     from http.client import HTTPConnection
     from threading import Thread
     from werkzeug.serving import make_server, WSGIRequestHandler
@@ -165,7 +171,17 @@ def serve(site, entry, *, opener, once=False):
     # Never probe a port first or trust a service that happens to be listening.
     host = '127.0.0.1'
     server = make_server(host, 0, site, request_handler=Quiet)
-    site.config['TRUSTED_HOSTS'] = [host]
+    site.config['TRUSTED_HOSTS'] = [host, 'localhost']
+    # Cookies are scoped to the host, not the TCP port. Each running server
+    # signs its own session and must leave other windows' CSRF cookies alone.
+    site.config['SESSION_COOKIE_NAME'] = f'beasiswa_{server.server_port}'
+
+    @site.before_request
+    def canonical_local_address():
+        if request.method in ('GET', 'HEAD') and request.host.partition(':')[0].lower() == 'localhost':
+            path = request.full_path if request.query_string else request.path
+            return redirect(f'http://{host}:{server.server_port}{path}')
+
     worker = Thread(target=server.serve_forever, daemon=True)
     worker.start()
     try:
@@ -174,10 +190,14 @@ def serve(site, entry, *, opener, once=False):
             if client.getresponse().status != 200:
                 raise RuntimeError('Halaman awal lokal belum siap.')
         url = f'http://{host}:{server.server_port}{entry}'
-        if opener:
-            opener(url)
         if not once:
             print(f'Situs lokal: {url} (Ctrl+C untuk berhenti).', flush=True)
+        if opener:
+            try:
+                opener(url)
+            except OSError:
+                print('Buka alamat situs lokal di atas melalui browser.')
+        if not once:
             while worker.is_alive():
                 worker.join(0.5)
     finally:
@@ -215,13 +235,18 @@ def main(mode):
     logging.disable(logging.CRITICAL)
     state = state_for(ROOT)
     if mode == 'setup':
-        available = check_research()
+        try:
+            available = check_research()
+        except (ValueError, RuntimeError, OSError) as error:
+            print('Lingkungan demo dan tes siap. Pemeriksaan riset gagal.')
+            print(error)
+            return 2
         print('SETUP siap. Riset cocok.' if available else 'SETUP siap untuk demo dan tes; snapshot riset tidak tersedia.')
+        print('Klik RUN_DEMO.bat untuk latihan. Akun latihan terpisah dari akun penelitian.')
         if available:
-            print('Individual riset NONAKTIF secara default. Hanya dengan izin pemilik untuk instalasi ini:')
-            print('Windows > Edit environment variables for your account > User variables > New')
-            print('Nama: BEASISWA_INDIVIDUAL_INSTALL   Nilai:', state.name)
-            print('Buka kembali RUN_WEBSITE.bat. Hapus variabel untuk mencabut izin pada proses berikutnya.')
+            print('Klik RUN_WEBSITE.bat untuk membuka penelitian dengan akun dari pengelola.')
+            if not individual_allowed(state):
+                print('Khusus eksperimen individual berizin, nilai BEASISWA_INDIVIDUAL_INSTALL:', state.name)
         return 0
     site = loopback_site(mode, state)
     once = os.environ.get('BEASISWA_NONINTERACTIVE') == '1'
@@ -239,6 +264,9 @@ if __name__ == '__main__':
         raise SystemExit(main(sys.argv[1]))
     except KeyboardInterrupt:
         raise SystemExit(130)
+    except (ValueError, RuntimeError, FileNotFoundError, PermissionError) as error:
+        print(f'Peluncur berhenti. {error}')
+        raise SystemExit(2)
     except Exception:
         if sys.argv[1] in ('setup', 'research'):
             print('Ditolak: snapshot research-v2/validasi-berikut, Python/paket, atau salinan kerja tidak lengkap atau tidak cocok. Tidak beralih mode.')

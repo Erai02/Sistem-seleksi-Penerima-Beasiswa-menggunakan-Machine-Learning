@@ -4,12 +4,18 @@ Aplikasi web lokal untuk menilai alternatif dengan Weighted Product (WP) dan mem
 
 ## Menjalankan di Windows
 
-Jalankan dari folder proyek lokal (path boleh mengandung spasi). Jangan memakai `.venv` hasil salinan komputer lain. Tidak perlu membuat akun lewat terminal, melakukan migrasi atau melatih ulang model kelompok.
+Gunakan Windows 64-bit dengan Python 3.13.15 untuk model riset saat ini. Jika perlu, pasang Python Install Manager dari python.org dan jalankan `pymanager install 3.13.15`. Simpan proyek di drive lokal. Saat pertama dijalankan atau ketika versi paket berubah, peluncur menyiapkan lingkungan sesuai `requirements-win-py313.lock`. Siapkan koneksi ke PyPI atau cache paket lengkap.
 
-1. Klik **SETUP.bat**. Gunakan Python yang kompatibel dengan artefak tersimpan; versi penelitian: CPython 3.13.15 pada Windows, dependensi di `requirements-win-py313.lock`.
-2. Untuk latihan tanpa data responden, klik **RUN_DEMO.bat**. Buat Admin pertama di `/setup` bila belum ada. Gunakan mode ini untuk latihan CRUD, WP, perubahan bobot/skala dan UAT.
-3. Hanya bila berhak mengakses data penelitian, klik **RUN_WEBSITE.bat**. Gunakan akun yang telah ada jika Admin sudah tersedia. Aplikasi lokal memakai salinan SQLite, model **kelompok** dan ringkasan final. Jika pemeriksaan gagal, jangan mengisi kekosongan dengan model demo, model individual atau training baru.
-4. Klik **RUN_TESTS.bat** untuk uji teknis. Biarkan jendela server terbuka selama website digunakan; hentikan dari jendela tersebut sesudah selesai.
+| Tujuan | Klik dua kali | Alternatif dari terminal di folder proyek |
+|---|---|---|
+| Latihan dan buat admin pertama | `RUN_DEMO.bat` | `py -3.13 -m scripts.desktop_runtime demo` |
+| Penelitian dengan akun dari pengelola | `RUN_WEBSITE.bat` | `py -3.13 -m scripts.desktop_runtime research` |
+| Periksa instalasi dan kecocokan riset | `SETUP.bat` | `py -3.13 -m scripts.desktop_runtime setup` |
+| Jalankan tes otomatis | `RUN_TESTS.bat` | `py -3.13 -m scripts.desktop_runtime tests` |
+
+**Masuk ke website.** Biarkan terminal terbuka. Gunakan alamat yang tercetak pada sesi tersebut, termasuk nomor port. Jika memakai `localhost` dengan port yang sama, browser diarahkan ke `127.0.0.1`. Akun latihan dan penelitian terpisah. Halaman login menyebut mode aktif. Setelah server dimulai ulang, masuk lagi dari alamat baru. Hentikan server dengan Ctrl+C sebelum menarik pembaruan Git.
+
+**Setelah pull.** Gunakan folder proyek yang sama agar akun lokal tetap terbaca. Setiap lokasi clone memiliki instalasi sendiri. Penyimpanan standar ada di `%LOCALAPPDATA%\BeasiswaDesktop`. Jika profil Windows termasuk dalam Git, peluncur mencoba folder `BeasiswaDesktop` di sebelah proyek. Jika lokasi itu juga berada dalam Git, arahkan variabel pengguna `BEASISWA_DATA_HOME` ke folder pribadi yang sudah ada di luar Git. Perubahan lokasi penyimpanan akan memilih instalasi berbeda.
 
 **Setelah login:** Admin mengelola akun petugas. Semua petugas dapat membuka Pengaturan akun. Penilai mengelola penilaian dan WP; Pimpinan dapat mengekspor arsip peringkat. Pada instalasi yang mengizinkannya, Admin/Penilai menemukan **Eksperimen Individual** di Dasbor. Gunakan empat digit NIM sendiri, termasuk nol di depan. Mahasiswa tetap dapat menggunakan `/prediksi` tanpa akun. [Panduan anggota](docs/04-individual/README.md) · [instalasi dan pemisahan data](docs/00-panduan/portabilitas.md) · [demo](docs/00-panduan/demo-dan-tanya-jawab.md).
 

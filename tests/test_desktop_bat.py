@@ -20,6 +20,7 @@ def test_batch_dispatch(tmp_path, name, expected):
     for bat in LAUNCHERS:
         assert (ROOT / bat).is_file(), 'Missing desktop launcher'
         shutil.copyfile(ROOT / bat, project / bat)
+    shutil.copyfile(ROOT / 'scripts/launch.cmd', project / 'scripts/launch.cmd')
     # Probe the actual batch/CLI boundary, including propagation of nonzero exits.
     (project / 'scripts/desktop_runtime.py').write_text(
         'import os, sys\nfrom pathlib import Path\n'
