@@ -9,7 +9,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 LAUNCHERS = {'SETUP.bat': 'setup', 'RUN_WEBSITE.bat': 'research',
-             'RUN_DEMO.bat': 'demo', 'RUN_TESTS.bat': 'tests'}
+             'RUN_DEMO.bat': 'research', 'RUN_TESTS.bat': 'tests'}
 
 
 @pytest.mark.skipif(os.name != 'nt', reason='requires cmd.exe')

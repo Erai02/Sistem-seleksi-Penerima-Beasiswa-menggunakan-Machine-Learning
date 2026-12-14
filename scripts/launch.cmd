@@ -7,7 +7,7 @@ set "VIRTUAL_ENV="
 set "helper=%~dp0desktop_runtime.py"
 set "mode=%~1"
 if "%mode%"=="research" echo Membuka website penelitian. Biarkan jendela ini terbuka.
-if "%mode%"=="demo" echo Membuka website latihan. Biarkan jendela ini terbuka.
+if "%mode%"=="demo" echo Membuka website penelitian. Biarkan jendela ini terbuka.
 if "%mode%"=="setup" echo Memeriksa instalasi...
 if "%mode%"=="tests" echo Menjalankan pengujian...
 py -3.15 -I -B -c "pass" >nul 2>&1

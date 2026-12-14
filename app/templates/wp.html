@@ -4,7 +4,7 @@
 {% if selected and selected.has_results %}<div class="actions no-print">
   {% if g.user.role=='pimpinan' %}<a class="btn btn-primary" href="{{url_for('web.export_wp',ident=selected.id)}}">Unduh laporan CSV</a>{% endif %}
   <button type="button" class="btn btn-outline-primary" data-print>Cetak laporan</button></div>{% endif %}</div>
-{% if config.RESEARCH_DESKTOP %}<p class="alert alert-info">Arsip penelitian hanya dibaca. Untuk menghitung WP kelompok dengan perubahan data, {% if config.TRAINING_SWITCH %}pilih Latihan di halaman masuk.{% else %}buka RUN_DEMO.bat.{% endif %}</p>{% endif %}
+{% if config.RESEARCH_DESKTOP %}<p class="alert alert-info">Arsip perhitungan WP penelitian hanya dapat dilihat.</p>{% endif %}
 
 <div class="split mb-3 no-print">
 {% if g.user.role=='penilai' and not config.RESEARCH_DESKTOP %}<form class="panel" method="post"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><h2 class="h5">Hitung peringkat baru</h2><label for="basis">Dasar label kelayakan</label><select id="basis" class="form-select" name="basis"><option value="median_seluruh_alternatif">Deskriptif: median S seluruh alternatif aktif</option><option value="median_model_latih">Pembanding model: median S data latih</option></select><p class="small-note mt-2 mb-0">Alternatif dengan S ≥ ambang diberi label layak (1), selain itu tidak layak (0).</p><button class="btn btn-primary mt-3">Hitung dan simpan WP</button></form>{% endif %}
@@ -27,7 +27,7 @@
 
 <details class="mb-3" open><summary>Bobot dan normalisasi</summary><div class="table-responsive"><table class="table"><thead><tr><th>Kriteria</th><th>Jenis</th><th class="num">Bobot</th><th class="num">w / Σw</th><th class="num">Eksponen bertanda</th></tr></thead><tbody>{% for s in p.specs %}<tr><th>{{s.code}} · {{s.name}}</th><td><span class="kind {{ s.kind }}">{{s.kind}}</span></td><td class="num">{{s.weight}}</td><td class="num">{{'%.6f'|format(powers[loop.index0]|abs)}}</td><td class="num">{{'%.6f'|format(powers[loop.index0])}}</td></tr>{% endfor %}</tbody>
 <tfoot><tr><th>Jumlah</th><td></td><td class="num">{{ p.specs|sum(attribute='weight') }}</td><td class="num">1.000000</td><td></td></tr></tfoot></table></div></details>
-<details class="mb-3"><summary>Matriks skor keputusan</summary>{% if p.matrix %}<div class="table-responsive scroll-box"><table class="table table-sticky"><thead><tr><th>Alternatif</th>{% for s in p.specs %}<th class="num">{{s.code}}</th>{% endfor %}</tr></thead><tbody>{% for r in p.rows %}<tr><th>{{r.code}}</th>{% for v in p.matrix[r.code] %}<td class="num">{{v}}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% else %}<p>Arsip lama ini tidak menyimpan matriks; nilai sekarang tidak digunakan untuk mengisinya kembali.</p>{% endif %}</details>
+<details class="mb-3"{% if g.user.role == 'admin' %} open{% endif %}><summary>Matriks skor keputusan</summary>{% if p.matrix %}<div class="table-responsive scroll-box"><table class="table table-sticky"><thead><tr><th>Alternatif</th>{% for s in p.specs %}<th class="num">{{s.code}}</th>{% endfor %}</tr></thead><tbody>{% for r in p.rows %}<tr><th>{{r.code}}</th>{% for v in p.matrix[r.code] %}<td class="num">{{v}}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% else %}<p>Arsip lama ini tidak menyimpan matriks; nilai sekarang tidak digunakan untuk mengisinya kembali.</p>{% endif %}</details>
 
 <h3 class="mt-4">Vektor S, vektor V, dan peringkat</h3>
 {% set vmax = (rows|map(attribute='v')|max) if rows else 1 %}

@@ -82,8 +82,8 @@ def test_demo_persists_accounts_and_synthetic_archive(tmp_path):
                 user.username, user.role, user.password_hash = 'local-fixture', 'admin', 'not-a-password'
                 db.session.add(user); db.session.commit()
             db.session.remove(); db.engine.dispose()
-    inspect(d.loopback_site('demo', tmp_path), True)
-    inspect(d.loopback_site('demo', tmp_path), False)
+    inspect(d.synthetic_site(tmp_path), True)
+    inspect(d.synthetic_site(tmp_path), False)
     assert not (tmp_path / 'research').exists()
 
 
@@ -186,54 +186,14 @@ def test_login_survives_opening_another_local_server(tmp_path):
                 db.engine.dispose()
 
 
-def test_website_serves_both_admin_logins_in_isolation(tmp_path):
-    from app.relational import initialize
-    from app.store import db
-
+@pytest.mark.parametrize('mode', ['research', 'demo'])
+def test_both_launchers_require_research_without_demo_fallback(tmp_path, monkeypatch, mode):
     d = desktop()
-    main = tmp_path / 'main'
-    main.mkdir()
-    site = d.demo_at(main)
-    site.config.update(TESTING=True, RESEARCH_DESKTOP=True, DESKTOP_DEMO=False,
-                       SESSION_COOKIE_NAME='research_test', TRUSTED_HOSTS=['localhost'])
-    with site.app_context():
-        initialize()
-    d.mount_training(site, tmp_path, lambda: None)
-    browser = site.test_client()
-
-    def token(path):
-        import re
-        page = browser.get(path)
-        assert page.status_code == 200
-        return re.search(r'name="csrf_token" value="([^"]+)"', page.text).group(1)
-
-    def credentials(path, password):
-        return dict(username='admin', password=password, confirm_password=password,
-                    csrf_token=token(path))
-
-    try:
-        assert browser.post('/setup', data=credentials('/setup', 'research-only')).status_code == 302
-        assert 'Latihan' in browser.get('/login').text
-        assert browser.post('/buka-latihan').status_code == 400
-        assert not (tmp_path / 'latihan-v2').exists()
-        opened = browser.post('/buka-latihan', data={'csrf_token': token('/login')})
-        assert opened.status_code == 303 and opened.location == '/latihan/setup'
-        assert browser.get('/latihan/static/site.css').status_code == 200
-        created = browser.post(opened.location, data=credentials(opened.location, 'practice-only'))
-        assert created.location == '/latihan/login'
-        assert browser.post('/buka-latihan', data={'csrf_token': token('/login')}).location == created.location
-        assert browser.post('/login', data=credentials('/login', 'practice-only')).status_code == 401
-        assert browser.post('/latihan/login', data=credentials('/latihan/login', 'practice-only')).location == '/latihan/dashboard'
-        assert browser.get('/latihan/dashboard').status_code == 200
-        assert browser.get('/dashboard').location == '/login'
-        assert browser.post('/login', data=credentials('/login', 'research-only')).location == '/dashboard'
-        assert browser.get('/dashboard').status_code == 200
-        assert browser.get('/latihan/dashboard').status_code == 200
-        assert browser.post('/latihan/logout', data={'csrf_token': token('/latihan/dashboard')}).status_code == 302
-        assert browser.get('/latihan/dashboard').location == '/latihan/login'
-        assert browser.get('/dashboard').status_code == 200
-    finally:
-        for app in [site, *site.wsgi_app.mounts.values()]:
-            with app.app_context():
-                db.session.remove()
-                db.engine.dispose()
+    project = tmp_path / 'project'
+    project.mkdir()
+    monkeypatch.setattr(d, 'ROOT', project)
+    state = tmp_path / 'state'
+    state.mkdir()
+    with pytest.raises(FileNotFoundError):
+        d.loopback_site(mode, state)
+    assert not (state / 'latihan-v2').exists()

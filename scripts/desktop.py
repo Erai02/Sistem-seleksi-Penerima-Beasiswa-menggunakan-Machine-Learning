@@ -118,7 +118,7 @@ def demo_at(dest):
 
 def loopback_site(mode, state):
     """Used only with serve(), which has no configurable bind address."""
-    if mode == 'research':
+    if mode in ('research', 'demo'):
         from app.relational_site import create_app
         from app.research_summary import matching_json_bytes
         from sqlalchemy.engine import make_url
@@ -136,8 +136,11 @@ def loopback_site(mode, state):
                 or Path(make_url(site.config['SQLALCHEMY_DATABASE_URI']).database or '') != target):
             raise RuntimeError('Factory riset aman belum tersedia.')
         return site
-    if mode != 'demo':
-        raise ValueError('Mode tidak dikenal.')
+    raise ValueError('Mode tidak dikenal.')
+
+
+def synthetic_site(state):
+    """Synthetic data for isolated QA only. Never used by desktop launchers."""
     dest = local(state / 'latihan-v2')
     if not ready(dest):
         from app.relational import initialize
@@ -158,39 +161,7 @@ def entry_page(site):
         return '/setup' if db.session.scalar(db.select(User.id).where(User.role == 'admin').limit(1)) is None else '/login'
 
 
-def mount_training(site, state, canonical_local_address):
-    """Enable an explicit mode switch on the single-threaded local website."""
-    from flask import abort, redirect
-    from werkzeug.middleware.dispatcher import DispatcherMiddleware
-    from app.security import local_account_mode
-
-    prefix = '/latihan'
-    dispatcher = DispatcherMiddleware(site.wsgi_app)
-    site.wsgi_app = dispatcher
-    site.config['TRAINING_SWITCH'] = True
-
-    @site.post('/buka-latihan')
-    def open_training():
-        # The main site's CSRF check runs before any local data is created.
-        if not local_account_mode():
-            abort(403)
-        demo = dispatcher.mounts.get(prefix)
-        if demo is None:
-            try:
-                demo = loopback_site('demo', state)
-            except (OSError, ValueError, RuntimeError):
-                abort(503, description='Data latihan lokal belum bisa dibuka. Periksa instalasi latihan.')
-            demo.config.update(
-                TRUSTED_HOSTS=site.config['TRUSTED_HOSTS'],
-                APPLICATION_ROOT=prefix, SESSION_COOKIE_PATH=prefix,
-                SESSION_COOKIE_NAME=site.config['SESSION_COOKIE_NAME'] + '_latihan',
-                TRAINING_SWITCH=True)
-            demo.before_request(canonical_local_address)
-            dispatcher.mounts[prefix] = demo
-        return redirect(prefix + entry_page(demo), code=303)
-
-
-def serve(site, entry, *, opener, once=False, training_state=None):
+def serve(site, entry, *, opener, once=False):
     from flask import redirect, request
     from http.client import HTTPConnection
     from threading import Thread
@@ -212,10 +183,7 @@ def serve(site, entry, *, opener, once=False, training_state=None):
     def canonical_local_address():
         if request.method in ('GET', 'HEAD') and request.host.partition(':')[0].lower() == 'localhost':
             path = request.full_path if request.query_string else request.path
-            return redirect(f'http://{host}:{server.server_port}{request.script_root}{path}')
-
-    if training_state is not None:
-        mount_training(site, training_state, canonical_local_address)
+            return redirect(f'http://{host}:{server.server_port}{path}')
 
     worker = Thread(target=server.serve_forever, daemon=True)
     worker.start()
@@ -273,21 +241,20 @@ def main(mode):
         try:
             available = check_research()
         except (ValueError, RuntimeError, OSError) as error:
-            print('Lingkungan demo dan tes siap. Pemeriksaan riset gagal.')
+            print('Pemeriksaan data penelitian gagal.')
             print(error)
             return 2
-        print('SETUP siap. Riset cocok.' if available else 'SETUP siap untuk demo dan tes; snapshot riset tidak tersedia.')
-        print('Klik RUN_DEMO.bat untuk latihan. Akun latihan terpisah dari akun penelitian.')
-        if available:
-            print('Klik RUN_WEBSITE.bat, lalu pilih Penelitian atau Latihan di halaman masuk.')
-            if not individual_allowed(state):
-                print('Khusus eksperimen individual berizin, nilai BEASISWA_INDIVIDUAL_INSTALL:', state.name)
+        if not available:
+            print('Data penelitian tidak tersedia. Periksa folder instance sebelum membuka website.')
+            return 2
+        print('SETUP siap. Buka RUN_WEBSITE.bat dan masuk dengan akun penelitian lokal.')
+        if not individual_allowed(state):
+            print('Khusus eksperimen individual berizin, nilai BEASISWA_INDIVIDUAL_INSTALL:', state.name)
         return 0
     site = loopback_site(mode, state)
     once = os.environ.get('BEASISWA_NONINTERACTIVE') == '1'
     path = entry_page(site)
-    serve(site, path, opener=None if once else webbrowser.open, once=once,
-          training_state=state if mode == 'research' else None)
+    serve(site, path, opener=None if once else webbrowser.open, once=once)
     if once:
         print('Halaman lokal siap:', path)
     return 0
@@ -304,8 +271,5 @@ if __name__ == '__main__':
         print(f'Peluncur berhenti. {error}')
         raise SystemExit(2)
     except Exception:
-        if sys.argv[1] in ('setup', 'research'):
-            print('Ditolak: snapshot research-v2/validasi-berikut, Python/paket, atau salinan kerja tidak lengkap atau tidak cocok. Tidak beralih mode.')
-        else:
-            print('Demo belum siap. Periksa SETUP.bat dan penyimpanan privat. Data lama tidak dihapus.')
+        print('Periksa data penelitian, paket Python dan salinan kerja melalui SETUP.bat. Data lama tetap disimpan.')
         raise SystemExit(2)

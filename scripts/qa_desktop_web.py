@@ -146,7 +146,7 @@ def _isolated_run(project: Path, state: Path) -> dict:
 
     demo_state = state / "demo-state"
     demo_state.mkdir(mode=0o700)
-    demo = capture("synthetic_demo_factory", lambda: desktop.loopback_site("demo", demo_state))
+    demo = capture("synthetic_demo_factory", lambda: desktop.synthetic_site(demo_state))
     check("synthetic_demo_factory", demo is not None)
     if demo is not None:
         with demo.app_context():

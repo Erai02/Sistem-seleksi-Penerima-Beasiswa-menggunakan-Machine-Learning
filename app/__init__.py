@@ -39,7 +39,7 @@ def create_app(test_config=None):
             editing = (request.blueprint == 'manage' and args.get('key') in
                        {'criteria', 'scales', 'students', 'assessments'} and args.get('action') != 'list')
             if editing or (request.method == 'POST' and request.endpoint in ('web.wp', 'intake.import_file')):
-                abort(403, description='Data penelitian tidak diubah. Untuk latihan perubahan gunakan RUN_DEMO.bat.')
+                abort(403, description='Data penelitian hanya dapat dilihat.')
 
     from .accounts import bp as accounts
     from .individual import bp as individual

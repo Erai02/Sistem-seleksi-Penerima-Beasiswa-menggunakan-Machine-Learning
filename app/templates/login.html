@@ -1,11 +1,10 @@
 {% extends 'base.html' %}{% import 'accounts/fields.html' as f %}
 {% block title %}Masuk{% endblock %}{% block content %}
 <section class="panel narrow"><p class="eyebrow">AKSES PETUGAS{% if config.RESEARCH_DESKTOP %} · PENELITIAN{% elif config.LOCAL_ACCOUNT_MODE %} · LATIHAN{% endif %}</p><h1>Masuk ke dasbor</h1>
-{% include 'accounts/mode.html' %}
 {% if offer_setup %}<p>Belum ada admin. <a href="{{ url_for('accounts.setup') }}">Buat admin pertama</a>.</p>{% elif config.RESEARCH_DESKTOP %}
-<p>Gunakan akun penelitian dari pengelola.{% if config.TRAINING_SWITCH %} Jika kamu membuat akun di RUN_DEMO.bat, pilih <strong>Latihan</strong> di atas.{% endif %}</p>
+<p>Gunakan akun petugas yang terdaftar di salinan lokal penelitian ini.</p>
 {% elif config.LOCAL_ACCOUNT_MODE %}
-<p>Gunakan akun latihan yang dibuat di laptop ini. Kamu akan melihat data contoh.</p>
+<p>Gunakan akun latihan yang dibuat di instalasi ini.</p>
 {% else %}<p>Gunakan akun yang diberikan administrator.</p>{% endif %}
 {% if error %}<p role="alert" class="alert alert-danger">{{ error }}</p>{% endif %}
 <form method="post">{{ f.token() }}{{ f.username() }}{{ f.password('password', 'Kata sandi', false) }}

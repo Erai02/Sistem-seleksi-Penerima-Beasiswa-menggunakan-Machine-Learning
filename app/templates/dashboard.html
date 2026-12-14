@@ -24,6 +24,7 @@
 
 <section class="panel my-3"><h2>Alat kerja</h2><div class="grid-3 mt-2">
   {% if g.user.role in ('admin','penilai') %}<a class="tool" href="{{ url_for('manage.index') }}"><strong>Manajemen data</strong><span>{% if g.user.role == 'admin' %}Akun, kriteria dan bobot, skala konversi.{% else %}Alternatif dan nilai penilaian.{% endif %}</span></a>{% endif %}
+  {% if g.user.role == 'admin' and config.RESEARCH_DESKTOP and config.LOCAL_ACCOUNT_MODE %}<a class="tool primary" href="{{ url_for('web.wp') }}"><strong>Data penelitian</strong><span>Lihat skor per kriteria, nilai S dan V, serta peringkat WP.</span></a>{% endif %}
   {% if g.user.role == 'admin' %}<a class="tool" href="{{ url_for('manage.users') }}"><strong>Kelola pengguna</strong><span>Tambah, ubah peran, reset kata sandi.</span></a>{% endif %}
   {% if g.user.role == 'penilai' %}<a class="tool" href="{{ url_for('intake.import_file') }}"><strong>Impor dan unduh skor</strong><span>Unggah CSV/XLSX berpseudonim; unduh skor kriteria.</span></a>{% endif %}
   {% if g.user.role in ('penilai','pimpinan') %}<a class="tool primary" href="{{ url_for('web.wp') }}"><strong>Riwayat dan peringkat</strong><span>Vektor S, vektor V, peringkat, dan arsip WP{% if g.user.role == 'pimpinan' %}, ekspor laporan{% endif %}.</span></a>{% endif %}

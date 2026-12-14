@@ -268,3 +268,18 @@ def test_frozen_training_threshold_and_public_model_version(site):
         assert new.payload['model_run'] is None and new.payload['threshold'] is None
         assert all(r['label'] is None for r in new.payload['rows'])
         assert Prediction.query.count() == 1
+
+
+def test_local_research_admin_can_view_but_not_modify_archive(site):
+    app, password = site
+    app.config.update(RESEARCH_DESKTOP=True, LOCAL_ACCOUNT_MODE=True)
+    browser = app.test_client()
+    assert browser.get('/wp').status_code == 302
+    assert signin(browser, 'admin', password).status_code == 302
+    assert 'Data penelitian' in browser.get('/dashboard').text
+    assert browser.get('/wp').status_code == 200
+    assert browser.post('/wp', data={'csrf_token': token(browser, '/dashboard')}).status_code == 403
+    assert browser.get('/wp/1/laporan.csv').status_code == 403
+    assert browser.get('/wp', headers={'X-Forwarded-For': '127.0.0.1'}).status_code == 403
+    app.config['LOCAL_ACCOUNT_MODE'] = False
+    assert browser.get('/wp').status_code == 403

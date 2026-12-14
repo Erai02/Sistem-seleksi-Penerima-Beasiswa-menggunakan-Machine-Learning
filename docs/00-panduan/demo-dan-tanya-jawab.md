@@ -4,7 +4,7 @@
 
 ## Buka hasil final secara lokal
 
-Klik `SETUP.bat` sekali, lalu `RUN_WEBSITE.bat` untuk melihat hasil penelitian sebagai petugas berizin. Buka Evaluasi: 10 sah dari 11 penilaian, WP 6/10, MLP pembanding 5/10. Gunakan `RUN_DEMO.bat` untuk mengubah data, bukan snapshot penelitian. Pada instalasi demo baru, buat Admin pertama di halaman setup. Siapkan akun Penilai dan Pimpinan lewat menu pengguna.
+Jalankan `SETUP.bat` lalu `RUN_WEBSITE.bat`. Petugas berizin dapat melihat arsip WP dan evaluasi penelitian. Dari 11 penilaian, 10 sah. WP sesuai pada 6 dari 10 kasus dan MLP pembanding pada 5 dari 10 kasus. `RUN_DEMO.bat` kini membuka database penelitian yang sama. Uji perubahan hanya pada lingkungan sintetis terisolasi.
 
 ## Sebelum membuka proyektor
 

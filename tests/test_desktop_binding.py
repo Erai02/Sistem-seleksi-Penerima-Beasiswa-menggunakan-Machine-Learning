@@ -51,9 +51,9 @@ def test_research_templates_do_not_offer_unavailable_actions():
         g.user = SimpleNamespace(role='penilai')
         html = render_template('manage_list.html', resource=SimpleNamespace(label='Data', help='', columns=['Kode']),
                                rows=[(1, ['kontrol'])], key='students')
-        assert 'RUN_DEMO.bat' in html and 'Tambah data' not in html
+        assert 'hanya dapat dilihat' in html and 'Tambah data' not in html
         assert 'Tindakan' not in html and 'manage.students_edit' not in html
-        assert 'RUN_DEMO.bat' in html and 'kontrol' in html
+        assert 'RUN_DEMO.bat' not in html and 'kontrol' in html
         html = render_template_string(_FORM, headers=[])
         assert 'type="file"' not in html and 'intake.export_scores' in html
         site.config.update(RESEARCH_DESKTOP=False)

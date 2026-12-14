@@ -3,13 +3,13 @@ import csv
 from io import StringIO
 from math import isfinite
 
-from flask import Blueprint, Response, abort, g, redirect, render_template, request, session, url_for
+from flask import current_app, Blueprint, Response, abort, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash
 
 from ml.engine import rank, signed_powers
 from .manage import display_rule
 from .modelio import active_bundle, current_run
-from .security import bind_login, roles
+from .security import bind_login, roles, local_account_mode
 from .store import (Assessment, Criterion, Prediction, Student, User, convert, freeze_run, run_model,
                     db, matrix, signature, spec)
 
@@ -38,9 +38,8 @@ def index():
 
 @bp.route('/login', methods=['GET', 'POST'])
 def login():
-    from flask import current_app
     from .accounts import has_admin
-    from .security import MAX_PASSWORD, local_account_mode
+    from .security import MAX_PASSWORD
     offer_setup = ('accounts' in current_app.blueprints and local_account_mode() and not has_admin())
     if request.method == 'POST':
         budget = current_app.extensions['local_login_budget'] if current_app.config.get('LOCAL_ACCOUNT_MODE') is True else None
@@ -95,7 +94,6 @@ def dashboard():
 @roles('admin', 'pimpinan')
 def evaluation():
     import json
-    from flask import current_app
     from .modelio import location
     bundle, status = _model(spec())
     report = None
@@ -113,8 +111,12 @@ def evaluation():
 
 
 @bp.route('/wp', methods=['GET', 'POST'])
-@roles('penilai', 'pimpinan')
+@roles('penilai', 'pimpinan', 'admin')
 def wp():
+    if g.user.role == 'admin' and not (
+            current_app.config['RESEARCH_DESKTOP'] and local_account_mode()
+            and request.method in ('GET', 'HEAD')):
+        abort(403)
     WPRun = run_model()
     if request.method == 'POST':
         if g.user.role != 'penilai':

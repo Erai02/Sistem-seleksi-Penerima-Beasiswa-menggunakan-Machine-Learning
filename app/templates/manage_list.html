@@ -4,7 +4,7 @@
 <nav aria-label="Lokasi" class="crumb"><a href="{{ url_for('manage.index') }}">Pengelolaan data</a> / {{ resource.label }}</nav>
 <div class="page-head"><div><h1>{{ resource.label }}</h1><p class="lead-text">{{ resource.help }}</p></div>
 {% if not config.RESEARCH_DESKTOP %}<a class="btn btn-primary" href="{{ url_for('manage.' ~ key ~ '_new') }}">Tambah {{ resource.label|lower }}</a>{% endif %}</div>
-{% if config.RESEARCH_DESKTOP %}<p class="alert alert-info">Snapshot penelitian hanya dibaca. {% if config.TRAINING_SWITCH %}Untuk mengubah data contoh, pilih Latihan di halaman masuk.{% else %}Latihan CRUD tersedia di RUN_DEMO.bat.{% endif %}</p>{% endif %}
+{% if config.RESEARCH_DESKTOP %}<p class="alert alert-info">Data penelitian hanya dapat dilihat.</p>{% endif %}
 {% if rows %}
 {% set ns = namespace(total=0) %}{% if key == 'criteria' %}{% for id, cells in rows %}{% set ns.total = ns.total + (cells[2] or 0) %}{% endfor %}{% endif %}
 <section class="panel">

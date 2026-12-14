@@ -1,4 +1,4 @@
 @echo off
 setlocal DisableDelayedExpansion
-title SPK Beasiswa - RUN_DEMO
-"%~dp0scripts\launch.cmd" demo
+title SPK Beasiswa - Penelitian
+"%~dp0scripts\launch.cmd" research
