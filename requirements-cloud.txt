@@ -1,0 +1,11 @@
+Flask==3.1.2
+Flask-SQLAlchemy==3.1.1
+SQLAlchemy==2.0.44
+gunicorn==23.0.0
+numpy==2.2.6
+scipy==1.15.3
+scikit-learn==1.6.1
+joblib==1.5.2
+openpyxl==3.1.5
+defusedxml==0.7.1
+pandas==2.2.3

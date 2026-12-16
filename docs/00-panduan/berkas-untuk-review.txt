@@ -1,5 +1,0 @@
-app/templates/base.html
-app/templates/error.html
-app/templates/login.html
-docs/01-analisis/parameter-wp.md
-requirements.txt

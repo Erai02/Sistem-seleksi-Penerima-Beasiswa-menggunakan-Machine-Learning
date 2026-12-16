@@ -1,9 +1,0 @@
-# Penggunaan AI dan atribusi
-
-PDF soal asli membatasi bantuan AI pada penjelasan konsep, debugging, dan perbaikan bahasa. Ketua menyampaikan bahwa dosen kemudian melonggarkan batas itu untuk pengerjaan langsung karena tenggat. Naskah soal tetap dipertahankan; bukti atau kutipan izin tersendiri tidak dilampirkan. Kelompok wajib meminta arahan dosen bila perlu untuk memastikan aturan yang berlaku bagi setiap anggota.
-
-Hermes Agent (model GPT) membantu memeriksa berkas kode/dokumentasi, menyusun dan merapikan analisis, matriks peran, kriteria penerimaan, diagram integrasi tambahan, laporan Markdown dan PDF, serta melakukan pembacaan teknis/pembandingan pengujian. Kontribusi itu tidak membuat AI menjadi narasumber, pemberi persetujuan privasi, pemilik rancangan anggota, peserta UAT, atau penulis refleksi dan hitungan tulisan tangan.
-
-Rujukan untuk pernyataan penggunaan dan contoh prompt yang benar-benar dilaporkan: [deklarasi AI](../03-laporan/deklarasi-ai.md). Kelompok harus meninjau isi terhadap PDF soal, kebijakan dosen, sumber penelitian yang diberi izin, hasil yang dipastikan independen, dan kepemilikan setiap artefak sebelum menyerahkan. Deklarasi adalah atribusi penggunaan alat, bukan bukti kebenaran klaim maupun otorisasi membagikan data.
-
-Uji yang dicatat pada checklist/audit sebelumnya adalah **riwayat teknis**, bukan hasil regresi yang dijalankan sebagai bagian revisi dokumen ini, bukan pengujian penerimaan pengguna, dan bukan validasi ACL perangkat. Bila pengujian baru dijalankan, catat pelaksana, tanggal, snapshot/versi, prosedur dan keluaran aktualnya secara terpisah. Jangan menciptakan tanda tangan, tanggal kerja, riwayat commit, jawaban refleksi, UAT atau narasumber atas nama mahasiswa. Jangan menyalin data mentah/nama/profil individual ke laporan umum atau contoh prompt.
