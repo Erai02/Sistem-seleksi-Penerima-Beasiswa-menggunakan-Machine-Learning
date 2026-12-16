@@ -8,7 +8,7 @@
 <div class="table-responsive"><table class="table"><caption>Matriks keputusan tiga kasus (skor konversi)</caption><thead><tr><th>Kasus</th>{% for c in sheet.codes %}<th>{{ c }}</th>{% endfor %}</tr></thead>
 <tbody>{% for r in sheet.rows %}<tr><th>{{ loop.index }}</th>{% for score in r.converted %}<td>{{ score }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>
 {% for r in sheet.rows %}<article class="mt-3"><h3>Kasus {{ loop.index }}</h3>
-<div class="table-responsive"><table class="table"><thead><tr><th>Kriteria</th><th>Nilai mentah</th><th>Skor konversi</th><th>Substitusi</th><th>Faktor WP</th></tr></thead><tbody>
+<div class="table-responsive"><table class="table"><thead><tr><th>Kriteria</th><th>Nilai representatif skala</th><th>Skor konversi</th><th>Substitusi</th><th>Faktor WP</th></tr></thead><tbody>
 {% for c in sheet.codes %}{% set j = loop.index0 %}<tr><th scope="row">{{ c }}</th><td>{{ r.raw[j] }}</td><td>{{ r.converted[j] }}</td><td>{{ r.converted[j] }}^({{ '%+.9f'|format(sheet.powers[j]) }})</td><td>{{ '%.9f'|format(r.factors[j]) }}</td></tr>{% endfor %}</tbody></table></div>
 <p>S = {% for factor in r.factors %}{{ '%.9f'|format(factor) }}{% if not loop.last %} × {% endif %}{% endfor %} = <strong>{{ '%.9f'|format(r.s) }}</strong><br>
 V = {{ '%.9f'|format(r.s) }} / {{ '%.9f'|format(sheet.sum_s) }} = <strong>{{ '%.9f'|format(r.v) }}</strong> · Peringkat {{ r.rank }}</p></article>{% endfor %}

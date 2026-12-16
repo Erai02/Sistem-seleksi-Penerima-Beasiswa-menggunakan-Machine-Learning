@@ -18,14 +18,16 @@ bp = Blueprint('individual', __name__, url_prefix='/individual')
 
 def individual_available():
     """One request policy for navigation, reads, downloads and publication."""
-    return current_app.config.get('INDIVIDUAL_ENABLED') is True and local_account_mode()
+    return current_app.config.get('INDIVIDUAL_ENABLED') is True and (
+        local_account_mode() or (current_app.config.get('CLOUD_RESEARCH') is True
+        and getattr(g, 'user', None) is not None and g.user.role in ('admin', 'penilai')))
 
 
 @bp.before_request
 @roles('admin', 'penilai')
 def authorize():
     if not individual_available():
-        abort(403, description='Eksperimen Individual hanya tersedia melalui aplikasi localhost.')
+        abort(403, description='Eksperimen Individual hanya tersedia bagi petugas berizin.')
     g.individual_archive = Archive(current_app.config.get('INDIVIDUAL_DIR'))
     g.individual_owner = _owner()
 

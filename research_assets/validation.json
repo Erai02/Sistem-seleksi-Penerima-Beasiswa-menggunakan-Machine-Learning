@@ -1,0 +1,48 @@
+{
+  "runs": {
+    "kelompok": "0870696ed2cf4f8cb0023decaa7ce3fa",
+    "validasi": "4ef914b59fc74dc68dbba2e6ea5da8bf"
+  },
+  "validation": {
+    "n_valid": 10,
+    "n_matched": 11,
+    "n_submitted": 11,
+    "n_pool": 100,
+    "n_fit": 70,
+    "overlap": 0,
+    "wp": {
+      "labels": [
+        0,
+        1
+      ],
+      "n": 10,
+      "confusion_matrix": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          5
+        ]
+      ]
+    },
+    "ml": {
+      "labels": [
+        0,
+        1
+      ],
+      "n": 10,
+      "confusion_matrix": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          5
+        ]
+      ]
+    }
+  }
+}

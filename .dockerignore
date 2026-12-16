@@ -1,0 +1,15 @@
+**
+!Dockerfile
+!requirements-cloud.txt
+!cloud_research.py
+!cloud_start.py
+!app/
+!app/**
+!ml/
+!ml/**
+!scripts/
+!scripts/portabilitas_riset.py
+!research_assets/
+!research_assets/**
+**/__pycache__/
+**/*.pyc

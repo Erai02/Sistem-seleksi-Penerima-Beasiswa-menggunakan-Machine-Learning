@@ -17,7 +17,7 @@ Kedua model memakai pembagian yang sama. Label 1 berarti S individual ≥ median
 {% elif agg.status == 'kurang_data' %}<p>Model belum dilatih: diperlukan minimal 60 alternatif valid. Lembar tiga kasus tetap tersedia.</p>
 {% else %}<p>Evaluasi belum tersedia: variasi kelas pada bagian latih tidak cukup. Label uji tidak diubah.</p>{% endif %}
 <a href="{{ url_for('.aggregate', ident=ident) }}">Unduh ringkasan agregat (JSON, tanpa data per kasus)</a></section>
-<section class="panel"><h2>Lembar WP privat</h2><p>Berisi nilai mentah. Simpan hanya di lokasi yang berizin.</p>
+<section class="panel"><h2>Lembar WP privat</h2><p>Berisi nilai representatif skala. Simpan hanya di lokasi yang berizin.</p>
 <p><a href="{{ url_for('.worksheet', ident=ident) }}">Unduh lembar privat (HTML)</a></p>
 <details><summary>Lihat hitungan tiga kasus</summary>{% include 'individual_sheet.html' %}</details></section>
 {% endblock %}
