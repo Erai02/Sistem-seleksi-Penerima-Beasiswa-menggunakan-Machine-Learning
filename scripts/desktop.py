@@ -1,12 +1,19 @@
 """Local Windows desktop launcher. No runtime state belongs in the checkout."""
 import hashlib
+import hmac
+import json
 import os
-from pathlib import Path
+import re
+import secrets
+import sqlite3
 import stat
+import sys
 import tempfile
 from contextlib import closing, contextmanager
+from pathlib import Path
 
 ROOT = Path(__file__).absolute().parents[1]
+
 
 
 def local(path):
@@ -29,18 +36,28 @@ def local(path):
     return path
 
 
-def state_for(project):
+def state_for(project, *, create=True):
+    """Private local WORK, reusing the legacy path only when that WORK exists."""
     project = local(project).resolve(strict=True)
-    base = local(os.environ.get('LOCALAPPDATA', ''))
-    tag = hashlib.sha256(os.fsencode(os.path.normcase(str(project)))).hexdigest()[:24]
-    dest = local(base / 'BeasiswaDesktop' / tag)
+    home = local(local(os.environ.get('LOCALAPPDATA', '')) / 'BeasiswaDesktop')
+    dest = local(home / 'local-v1')
+    # Keep one existing WORK from earlier releases; never read a checkout ID.
+    # Do not merge accounts/archives when a profile has multiple old workspaces.
+    def has_work(folder):
+        return any(local(folder / key).exists() for key in ('research', 'latihan-v2'))
+    if home.is_dir() and not has_work(dest):
+        older = [local(p) for p in home.iterdir() if re.fullmatch('[a-f0-9]{32}', p.name)
+                 and local(p).is_dir() and has_work(p)]
+        if len(older) == 1:
+            dest = older[0]
+        elif len(older) > 1:
+            raise DesktopError('Ada beberapa salinan kerja lama dalam profil ini. Tidak ada data yang digabung atau ditimpa; tinjau bersama pengelola.')
     if dest.is_relative_to(project) or project.is_relative_to(dest) or any(
             (p / '.git').exists() for p in (dest, *dest.parents)):
         raise ValueError('Penyimpanan privat harus di luar repositori.')
-    for p in (base / 'BeasiswaDesktop', dest):
-        p.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if create:
+        dest.mkdir(mode=0o700, parents=True, exist_ok=True)
     return dest
-
 
 # Reviewed, closed research-v2 database (not a digest supplied by the snapshot).
 SOURCE_DB_SHA256 = '75beda136d686a30bdf5705c0a2d0bb6c14655580d0d3f3e9b289235d067f41e'
@@ -97,8 +114,46 @@ def research_db(source, state):
     return database_path(dest)
 
 
-def individual_allowed(state):
-    return os.environ.get('BEASISWA_INDIVIDUAL_INSTALL') == state.name
+class DesktopError(ValueError):
+    """Safe launcher messages only, never include input values or OS errors."""
+
+
+@contextmanager
+def phase(message):
+    try:
+        yield
+    except DesktopError:
+        raise
+    except Exception:
+        raise DesktopError(message) from None
+
+
+def install_secret(state, mode):
+    """Publish once, no replacement, including during concurrent first starts."""
+    from scripts.private_files import private_acl, read_small
+    target = local(state / 'session-secret-v1')
+    with phase('Secret sesi privat bermasalah. Periksa ACL dan pulihkan dari backup; jangan timpa WORK.'):
+        private_acl(state)
+        if not target.exists():
+            # Windows rename (unlike replace) cannot clobber another creator.
+            with tempfile.TemporaryDirectory(dir=state, prefix='secret-') as temp:
+                pending = Path(temp) / 'new'
+                pending.touch(exist_ok=False)
+                private_acl(pending)
+                pending.write_bytes(secrets.token_bytes(32))
+                try:
+                    pending.rename(target)
+                except FileExistsError:
+                    pass
+        private_acl(target)
+        key = read_small(target, 32)
+        if len(key) != 32:
+            raise ValueError
+        # Browser cookies for the same host do not isolate loopback ports.
+        return hmac.digest(key, mode.encode('ascii'), 'sha256')
+
+
+
 
 
 def demo_at(dest):
@@ -114,22 +169,12 @@ def demo_at(dest):
 def loopback_site(mode, state):
     """Used only with serve(), which has no configurable bind address."""
     if mode == 'research':
-        from app.relational_site import create_app
-        from app.research_summary import matching_json_bytes
-        from sqlalchemy.engine import make_url
-        for key in ('RELATIONAL_SNAPSHOT', 'VALIDATION_SNAPSHOT', 'RELATIONAL_DATABASE_URL'):
-            os.environ.pop(key, None)
-        target = research_db(ROOT / 'instance/research-v2/web.sqlite3', state)
-        dest = local(target.parent / 'individual')
-        allowed = individual_allowed(state)
-        if allowed:
-            dest.mkdir(mode=0o700, exist_ok=True)
-        site = create_app(working_db=target, local_accounts=True,
-                          individual_enabled=allowed, individual_dir=dest)
-        if ('portable_group' not in site.extensions or not site.config.get('LOCAL_ACCOUNT_MODE')
-                or matching_json_bytes(site.config['RESEARCH_SUMMARY'], FINAL_SUMMARY_SHA256) is None
-                or Path(make_url(site.config['SQLALCHEMY_DATABASE_URI']).database or '') != target):
-            raise RuntimeError('Factory riset aman belum tersedia.')
+        from scripts.research_bootstrap import research_site
+        files = research_inputs()
+        with phase('Riset gagal: periksa versi model, validasi dan integritas salinan kerja.'):
+            site = validate_provision(research_site, state, files)
+        site.secret_key = install_secret(state, 'research')
+        site.config['SESSION_COOKIE_NAME'] = 'research_session'
         return site
     if mode != 'demo':
         raise ValueError('Mode tidak dikenal.')
@@ -144,7 +189,10 @@ def loopback_site(mode, state):
                 seed_demo()  # fixture only; never called for research or on restart
             finally:
                 db.session.remove(); db.engine.dispose()
-    return demo_at(dest)
+    site = demo_at(dest)
+    site.secret_key = install_secret(state, 'demo')
+    site.config['SESSION_COOKIE_NAME'] = 'demo_session'
+    return site
 
 
 def entry_page(site):
@@ -164,6 +212,7 @@ def serve(site, entry, *, opener, once=False):
 
     # Never probe a port first or trust a service that happens to be listening.
     host = '127.0.0.1'
+    # Bind exclusively to IPv4 loopback; Flask still enforces login and CSRF.
     server = make_server(host, 0, site, request_handler=Quiet)
     site.config['TRUSTED_HOSTS'] = [host]
     worker = Thread(target=server.serve_forever, daemon=True)
@@ -175,7 +224,14 @@ def serve(site, entry, *, opener, once=False):
                 raise RuntimeError('Halaman awal lokal belum siap.')
         url = f'http://{host}:{server.server_port}{entry}'
         if opener:
-            opener(url)
+            try:
+                opened = opener(url)
+            except DesktopError:
+                raise
+            except Exception:
+                raise DesktopError('Browser tidak terbuka. Periksa browser default atau gunakan BEASISWA_NO_BROWSER=1.') from None
+            if opened is False:
+                raise DesktopError('Browser tidak terbuka. Periksa browser default atau gunakan BEASISWA_NO_BROWSER=1.')
         if not once:
             print(f'Situs lokal: {url} (Ctrl+C untuk berhenti).', flush=True)
             while worker.is_alive():
@@ -187,61 +243,159 @@ def serve(site, entry, *, opener, once=False):
 FINAL_SUMMARY_SHA256 = '8116a08317900210b8d9a088a5c8638b32e6a3c08e43903655277bdb26569259'
 
 
+# Only relay reviewed, literal verifier messages. Never echo unknown exception text.
+_PROVISION_ERRORS = frozenset({
+    'Salinan SQLite tidak utuh.', 'Skema/isi referensi research-v2 tidak cocok. WORK tidak ditimpa.',
+    'Seed riset masih mengandung akun, prediksi, atau metadata lokal.',
+    'Proyeksi model atau identitas snapshot tidak cocok.',
+    'Versi model, empat evaluasi, atau validasi akhir berbeda.', 'Model tidak kompatibel.',
+    'Parameter WORK berbeda dari model penelitian.',
+})
+
+
+def validate_provision(check, *args, **kwargs):
+    try:
+        return check(*args, **kwargs)
+    except ValueError as exc:
+        if type(exc) is ValueError and str(exc) in _PROVISION_ERRORS:
+            raise DesktopError(str(exc) + ' Hubungi pengelola; jangan timpa WORK.') from None
+        raise
+
+
+def research_inputs():
+    from scripts.research_payload import load
+    try:
+        return load(ROOT)
+    except FileNotFoundError:
+        raise DesktopError('Artefak riset belum lengkap. Letakkan folder research-private dari pengelola di samping package.json. Mode demo tidak dipilih.') from None
+    except (OSError, ValueError, KeyError):
+        raise DesktopError('Artefak riset tidak cocok. Gunakan snapshot asli yang lengkap atau paket research-private yang benar; WORK tidak ditimpa.') from None
+
+
 def check_research():
-    """Read-only preflight; setup never creates/open a research DB or unpickles."""
-    from app.research_summary import matching_json_bytes, final_summary_for
-    from scripts.portabilitas_riset import group, PINS, verified
-    source = local(ROOT / 'instance/research-v2')
-    overlay = local(ROOT / 'instance/validasi-berikut')
-    if not source.exists() and not overlay.exists():
+    if not any(local(path).exists() for path in (ROOT/'research-private', ROOT/'instance/research-v2', ROOT/'instance/validasi-berikut')):
         return False
-    source_db_bytes(source / 'web.sqlite3')
-    if not local(source / 'migration.json').is_file():
-        raise ValueError('Penanda migrasi tidak tersedia.')
-    run, _ = group(source, PINS)
-    baseline = verified(source / 'summary.json', 'summary', PINS)
-    summary = local(overlay / 'summary.json').read_bytes()
-    provenance = local(overlay / 'provenance.json').read_bytes()
-    if (matching_json_bytes(summary, FINAL_SUMMARY_SHA256) is None
-            or final_summary_for(baseline, summary, run, provenance) is None):
-        raise ValueError('Agregat akhir tidak cocok.')
+    research_inputs()
     return True
 
 
-def main(mode):
-    import logging
-    import webbrowser
-    # Flask exception/access logs can include private SQL parameters or URLs.
-    logging.disable(logging.CRITICAL)
-    state = state_for(ROOT)
-    if mode == 'setup':
-        available = check_research()
-        print('SETUP siap. Riset cocok.' if available else 'SETUP siap untuk demo dan tes; snapshot riset tidak tersedia.')
-        if available:
-            print('Individual riset NONAKTIF secara default. Hanya dengan izin pemilik untuk instalasi ini:')
-            print('Windows > Edit environment variables for your account > User variables > New')
-            print('Nama: BEASISWA_INDIVIDUAL_INSTALL   Nilai:', state.name)
-            print('Buka kembali RUN_WEBSITE.bat. Hapus variabel untuk mencabut izin pada proses berikutnya.')
-        return 0
-    site = loopback_site(mode, state)
-    once = os.environ.get('BEASISWA_NONINTERACTIVE') == '1'
-    path = entry_page(site)
-    serve(site, path, opener=None if once else webbrowser.open, once=once)
-    if once:
-        print('Halaman lokal siap:', path)
+def work_counts(c):
+    pairs = [('alternatif', 'student'), ('kriteria', 'criterion'), ('penilaian', 'assessment'),
+             ('arsip_wp', 'perhitungan_wp')]
+    counts = {label: c.execute('SELECT count(*) FROM ' + table).fetchone()[0] for label, table in pairs}
+    counts['tabel'] = c.execute("SELECT count(*) FROM sqlite_schema WHERE type='table' AND name NOT GLOB 'sqlite_*'").fetchone()[0]
+    return ' '.join(f'{label}={n}' for label, n in counts.items())
+
+
+def startup_report(site, mode):
+    from app.store import db, spec
+    from app.views import _model
+    from app.modelio import location
+    from app.research_summary import validation_for
+    from app.individual import individual_available
+    label = 'research-v2' if mode == 'research' else 'latihan-v2'
+    with site.test_request_context('/', base_url='http://127.0.0.1', environ_base={'REMOTE_ADDR': '127.0.0.1'}):
+        try:
+            with phase('Status WORK gagal dibaca. Periksa skema SQLite privat bersama pengelola.'):
+                counts = work_counts(db.session.connection().connection.driver_connection)
+            with phase('Model/evaluasi tidak dapat diperiksa. Pulihkan artefak privat sesuai mode dan versi.'):
+                bundle, _ = _model(spec())
+                evaluations = 0
+                validation = None
+                if bundle:
+                    run = bundle['run_id']
+                    blob = site.config.get('PORTABLE_METRICS')
+                    if blob is None:
+                        from scripts.private_files import read_small
+                        blob = read_small(location() / run / 'metrics.json')
+                    evaluations = sum(len(split['models']) for split in json.loads(blob)['splits'])
+                    validation = validation_for(site.config.get('RESEARCH_SUMMARY'), run)
+                if mode == 'research' and (not bundle or not validation or not evaluations):
+                    raise DesktopError('Model atau validasi riset belum siap. Periksa artefak riset.')
+            individual = 'AKTIF' if individual_available() else 'NONAKTIF'
+            print(f'{label}: {counts} model={"siap" if bundle else "tidak-siap"} evaluasi={evaluations} '
+                  f'validasi={validation["n"] if validation else "tidak-tersedia"} individual={individual}', flush=True)
+        finally:
+            db.session.remove(); db.engine.dispose()
+
+
+def doctor_work(state, key):
+    dest = local(state / key)
+    with phase('WORK tidak lengkap atau rusak. Periksa penanda dan salinan privat; jangan timpa data.'):
+        if not ready(dest):
+            print(key + ': WORK belum diinisialisasi.')
+            return
+        path = database_path(dest)
+        if any(Path(str(path) + s).exists() for s in ('-wal', '-journal', '-shm')):
+            raise DesktopError('WORK memiliki jurnal aktif. Tutup launcher dengan normal, lalu ulangi doctor.')
+        with closing(sqlite3.connect(path.as_uri() + '?mode=ro&immutable=1', uri=True)) as c:
+            c.execute('pragma trusted_schema=off')
+            if key == 'research':
+                from scripts.research_bootstrap import check_reference
+                validate_provision(check_reference, c, seed=False)
+            print(key + ': ' + work_counts(c))
+
+
+def diagnose(mode, state):
+    present = check_research()
+    print('Riset:', 'snapshot siap; Individual tersedia bagi Admin dan Penilai.' if present else
+          'artefak tidak ditemukan. Untuk penelitian, sediakan folder research-private; demo terpisah.')
+    if mode == 'doctor':
+        doctor_work(state, 'latihan-v2')
+        doctor_work(state, 'research')
     return 0
 
 
-if __name__ == '__main__':
-    import sys
-    sys.path.insert(0, str(ROOT))
-    try:
-        raise SystemExit(main(sys.argv[1]))
-    except KeyboardInterrupt:
-        raise SystemExit(130)
-    except Exception:
-        if sys.argv[1] in ('setup', 'research'):
-            print('Ditolak: snapshot research-v2/validasi-berikut, Python/paket, atau salinan kerja tidak lengkap atau tidak cocok. Tidak beralih mode.')
+def main(mode):
+    import webbrowser
+    if mode not in ('setup', 'doctor', 'setup-accounts', 'demo', 'research'):
+        raise DesktopError('Perintah desktop tidak dikenal. Jalankan npm run doctor.')
+    state = state_for(ROOT, create=mode not in ('doctor', 'setup'))
+    if mode in ('setup', 'doctor'):
+        return diagnose(mode, state)
+    if mode == 'setup-accounts':
+        from scripts.desktop_accounts import setup_accounts
+        with phase('Pemulihan akun gagal. Periksa backup privat dan konflik akun.'):
+            setup_accounts(state)
+        return 0
+    with phase('WORK tidak dapat dibuka. Periksa penanda, skema SQLite dan akses penyimpanan; jangan menimpa data.'):
+        site = loopback_site(mode, state)
+    from scripts.desktop_accounts import ensure_operational
+    with phase('Akun lokal belum siap. Periksa backup/konflik peran lalu jalankan npm run setup-accounts untuk pemulihan.'):
+        ensure_operational(site)
+        if entry_page(site) != '/login':
+            raise ValueError
+    startup_report(site, mode)
+    once = os.environ.get('BEASISWA_NONINTERACTIVE') == '1'
+    with phase('Launcher lokal gagal. Periksa akses loopback dan browser default, lalu mulai ulang.'):
+        if once:
+            serve(site, '/login', opener=None, once=True)
+            print('Halaman lokal siap: /login')
         else:
-            print('Demo belum siap. Periksa SETUP.bat dan penyimpanan privat. Data lama tidak dihapus.')
-        raise SystemExit(2)
+            browser = None if os.environ.get('BEASISWA_NO_BROWSER') == '1' else webbrowser.open
+            serve(site, '/login', opener=browser)
+    return 0
+
+
+def cli(args):
+    import logging
+
+    # SQL/HTTP exceptions and request targets can contain private values.
+    logging.disable(logging.CRITICAL)
+    try:
+        if len(args) != 1:
+            raise DesktopError('Argumen desktop tidak dikenal. Jalankan npm run doctor.')
+        return main(args[0])
+    except KeyboardInterrupt:
+        return 130
+    except DesktopError as exc:
+        print('Ditolak:', exc, file=sys.stderr)
+    except Exception:
+        print('Ditolak: periksa lokasi profil privat, akses drive dan penanda instalasi. Jalankan npm run doctor.', file=sys.stderr)
+    return 2
+
+
+if __name__ == '__main__':
+    sys.path.insert(0, str(ROOT))
+    sys.modules['scripts.desktop'] = sys.modules[__name__]
+    raise SystemExit(cli(sys.argv[1:]))

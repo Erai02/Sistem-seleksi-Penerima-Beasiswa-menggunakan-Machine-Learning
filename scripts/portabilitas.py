@@ -43,6 +43,8 @@ def site_at(target):
 
 
 def opened(mode):
+    if mode == 'riset':
+        raise ValueError('Gunakan npm run dev untuk penelitian dan research_owner export untuk paket privat.')
     target = directory(mode)
     marker = local(target / 'ready')
     if not marker.is_file() or marker.read_text(encoding='ascii') != mode or not local(target / 'web.sqlite3').is_file():
@@ -59,42 +61,11 @@ def demo_app():
 
 
 def riset_app():
-    site = opened('riset')
-    from io import BytesIO
-    import joblib
-    run, files = riset.inputs(directory('riset'))
-    base = Path('models', run)
-    # Hanya deserialisasi byte yang telah diperiksa; tidak membuka ulang path.
-    model = joblib.load(BytesIO(files[base/'model.joblib']))
-    site.extensions['portable_group'] = (run, model)
-    site.config.update(PORTABLE_METRICS=files[base/'metrics.json'], RESEARCH_SUMMARY=files[Path('summary.json')])
-    return site
+    raise ValueError('Gunakan npm run dev untuk penelitian dan research_owner export untuk paket privat.')
 
 
 def restore(source, *, authorized):
-    if authorized is not True:
-        raise ValueError('Pemulihan memerlukan izin pemilik dan lingkungan terbatas.')
-    source = local(source)
-    target = directory('riset')
-    if target.is_relative_to(source) or source.is_relative_to(target):
-        raise ValueError('Pisahkan direktori sumber dan tujuan.')
-    run, files = riset.inputs(source)  # terima paket minimal saja, bukan direktori snapshot penuh
-    from app.research_summary import validation_for
-    from app.store import signature
-    with new_directory('riset') as target:
-        for relative, blob in files.items():
-            dest = target / relative
-            dest.parent.mkdir(exist_ok=True, parents=True)
-            with dest.open('xb') as f:
-                f.write(blob)
-        with site_at(target).app_context():
-            try:
-                initialize()  # hanya skema kosong + parameter kode; tidak membaca SQLite sumber
-                if signature() != riset.SIGNATURE or validation_for(target/'summary.json', run) is None:
-                    raise ValueError('Parameter atau ringkasan tidak cocok.')
-            finally:
-                db.session.remove()
-                db.engine.dispose()
+    raise ValueError('Gunakan npm run dev untuk penelitian dan research_owner export untuk paket privat.')
 
 
 def seed_demo():
@@ -137,7 +108,7 @@ def main():
     sub = parser.add_subparsers(dest='mode', required=True)
     for mode in ('kosong', 'demo'):
         sub.add_parser(mode)
-    prep = sub.add_parser('siapkan')
+    prep = sub.add_parser('siapkan', help='Dinonaktifkan; lihat scripts.research_owner --help')
     prep.add_argument('--sumber', required=True, type=Path)
     prep.add_argument('--tujuan', required=True, type=Path)
     prep.add_argument('--berizin', action='store_true', required=True)

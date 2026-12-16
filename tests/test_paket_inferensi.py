@@ -27,15 +27,18 @@ def test_paket_tanpa_manifest_atau_baris(tmp_path, monkeypatch):
     dest=tmp_path/'transfer'
     with pytest.raises(ValueError): r.prepare_minimal(src, dest, authorized=False)
     assert not dest.exists()
-    r.prepare_minimal(src,dest,authorized=True)
-    with pytest.raises(FileExistsError): r.prepare_minimal(src,dest,authorized=True)
+    with pytest.raises(ValueError,match='npm run dev'): r.prepare_minimal(src,dest,authorized=True)
+    assert not dest.exists()
+    for item,blob in expected.items():  # owner-side SYNTHETIC projection, never a self-granted install
+        f=dest/item; f.parent.mkdir(parents=True,exist_ok=True); f.write_bytes(blob)
+    assert r.inputs(dest)[0]==run
     assert {x.relative_to(dest).as_posix() for x in dest.rglob('*') if x.is_file()} == set(paths.values())
     for name in paths.values(): assert b'PRIVAT' not in (dest/name).read_bytes()
     clean = joblib.load(io.BytesIO((dest/paths['model']).read_bytes()))
     assert 'cohort_code_hashes' not in clean and 'source_sha256' not in clean
     assert [int(x) for x in clean['model'].predict([[1]*5,[5]*5])] == list(raw['model'].predict([[1]*5,[5]*5]))
     assert 'train_id_digest' not in (dest/paths['metrics']).read_text() and 'test_id_digest' not in (dest/paths['metrics']).read_text()
-    p.restore(dest,authorized=True)
-    assert p.riset_app().test_client().get('/prediksi').status_code == 200
+    with pytest.raises(ValueError, match='npm run dev'): p.restore(dest,authorized=True)
+    assert not p.directory('riset').exists()
     (dest/paths['model']).write_bytes(b'changed')
     with pytest.raises(ValueError): r.inputs(dest)

@@ -21,8 +21,8 @@ def local_account_mode():
     """Only a trusted loopback launcher may opt in; headers cannot enable it."""
     if current_app.config.get('LOCAL_ACCOUNT_MODE') is not True or not has_request_context():
         return False
-    if any(k == 'Forwarded' or k.startswith('X-Forwarded-') or k == 'X-Real-Ip'
-           for k in request.headers.keys()):
+    if any(k.lower() in {'forwarded', 'via', 'x-real-ip', 'x-forwarded'}
+               or k.lower().startswith('x-forwarded-') for k in request.headers.keys()):
         return False
     try:
         peer = ip_address(request.remote_addr or '')
@@ -32,6 +32,18 @@ def local_account_mode():
         return peer.is_loopback and host is not None
     except ValueError:
         return False
+
+
+def desktop_only_key(uid: int) -> str:
+    return f'desktop-only:{uid}'
+
+
+def account_allowed_here(user) -> bool:
+    """Only explicitly marked accounts require a trusted desktop request."""
+    from .store import _Seed, db
+    if db.session.get(_Seed, f'desktop-disabled:{user.id}') is not None:
+        return False
+    return local_account_mode() or db.session.get(_Seed, desktop_only_key(user.id)) is None
 
 
 def password_min():
@@ -60,10 +72,15 @@ def csrf_token():
     return session['_csrf']
 
 
-def bind_login(user):
+# Publicly specified desktop initial values, never accepted on a public login.
+DESKTOP_INITIAL = frozenset({'admin', 'user'})
+
+
+def bind_login(user, *, desktop_credential=False):
     session.clear()
     session.permanent = True
     session['uid'] = user.id
+    session['desktop_credential'] = desktop_credential
     session['auth'] = _auth_stamp(user)
 
 
@@ -88,7 +105,12 @@ def _auth_stamp(user):
     if not key:
         raise RuntimeError('Kunci sesi belum dikonfigurasi.')
     return hmac.new(key.encode() if isinstance(key, str) else key,
-                    f'{user.id}:{user.username}:{user.role}:{user.password_hash}:{marker}'.encode(), hashlib.sha256).hexdigest()
+                    f'auth-v2:{user.id}:{user.username}:{user.role}:{user.password_hash}:{marker}'.encode(), hashlib.sha256).hexdigest()
+
+
+def valid_account_session(user) -> bool:
+    return ((not session.get('desktop_credential') or local_account_mode())
+            and account_allowed_here(user) and hmac.compare_digest(_auth_stamp(user), session.get('auth', '')))
 
 
 class LocalLoginBudget:
@@ -127,8 +149,7 @@ def secure(app):
             return
         uid = session.get('uid')
         g.user = db.session.get(User, uid) if type(uid) is int else None
-        if uid is not None and (g.user is None or not hmac.compare_digest(
-                _auth_stamp(g.user), session.get('auth', ''))):
+        if uid is not None and (g.user is None or not valid_account_session(g.user)):
             session.clear()
             g.user = None
         if request.method not in ('GET', 'HEAD', 'OPTIONS'):

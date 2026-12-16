@@ -1,5 +1,9 @@
 # Indeks penyerahan akhir UAS
 
+**Rujukan aktif per 14 Desember 2026:** [laporan kelompok 15 halaman](../03-laporan/laporan-kelompok.pdf), [Word yang dapat diedit](../03-laporan/laporan-kelompok.docx), [indeks lampiran mutakhir](../03-laporan/lampiran.md), [checklist berdasarkan PDF soal dan histori SI New](../03-laporan/checklist-soal-uas.md). Daftar lama di bawah dipertahankan sebagai catatan historis; angka Git, paket portabel, cakupan DFD, dan status UAT di sana bukan status akhir. Untuk launcher/paket lihat [serah terima terbaru](serah-terima-portabilitas.md).
+
+## Arsip indeks sebelum revisi (bukan checklist aktif)
+
 Path sumber relatif terhadap root repository. Pengecualian: struktur bukti `submissions/individual/` berada di direktori privat **di luar repository**; aturan `.gitignore` saat ini tidak aktif. Ini daftar untuk menyiapkan penyerahan kepada dosen, **bukan daftar staging atau instruksi menyalin folder**. Tentukan penerima, izin dan kanal lebih dahulu. Tanpa izin distribusi data/model, serahkan sumber demo yang ditinjau; presentasikan hasil penelitian hanya kepada pemeriksa yang berhak.
 
 ## Apa yang diserahkan, dan kepada siapa

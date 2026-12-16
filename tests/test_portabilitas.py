@@ -81,65 +81,41 @@ def synthetic_copy(tmp_path, monkeypatch):
     monkeypatch.setattr(r, 'MINIMAL_PINS', {names[k.name]: hashlib.sha256(v).hexdigest() for k,v in blobs.items()})
     # Receiver gets only the model + aggregate package. Extra files must never be copied.
     package = tmp_path/'package'
-    r.prepare_minimal(source,package,authorized=True)
-    for name in ('backup-v1.sqlite3', 'web.sqlite3'):
-        (package/name).write_bytes(b'DO_NOT_EXPORT')
+    for item, data in blobs.items():  # synthetic owner projection only
+        target = package/item; target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(data)
+    (package/'backup-v1.sqlite3').write_bytes(b'DO_NOT_EXPORT')
     (package/'models'/run/'split-30.csv').write_text('DO_NOT_EXPORT')
     return package, run, hashes, sig
 
 
-def test_restore_terbatas(tmp_path, monkeypatch, synthetic_copy):
-    import json
-    from scripts import portabilitas as p
-    from scripts import portabilitas_riset as r
-    from app.store import Student, Assessment, Prediction, User, run_model, db
-    from app.modelio import active_bundle
-    from app.research_summary import validation_for
-    source, run, hashes, sig = synthetic_copy
-    monkeypatch.setattr(r, 'PINS', hashes)
-    monkeypatch.setattr(r, 'SIGNATURE', sig)
-    with pytest.raises(ValueError):
-        p.restore(source, authorized=False)
-    p.restore(source, authorized=True)
-    target = p.directory('riset')
-    files = {f.relative_to(target).as_posix() for f in target.rglob('*') if f.is_file()}
-    assert files == {'ready', 'web.sqlite3', 'summary.json', 'models/active',
-                     f'models/{run}/model.joblib', f'models/{run}/metrics.json'}
-    assert not (target/'web.sqlite3').read_bytes() == (source/'web.sqlite3').read_bytes()
-    assert 'DO_NOT_EXPORT' not in (target/'summary.json').read_text()
-    assert json.loads((target/'summary.json').read_text())['n_valid'] == 64
-    site = p.riset_app()
-    assert site.test_client().get('/prediksi').status_code == 200
-    with site.app_context():
-        assert all(t.query.count() == 0 for t in (User, Student, Prediction, Assessment, run_model()))
-        assert active_bundle()['run_id'] == run
-        assert validation_for(target/'summary.json', run)['n'] == 2
-        db.engine.dispose()
-    with pytest.raises(FileExistsError):
-        p.restore(source, authorized=True)
-    (target/'models'/run/'model.joblib').write_bytes(b'changed')
-    with pytest.raises(ValueError):
-        p.riset_app()
+def test_restore_terbatas(synthetic_copy):
+    from scripts import portabilitas as p, portabilitas_riset as r
+    package, run, _, _ = synthetic_copy
+    found, blobs = r.inputs(package)
+    assert found == run
+    assert {k.as_posix() for k in blobs} == {'summary.json','models/active',
+        f'models/{run}/model.joblib', f'models/{run}/metrics.json'}
+    assert b'DO_NOT_EXPORT' not in blobs[type(package)('summary.json')]
+    for declaration in (True,False):
+        with pytest.raises(ValueError, match='npm run dev'):
+            p.restore(package,authorized=declaration)
+    assert not p.directory('riset').exists()
 
 
-def test_riset_berjalan_dari_paket_yang_sudah_diperiksa(monkeypatch, synthetic_copy):
+def test_model_hanya_dari_bytes_terverifikasi(synthetic_copy):
+    from scripts import portabilitas as p, portabilitas_riset as r
     from app.modelio import active_bundle, compatible_bundle
-    from app.store import db
-    from scripts import portabilitas as p
-    source, run, _, sig = synthetic_copy
-    monkeypatch.setattr(p.riset, 'SIGNATURE', sig)
-    p.restore(source, authorized=True)
-    site = p.riset_app()
-    target = p.directory('riset')
-    # Lepas salinan fixture setelah startup; inferensi tidak perlu akses ke paket lagi.
-    for path in ('models/active', f'models/{run}/model.joblib', f'models/{run}/metrics.json', 'summary.json'):
-        (target/path).unlink()
+    import io, joblib
+    package, run, _, _ = synthetic_copy
+    _, blobs = r.inputs(package); pointer = type(package)(f'models/{run}/model.joblib')
+    site = p.demo_app(); site.extensions['portable_group'] = run, joblib.load(io.BytesIO(blobs[pointer]))
+    (package/pointer).unlink()
     with site.app_context():
-        bundle = active_bundle()
-        assert bundle is not None and bundle['run_id'] == run
-        assert compatible_bundle('f'*32, 'validasi') is None
-        db.engine.dispose()
+        assert active_bundle()['run_id'] == run
+        assert compatible_bundle('f'*32,'validasi') is None
     with pytest.raises(ValueError):
+        r.inputs(package)
+    with pytest.raises(ValueError, match='npm run dev'):
         p.riset_app()
 
 
@@ -165,8 +141,7 @@ def test_artefak_rusak_ditolak_sebelum_pemulihan(monkeypatch, synthetic_copy):
         saved = path.read_bytes()
         path.write_bytes(b'../tidak-boleh')
         with pytest.raises(ValueError):
-            p.restore(source, authorized=True)
+            r.inputs(source)
         assert not p.directory('riset').exists()
         path.write_bytes(saved)
-
 

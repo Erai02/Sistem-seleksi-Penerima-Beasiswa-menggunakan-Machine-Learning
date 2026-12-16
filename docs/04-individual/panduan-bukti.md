@@ -1,6 +1,6 @@
 # Panduan bukti individual 0088
 
-Ada dua pekerjaan yang tidak boleh dicampur: **hitung tangan dan interpretasi** memakai hasil penelitian individual yang diizinkan; **demo modul dan UAT** hanya memakai data kontrol sintetis di `latihan-v2`. [Lampiran 0088](0088.md) mencatat hitungan program dan hasil dua model. [Lembar UAT](../../tests/uat.md) memuat dua rancangan; **0/2 eksekusi mahasiswa terverifikasi**. Langkah di bawah adalah instruksi untuk mahasiswa, bukan berita acara.
+Ada dua pekerjaan yang tidak boleh dicampur: **hitung tangan dan interpretasi** memakai hasil penelitian individual yang diizinkan; **demo modul dan UAT** hanya memakai data kontrol sintetis di `latihan-v2`. [Lampiran 0088](0088.md) mencatat hitungan program dan hasil dua model. [Lembar UAT](../../tests/uat.md) mencatat dua skenario yang dilaporkan Erai PASS pada 14 Desember 2026; durasi penuh tidak diukur. Langkah di bawah adalah instruksi untuk mahasiswa, bukan berita acara.
 
 ## 1. Siapkan tempat bukti privat
 
@@ -33,7 +33,7 @@ Jangan menyimpan bukti di checkout, chat, drive bersama, atau sinkronisasi publi
 
 ## 4. Siapkan demo dan UAT pada fixture
 
-Klik `SETUP.bat`, kemudian `RUN_DEMO.bat`. Pada latihan baru buat Admin di `/setup`, masuk, lalu buat akun Penilai lewat **Kelola pengguna**. Jika Admin sudah ada, gunakan akun yang tersedia. Latihan ini terpisah dari `RUN_WEBSITE.bat`; jangan salin survei atau mengosongkan basis demo milik anggota. Prasyarat dua kontrol pada [rancangan UAT](../../tests/uat.md) berbeda dari demo awal dengan 64 kontrol. Untuk skenario yang mensyaratkan tepat dua kontrol, siapkan instalasi latihan tersendiri dan cek kondisi awal; jika berbeda, jangan mencatatnya sebagai eksekusi skenario tersebut.
+Gunakan `npm run demo` untuk UAT. Akun lokal awal sudah disiapkan. Data latihan terpisah dari penelitian dan tidak boleh disajikan sebagai data asli. Jika skenario UAT mensyaratkan tepat dua kontrol, verifikasi syarat itu pada fixture terpisah; demo awal memiliki 64 kontrol.
 
 Sebelum mulai, hentikan server dan siapkan titik pemulihan basis **latihan** sesuai prosedur lokal. Mulai tiap skenario dari titik yang sama. Catat versi aplikasi, tanggal dan jam aktual, peran (bukan nama akun), konfigurasi awal, dan tujuan. Cocokkan pembagian skenario dengan tim: ID atau gambar yang berbeda tidak membuat dua tujuan uji menjadi berbeda. Keunikan lintas anggota belum terverifikasi.
 

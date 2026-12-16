@@ -40,7 +40,7 @@ def index():
 def login():
     from flask import current_app
     from .accounts import has_admin
-    from .security import MAX_PASSWORD, local_account_mode
+    from .security import DESKTOP_INITIAL, MAX_PASSWORD, account_allowed_here, local_account_mode
     offer_setup = ('accounts' in current_app.blueprints and local_account_mode() and not has_admin())
     if request.method == 'POST':
         budget = current_app.extensions['local_login_budget'] if current_app.config.get('LOCAL_ACCOUNT_MODE') is True else None
@@ -53,11 +53,14 @@ def login():
         username = request.form.get('username', '').strip()
         user = db.session.scalar(db.select(User).filter_by(username=username))
         pwd = request.form.get('password', '')
-        if not user or len(pwd) > MAX_PASSWORD or not check_password_hash(user.password_hash, pwd):
+        desktop_credential = pwd in DESKTOP_INITIAL
+        if (not user or len(pwd) > MAX_PASSWORD or (desktop_credential and not local_account_mode())
+                or not account_allowed_here(user)
+                or not check_password_hash(user.password_hash, pwd)):
             return render_template('login.html', offer_setup=offer_setup, error='Nama pengguna atau kata sandi salah.'), 401
         if budget is not None:
             budget.succeeded(ticket)
-        bind_login(user)
+        bind_login(user, desktop_credential=desktop_credential)
         return redirect(url_for('web.dashboard'))
     return render_template('login.html', offer_setup=offer_setup)
 

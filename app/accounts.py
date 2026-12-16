@@ -1,13 +1,13 @@
 """Akun petugas. Semua penulis akun memakai kunci transaksi yang sama."""
 from contextlib import contextmanager
-import hmac
 import sqlite3
 
 from flask import Blueprint, abort, flash, g, redirect, render_template, request, session, url_for
 from sqlalchemy.exc import IntegrityError, OperationalError
 from werkzeug.security import check_password_hash
 
-from .security import MAX_PASSWORD, _auth_stamp, account_hash, account_username, local_account_mode, retire_sessions, roles
+from .security import (MAX_PASSWORD, account_hash, account_username, desktop_only_key,
+                       local_account_mode, retire_sessions, roles, valid_account_session)
 from .store import ROLES, User, _Seed, db
 
 bp = Blueprint('accounts', __name__)
@@ -82,7 +82,7 @@ def _actor(admin=False):
     # Lakukan ulang pemeriksaan sesi SETELAH memperoleh kunci. Permintaan lain
     # mungkin baru saja menghapus, menurunkan peran, atau mereset sandi petugas.
     user = db.session.get(User, session.get('uid'))
-    if user is None or not hmac.compare_digest(_auth_stamp(user), session.get('auth', '')):
+    if user is None or not valid_account_session(user):
         session.clear()
         g.user = None
         abort(403, description='Sesi telah berubah. Silakan masuk kembali.')
@@ -117,6 +117,7 @@ def _change_user(actor, target, action, f):
         from .individual import StorageError, purge_account_archive
         uid = target.id
         retire_sessions(target, deleted=True)
+        db.session.execute(db.delete(_Seed).where(_Seed.key.in_((desktop_only_key(uid), f'desktop-disabled:{uid}'))))
         db.session.delete(target)
         db.session.flush()  # Check database constraints before removing private runs.
         try:

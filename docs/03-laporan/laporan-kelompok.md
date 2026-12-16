@@ -1,196 +1,207 @@
-# Sistem pendukung keputusan seleksi penerima beasiswa internal fakultas
+# Sistem Pendukung Keputusan Seleksi Penerima Beasiswa Internal Fakultas
 
-## Weighted Product dan machine learning berbasis web
+## Pemeringkatan dengan Weighted Product dan prediksi kelas kelayakan
 
-**Laporan kelompok · Ujian Akhir Semester Sistem Informasi**  
-Kelompok 4 anggota · Studi kasus percontohan; naskah untuk ditinjau kelompok
+![Lambang UIN Maulana Malik Ibrahim Malang](gambar/lambang-uin-malang.png)
 
-### Abstrak
+**Laporan Kelompok Ujian Akhir Semester**<br />
+Mata Kuliah Sistem Informasi · Kelas G
 
-Penerima GenBI yang diwawancarai menginginkan informasi beasiswa yang lebih mudah ditemukan. Prototipe ini membedakan dua kebutuhan: penilai memerlukan peringkat yang dapat diperiksa, sedangkan mahasiswa ingin mencoba nilai kriterianya tanpa memasukkan bobot. Weighted Product (WP) menggabungkan lima skor positif menjadi peringkat relatif. Decision Tree dan jaringan saraf MLP dilatih untuk memperkirakan kelas yang diturunkan dari skor WP, bukan keputusan penerimaan beasiswa.
+### Disusun oleh
 
-Survei memuat 131 respons; 110 alternatif lolos pemeriksaan. Dua model dibandingkan pada pembagian 70:30 dan 80:20. Pada uji 70:30, akurasi MLP terhadap label WP adalah 93,94%. Terhadap 10 penilaian manual yang disisihkan dari eksperimen tambahan, kesesuaian WP adalah 60,00% dan model 50,00%. Minimum sepuluh pasangan sah tercapai. Perbedaan ini membatasi penggunaan prediksi sebagai nasihat bagi pemohon.
+Erai Bagusalim · 240605110088<br />
+Dimas Bagus Hari Murti · 240605110080<br />
+Firman Fadilah Noor · 240605110083<br />
+Hafiz Fiqul Ahmad · 240605110153
 
-**Batas versi:** kode, uji otomatis, observasi browser dan evaluasi manusia adalah bukti berlainan. Hasil teknis yang belum dijalankan ulang tidak dilabeli sebagai uji terbaru. Arsip bukti pribadi/berbaris tidak disertakan ke PDF ini.
+### Dosen pengampu
 
-**Kata kunci:** sistem pendukung keputusan; Weighted Product; klasifikasi; beasiswa; validasi narasumber.
+Dr. AGUNG TEGUH WIBOWO ALMAIS, S.Kom, M.T.
 
-| Isi laporan | Halaman |
-|---|---:|
-| Wawancara, pustaka dan parameter | 2–4 |
-| Dataset, aliran informasi dan rancangan data | 5–8 |
-| Implementasi, individual, hasil kelompok dan validasi narasumber | 9–12 |
-| Pengujian, kesimpulan, pustaka dan lampiran | 13–15 |
-
----
-
-# BAB I · Pendahuluan
-
-### Objek, sumber, dan batas kewenangan
-
-Soal meminta objek seleksi beasiswa internal fakultas. GenBI dipakai sebagai referensi lapangan, bukan nama lain beasiswa internal. Menurut ketua, dosen memperbolehkan pemakaian referensi tersebut dan wawancara dengan penerima. Narasumber mengalami seleksi, tetapi bukan panitia atau juru bicara Bank Indonesia (BI). Pengalamannya tidak menetapkan kuota, bobot resmi, ataupun batas IPK yang berlaku bagi semua pendaftar.
-
-Dalam ringkasan wawancara, penerima menyebut seleksi berkas oleh universitas, wawancara oleh BI, lalu pengumuman. SKTM, bukti IPK, bukti mahasiswa aktif dan surat motivasi termasuk berkas yang ia sebut. Ia menilai informasi dari kampus kurang. Tidak ada dasar untuk menyimpulkan bahwa seleksi tidak objektif atau pernah mengalami kebocoran data. Sumber lapangan dijelaskan dalam *Konteks proyek* dan *Log keputusan*; dokumen beridentitas tidak disalin ke laporan ini.
-
-| Pengamatan atau kebutuhan | Keputusan prototipe | Batas |
-|---|---|---|
-| Informasi perlu mudah ditemukan | Beranda menjelaskan fungsi WP, prediksi, dan sumber pengumuman | Bukan portal pendaftaran resmi |
-| Surat motivasi disebut wajib | Catat sebagai dokumen administratif | Isi surat tidak diukur instrumen; tidak diberi skor |
-| IPK berkaitan dengan seleksi berkas | Gunakan skala akademik C1 | IPK 3,50 bukan batas gugur |
-| Data ekonomi bersifat pribadi | Pisahkan identitas, batasi ekspor, tampilkan hasil agregat | ID samaran masih bisa dikaitkan kembali |
-
-### Pertanyaan penelitian
-
-Bagaimana perubahan parameter WP memengaruhi peringkat yang dapat diaudit? Seberapa baik model meniru label WP pada data uji? Apakah keputusan WP dan model itu sesuai dengan penilaian penerima yang diwawancarai? Ketiganya memerlukan bukti berbeda: arsip parameter, pengujian model, dan pasangan penilaian manual. Tidak satu pun mengukur peluang diterima oleh penyelenggara.
+**Program Studi Teknik Informatika**<br />
+Fakultas Sains dan Teknologi<br />
+Universitas Islam Negeri Maulana Malik Ibrahim Malang<br />
+2026
 
 ---
 
-# BAB II · Dasar teori dan adaptasi
+# Pertanyaan penelitian dan sumber data
 
-| Acuan | Alur pada objek asli | Adaptasi dan perubahan |
-|---|---|---|
-| A1 · Bachriwindi dkk. | SPK web menghitung kerusakan dan kerugian pascabencana menggunakan WP, bobot dan vektor preferensi (§3.1–3.2). | Pertahankan normalisasi, S dan V. Ganti objek, rentang masukan dan arti peringkat; kerusakan bukan proksi kebutuhan beasiswa. |
-| A3 · Almais dkk. | Abstrak SASSD menyebut data olahan SPK untuk melatih ANN, propagasi maju, dan variasi lapisan serta epoch. | Ambil alur SPK → label latih → prediksi. Tetapkan aturan label secara eksplisit dan jangan menganggap keputusan resmi tersedia. Algoritme SPK dalam naskah lengkap belum diverifikasi. |
-| A4 · Kurniawan dkk. | Backpropagation memprediksi dua besaran tunjangan PNS; penulis menguji beberapa rasio latih/uji. | Bandingkan 70:30 dan 80:20. Target kita dua kelas, bukan nominal tunjangan. Kesalahan dibahas dengan matriks kebingungan dan metrik tiap kelas. |
-| A6 · Almais dkk. | Lima masukan kondisi bangunan dipakai untuk memprediksi tingkat kerusakan dengan jaringan backpropagation (§II, Tabel I–III). | Lima masukan di sini adalah kriteria mahasiswa. Tambahkan pohon sebagai pembanding; arsitektur dan angka hasil artikel tidak diadopsi sebagai hasil proyek. |
+## 1 · Pendahuluan
 
-### Apa yang dipelajari model?
+Bagaimana penilai dapat menjelaskan peringkat ketika bobot beasiswa berubah? Dapatkah mahasiswa memperkirakan kelasnya tanpa memasukkan bobot? Prototipe ini memisahkan dua tugas tersebut. Penilai memperoleh peringkat beserta parameter yang berlaku saat perhitungan. Mahasiswa memperoleh label dari model yang belajar meniru aturan Weighted Product (WP). Keduanya bukan keputusan resmi pemberian beasiswa.
 
-Model menerima lima skor hasil konversi. Pada MLP, propagasi maju menghasilkan keluaran; gradien hasil backpropagation digunakan untuk memperbarui parameter. Pada pohon, keputusan mengikuti rangkaian pemisahan fitur. Keduanya melihat fitur dan target yang sama pada suatu split, sehingga perbandingan menguji representasi aturan WP oleh dua model, bukan dua definisi kelayakan.
+### Temuan wawancara dan keputusan desain
 
-WP sendiri tetap dapat menghasilkan kelas secara langsung selama konfigurasi dan ambang diketahui. Alasan menambahkan ML adalah tujuan eksperimen UAS: mengukur kesesuaian suatu aproksimasi, bukan mengganti aturan yang hasilnya sudah dapat dihitung persis. Rincian terbitan dan batas akses ada di halaman 14.
+Sumber lapangan adalah satu penerima GenBI. Menurut keterangannya, universitas menyeleksi berkas, BI mewawancarai kandidat, lalu hasil diumumkan. Ia menyebut SKTM, bukti IPK, status mahasiswa aktif dan surat motivasi. GenBI menjadi rujukan pengalaman untuk objek beasiswa internal fakultas, bukan penyelenggara simulasi ini.
 
----
-
-# BAB III · Metode dan perancangan
-
-Bobot berikut adalah parameter penelitian terakhir menurut konfirmasi ketua dan alasan dari narasumber, bukan ketentuan BI. Nilai mentah harus tepat masuk ke satu aturan konversi. Semua skor hasil konversi positif, termasuk untuk penghasilan nol yang sah pada instrumen.
-
-| Kriteria | Skor 1 → 5 | Eksponen dan alasan |
-|---|---|---|
-| C1 · IPK | Batas bawah: 0; 3,00; 3,25; 3,50; 3,75. Maksimum 4,00 inklusif. | +4/19 · kemampuan akademik |
-| C2 · penghasilan orang tua per bulan | Batas atas inklusif: Rp1 juta; 2 juta; 3 juta; 5 juta. Selebihnya skor 5. | −3/19 · kemampuan pembiayaan |
-| C3 · tanggungan termasuk responden | 1, 2, 3, 4, atau ≥5 orang. Nol tidak sah. | +3/19 · beban ekonomi |
-| C4 · tingkat prestasi | Tidak ada; jurusan/fakultas **atau** universitas; regional/provinsi; nasional; internasional. | +5/19 · capaian dan potensi |
-| C5 · organisasi | Tidak mengikuti; anggota pasif; anggota aktif; pengurus/koordinator divisi; pengurus inti. | +4/19 · kontribusi dan kepemimpinan |
-
-### Dari skor ke S dan V
-
-Jumlah bobot positif adalah 19. Bagi setiap bobot dengan 19, lalu beri tanda negatif hanya untuk C2. Jika skor C2 meningkat sementara skor lain tetap, S turun. Membalik skala penghasilan sekaligus memakai eksponen negatif akan membalik preferensi dua kali.
-
-> **Sᵢ = ∏ⱼ xᵢⱼᵉʲ** dengan eⱼ = ±wⱼ / Σw. **Vᵢ = Sᵢ / Σₖ Sₖ** untuk himpunan alternatif yang sama.
-
-Urutan menurun S juga urutan menurun V. Jika dua S sama persis, mesin memberi peringkat sama dan melewati posisi berikutnya. Menambah alternatif dapat mengubah V meski S lama tidak berubah. Karena itu, perhitungan program untuk tiga alternatif harus dibandingkan dengan hitungan tangan pada **tiga alternatif yang sama**, bukan dengan V dari seluruh survei.
-
----
-
-# Dari respons survei ke matriks keputusan
-
-Sumber adalah ekspor kuesioner kelompok. Satu baris dihitung sebagai alternatif hanya jika berizin, dapat diidentifikasi dalam versi ekspor itu, dan kelima nilai dapat dikonversi. Urutan baris sumber hanya berlaku pada ekspor yang dibekukan. Identitas, waktu kirim, jawaban tambahan dan tautan penghubung bukan fitur model.
-
-| Tahap | Jumlah | Dasar perlakuan |
-| --- | --- | --- |
-| Respons mentah | 131 | Satu versi ekspor, sebelum filter |
-| Tanpa izin eksplisit | 15 | Tidak diikutkan |
-| Berizin, tanggungan nol | 6 | Bertentangan dengan definisi yang menyertakan responden |
-| Total dikeluarkan | 21 | Jumlah seluruh alasan eksklusi |
-| Alternatif valid | 110 | Memenuhi minimum 60 |
-
-### Aturan pemeriksaan
-
-Persetujuan eksplisit diperiksa sebelum pengolahan lima jawaban. IPK diperiksa terhadap rentang, pendapatan dibaca sebagai rupiah per bulan, dan jumlah tanggungan harus bilangan bulat positif. Kategori prestasi serta organisasi harus cocok dengan aturan. Baris bermasalah tidak diimputasi. Kesamaan lima jawaban saja bukan bukti dua respons berasal dari orang yang sama; pendapatan tinggi tidak otomatis salah atau dihapus. Koreksi hanya boleh mengikuti klarifikasi sumber dan harus meninggalkan jejak.
-
-### Hasil WP deskriptif
-
-Pada 110 alternatif, S berkisar 1,008982–2,943524, V berkisar 0,005468–0,015951, dan jumlah V = 1,000000. Dengan median seluruh S = **1,574844**, terdapat 55 alternatif kelas 0 dan 55 kelas 1.
-
-| Posisi deskriptif (tanpa identitas) | S | V |
-| --- | --- | --- |
-| Tertinggi | 2,9435243 | 0,0159508 |
-| Terendah | 1,0089822 | 0,0054676 |
-
-Seri mendapat peringkat sama, dengan urutan masukan tetap. Median deskriptif bukan kuota; ML menggunakan ambang dari latih saja (hlm. 10).
-
----
-
-# Aktor, batas sistem, dan hak akses
-
-![Diagram konteks](../02-perancangan/diagram-konteks/integrasi-konteks.png)
-
-*Gambar 1. Diagram konteks · versi integrasi untuk tinjauan tim.*
-
-| Aktor | Tugas dan keluaran yang dapat diperiksa |
+| Keterangan penerima atau kebutuhan | Keputusan dan batas penerapan |
 |---|---|
-| Admin | Masuk, kelola akun/peran, ubah kriteria, bobot, jenis dan skala; lihat evaluasi agregat; gunakan eksperimen individual hanya jika instalasi mengizinkannya. |
-| Penilai | Impor atau isi alternatif anonim dan lima nilainya; jalankan WP, lihat S/V dan peringkat; ekspor skor aktif; boleh menjalankan eksperimen individual pada instalasi ber-opt-in. |
-| Pimpinan | Baca arsip peringkat dan evaluasi agregat; ekspor laporan CSV untuk satu run. Tidak menjalankan ulang WP. |
-| Mahasiswa/tamu | Akses informasi dan formulir prediksi tanpa login; isi kriteria tanpa bobot/identitas; tidak melihat peserta atau hasil orang lain. |
+| Informasi beasiswa dari kampus dirasa kurang. | Beranda menjelaskan alur simulasi dan membedakannya dari pengumuman resmi. |
+| Pemohon perlu mencoba nilai sendiri tanpa membuka data pemohon lain. | Formulir publik hanya meminta nilai kriteria. Pengelolaan peserta memerlukan login. |
+| Bukti IPK dan surat motivasi termasuk berkas seleksi. | IPK diukur sebagai C1; isi surat tidak ditanyakan dalam instrumen, sehingga tidak dikarang menjadi skor. |
 
-Opt-in adalah per-pemasangan dan nonaktif secara baku, bukan hak baru pada sesi web; rute membaca C1–C5 dari salinan kerja dan menyimpan per-run di arsip SQLite di luar repository. Lihat [aliran akses dan arsip individual](../02-perancangan/akses-individual.md). Lembar unduhan memuat nilai mentah tiga kasus, sedangkan JSON hanya agregat. Server menguji peran/pemilik; ACL OS tetap wajib diatur operator. Pelatihan kelompok bukan tombol web; tiap petugas memakai akunnya sendiri.
+### Dari 131 respons ke 110 alternatif
 
----
+Dari 131 respons, 15 tanpa persetujuan eksplisit tidak digunakan. Enam respons berizin menyatakan nol tanggungan, padahal definisi instrumen mencakup responden sendiri. Setelah 21 eksklusi, tersisa **110 alternatif × 5 kriteria = 550 penilaian**. Nilai tidak diimputasi; kontak, identitas dan dokumen bukti bukan fitur model. Data sintetis UAT tidak masuk ke himpunan ini.
 
-# Aliran penilaian, pelatihan, dan laporan
-
-![DFD level 1](../02-perancangan/dfd/integrasi-dfd-lembar-1.png)
-
-*Gambar 2. DFD level 1 · versi integrasi untuk tinjauan tim.*
-
-Gambar menunjukkan lembar 1 dari 4. Lembar 2–4 dalam [lampiran DFD](../02-perancangan/dfd/README.md) merinci WP, evaluasi, prediksi dan eksperimen CLI. Penilai memasukkan nilai mentah, bukan S/V. WP menolak nilai tidak lengkap dan menyimpan skor/parameter beku; ekspor pimpinan mengambil satu arsip. Median deskriptif satu run berbeda dari ambang latih model. Eksperimen individual bersifat opsional dan disimpan terpisah; jangan menambahkan arusnya ke DFD kelompok. Lihat [diagram pelengkap](../02-perancangan/akses-individual.svg).
-
-Pada jalur prediksi, aplikasi mengonversi nilai dengan skala yang sama dan memeriksa kecocokan konfigurasi terhadap model kelompok aktif. Jika bobot atau skala berubah, model lama tidak digunakan. Pada jalur evaluasi, admin dan pimpinan membaca metrik run yang sesuai; pengunjung hanya mendapat prediksi atas masukan sendiri.
+*Sumber: kebutuhan-sistem.md §§1–3; parameter-wp.md; ringkasan penelitian dan catatan prapemrosesan. Wawancara ini tidak menetapkan kuota atau keputusan resmi BI.*
 
 ---
 
-# Penyimpanan dan normalisasi
+# Kebutuhan dan kriteria penerimaan
 
-![ERD](../02-perancangan/erd/relasional-v2.svg)
+## 2 · Analisis kebutuhan
 
-*Gambar 3. ERD · versi integrasi untuk tinjauan tim.*
+Ringkasan berikut berasal dari `docs/01-analisis/kebutuhan-sistem.md`, §§4–6. Kode F dan NF merujuk ke dokumen itu. Kolom kanan menetapkan perilaku yang harus dapat diperiksa; bukti pelaksanaannya dilaporkan terpisah pada hlm. 13–14.
 
-Dalam implementasi, `student.code` menyatakan alternatif tanpa kontak atau nama asli. Satu pasangan `(student_id, criterion_id)` menentukan satu nilai mentah di `assessment`; nama, jenis, bobot dan skala milik kriteria tidak diulang di sini. Memisahkan skala dan penilaian memungkinkan perubahan rentang tanpa menambah kolom mahasiswa. Untuk suatu run, snapshot mempertahankan hasil dan parameter lama.
-
-Rancangan anggota membedakan bobot versi, hasil per alternatif dan skor per kriteria. Skema v2 menerapkan pemisahan itu pada 13 tabel fisik. Satu versi menyimpan aturan sekali; beberapa perhitungan dapat merujuknya. V, peringkat dan label dibaca kembali dari S dan ambang historis. Migrasi ke salinan baru merekonstruksi 110 hasil dan 550 sel persis seperti arsip sumber, tanpa mengimpor dump anggota. Penelitian aktif memakai SQLite; MySQL hanya diuji terisolasi. Model disimpan terpisah.
-
----
-
-# BAB IV · Implementasi dan hasil
-
-![beranda](gambar/beranda.png)
-
-*Gambar 4. Beranda: peringkat WP dibedakan dari keputusan resmi.*
-
-![prediksi](gambar/prediksi.png)
-
-*Gambar 5. Halaman prediksi setelah tautan dibuka; lima isian tanpa bobot.*
-
-Kedua tangkapan berasal dari peramban Chrome yang membuka server Flask lokal. Dari beranda, tautan **Buka mode prediksi** membawa pengunjung ke formulir lima kriteria. Formulir aktif pada saat pengambilan gambar; tidak ada identitas, nilai, atau hasil prediksi individu dalam gambar. Tidak ada pengiriman formulir pada observasi ini.
-
-Catatan pengujian browser lokal dan mulai ulang server adalah observasi teknis terdahulu dengan fixture/snapshot konfigurasi tercatat di [inventaris pemeriksaan](../00-panduan/checklist.md); angka lama bukan pengukuran performa ulang untuk kode/dokumen ini. Uji lokal satu pengguna/SQLite tidak membuktikan UAT, uji beban atau pemulihan bencana. Jangan menggabungkan durasi lama dengan hasil skripsi/penelitian.
-
----
-
-# Rancangan eksperimen klasifikasi
-
-### Empat percobaan yang sebanding
-
-Untuk pembagian 70:30 dan 80:20, kedua model pada split yang sama berbagi indeks latih/uji. ID, S, V, peringkat, nilai manual dan label tidak menjadi fitur. Evaluasi manual dipisahkan dari eksperimen model terpisah; tidak menggantikan evaluasi kelompok pada data uji.
-
-| Tahap | Perlakuan terhadap data |
+| ID | Kebutuhan fungsional dan kondisi penerimaan |
 |---|---|
-| Membentuk target | Hitung S dengan bobot kelompok. Tentukan median S **hanya pada latih**. Terapkan ambang itu, tanpa penyesuaian, ke uji. Seri masuk kelas 1. |
-| Pohon keputusan | `DecisionTreeClassifier`: kedalaman maksimum 5, minimum 2 sampel per daun; tanpa standardisasi. |
-| Jaringan saraf | `StandardScaler` dipelajari pada data latih. MLP: satu lapisan tersembunyi berisi 12 unit, solver L-BFGS, α = 0,1, maksimum 1.000 iterasi. |
-| Memilih model aktif | Pada pembagian pertama yang ditetapkan (70:30), bandingkan rerata F1 makro dari tiga lipatan di dalam data latih. Ambang dan scaler tiap lipatan ditentukan hanya dari bagian fit. Seri dimenangkan pohon. |
-| Mengukur hasil | Setelah pilihan dibekukan, baca hasil pada uji luar; laporkan matriks kebingungan, akurasi, precision, recall, F1 dan support per kelas. |
+| F01 | Petugas masuk dan keluar; server menolak tindakan di luar peran meski alamat halaman diketahui. |
+| F02 | Admin mengelola akun, kriteria, bobot, jenis dan skala. Bobot tidak positif atau aturan tidak sah harus ditolak. |
+| F03 | Penilai memasukkan alternatif berizin dan satu nilai untuk setiap pasangan alternatif–kriteria. Nilai harus cocok dengan satu aturan. |
+| F04, F07 | WP menolak matriks tidak lengkap; untuk matriks lengkap sistem mencatat S, dasar label dan parameter. Peringkat dan label dibedakan. |
+| F05 | Penilai mengunduh skor aktif; Pimpinan mengunduh peringkat dari satu arsip, bukan gabungan data terkini. |
+| F06, F10 | Tamu membaca informasi dan meminta prediksi tanpa bobot. Model usang tidak boleh memberi label. |
+| F08, F09, F11 | Operator membandingkan dua model dan penilaian narasumber. Admin/Pimpinan membaca evaluasi agregat tanpa melatih model lewat web. |
+| F12, F13 | Admin/Penilai menjalankan eksperimen individual lokal; hanya pemilik akun dapat membuka hasil dan mengunduh lembar run miliknya. |
 
-Pada pemilihan internal, rerata F1 makro adalah 0,9092 untuk MLP dan 0,8176 untuk pohon; model kelompok terpilih ialah **MLP**. Nilai ini berasal dari validasi silang bagian latih, bukan akurasi pada set uji.
-
-Artefak kelompok menyimpan versi, fitur terurut, bobot, aturan, seed, rasio dan ambang; pemuatan tetap dibatasi ke artefak yang diverifikasi. Run validasi narasumber adalah percobaan terpisah, tidak mengganti model kelompok yang melayani mode publik. Run individual opsional juga bukan artefak kelompok dan bukan dasar prediksi publik. Parameter profil dan contoh hitung individual diserahkan terpisah oleh mahasiswa terkait, tidak dianggap sebagai hasil kelompok.
+| ID | Kebutuhan nonfungsional dan cara menilai |
+|---|---|
+| NF01 · Keamanan | Pembatasan peran dan CSRF pada aksi tulis; ekspor tidak membocorkan kontak, sandi atau nilai mentah. |
+| NF02 · Kinerja | Target lokal 60 × 5, satu pengguna: WP ≤5 detik, prediksi ≤2 detik; ukur lima kali per operasi setelah pemanasan. |
+| NF03 · Ketersediaan | Mulai ulang dengan penyimpanan yang sama; arsip tetap terbaca oleh peran yang berhak, termasuk saat model tidak siap. |
+| NF04 · Kemudahan pakai | Tamu dapat mengisi formulir tanpa bantuan dan menjelaskan bahwa label bukan keputusan resmi. Perlu observasi pengguna. |
+| NF05 · Privasi | Tolak baca silang akun. Lembar privat berbeda dari JSON agregat; pengaturan akses berkas pada OS perlu diperiksa tersendiri. |
 
 ---
 
-# Hasil pada data uji kelompok
+# Batas sistem dan aktor
+
+## 3 · Perancangan sistem
+
+![Diagram konteks](gambar/integrasi-konteks.svg)
+
+*Gambar 1. Konteks sistem kelompok. Panah menunjukkan data yang dipertukarkan, termasuk permintaan dan hasil Individual; pelatihan kelompok dan validasi narasumber merupakan pekerjaan operator lokal, bukan tombol Admin.*
+
+| Aktor | Masukan dan keluaran |
+|---|---|
+| Admin | Menetapkan akun, peran, kriteria dan skala; membaca evaluasi kelompok. |
+| Penilai | Memasukkan atau mengimpor penilaian, menghitung WP dan mengunduh skor aktif. |
+| Pimpinan | Membaca hasil dan evaluasi; memilih satu arsip untuk ekspor peringkat CSV. |
+| Mahasiswa/tamu | Memasukkan nilai sendiri tanpa bobot dan login; menerima label jika model siap. |
+| Operator lokal | Menjalankan eksperimen dan pembandingan dengan penilaian narasumber berizin di luar sesi web. |
+
+Diagram resolusi penuh dapat dibaca satu per halaman pada `lampiran-diagram.pdf`. Narasumber memberikan penilaian untuk validasi, bukan pemegang peran baru dalam aplikasi. Modul Individual memanfaatkan sesi Admin/Penilai yang sudah ada; arsip pribadinya tidak menjadi masukan ke prediksi publik.
+
+---
+
+# DFD Level 1: akses dan penilaian
+
+![DFD Level 1 lembar 1](gambar/integrasi-dfd-1.svg)
+
+*Gambar 2a. Lembar 1/5 · Sesi petugas, hak akses dan pengelolaan parameter. D1 menyimpan akun/peran; D2 menyimpan kriteria, bobot dan skala.*
+
+![DFD Level 1 lembar 2](gambar/integrasi-dfd-2.svg)
+
+*Gambar 2b. Lembar 2/5 · Penilai memasukkan nilai ke D3. WP membaca nilai dan parameter, lalu menulis arsip D4. Pimpinan membaca satu arsip; perubahan pada D2 tidak mengubahnya.*
+
+---
+
+# DFD Level 1: evaluasi dan prediksi
+
+![DFD Level 1 lembar 3](gambar/integrasi-dfd-3.svg)
+
+*Gambar 2c. Lembar 3/5 · Pembacaan evaluasi agregat dan permintaan prediksi. D5 memuat model serta metrik; D6 mencatat jejak prediksi, bukan fitur untuk menentukan peringkat.*
+
+![DFD Level 1 lembar 4](gambar/integrasi-dfd-4.svg)
+
+*Gambar 2d. Lembar 4/5 · Eksperimen kelompok dan validasi melalui CLI. Label latih berasal dari S dan ambang data latih, bukan dari kolom peringkat.*
+
+![DFD Level 1 lembar 5: Individual](gambar/integrasi-dfd-5-individual.svg)
+
+*Gambar 2e. Lembar 5/5 · Proses 9.0 membaca C1–C5 dan menyimpan run Individual menurut pemilik akun; tidak menulis arsip WP atau model kelompok. Kelima lembar merinci Level 1 yang sama.*
+
+---
+
+# ERD dan normalisasi sampai 3NF
+
+![ERD 13 tabel skema relasional v2](gambar/integrasi-erd-v2.svg)
+
+*Gambar 3. ERD fisik basis penelitian SQLite v2: 13 tabel dan delapan relasi kunci asing. Model ML disimpan sebagai berkas. Arsip Individual dan penanda teknis instalasi bukan entitas penelitian tambahan.*
+
+**1NF.** Satu sel menyimpan satu nilai domain. `skala_penilaian` menyimpan satu aturan kategori atau rentang per baris. `assessment` menyimpan satu nilai mentah per pasangan mahasiswa–kriteria; menambah C6 tidak menambah kolom mahasiswa.
+
+**2NF.** Nilai mentah bergantung pada seluruh pasangan `(student_id, criterion_id)`, bukan pada salah satunya. Skor historis di `detail_perhitungan_wp` bergantung pada `(run_id, code, col)`: alternatif yang sama dapat memiliki skor berbeda pada versi lain.
+
+**3NF.** Nama dan bobot aktif ada pada `criterion`, bukan pada penilaian. `konfigurasi_wp`, `detail_bobot` dan `aturan_versi` menyimpan parameter historis. `perhitungan_wp` merujuk versi itu; `hasil_wp` menyimpan S. V, peringkat dan kelas diturunkan dari arsip yang sama, bukan dari bobot aktif.
+
+*Sumber: database/relasional-v2.md; app/store.py dan app/relational.py. Normalisasi tidak menggantikan pemeriksaan kelengkapan dan tumpang tindih aturan di aplikasi.*
+
+---
+
+# Use case dan cara menjalankan aplikasi
+
+![Diagram use case](gambar/integrasi-use-case.svg)
+
+*Gambar 4. Tujuan tiap aktor pada sistem kelompok. Asosiasi menyatakan hak melakukan tindakan, bukan urutan kerja.*
+
+**Batas tulis per mode.** `npm run dev` membuka `/login` pada localhost dengan salinan kerja penelitian berizin (110 × 5). `npm run demo` memakai basis latihan terpisah, mula-mula 64 × 5 sintetis. Jika paket penelitian tidak tersedia pada pemasangan baru, mode riset berhenti; tidak diam-diam memakai demo. Pada launcher riset, aplikasi menolak perubahan kriteria, skala, alternatif dan nilai, impor serta penyimpanan WP baru (403). Gunakan mode latihan untuk perubahan tersebut. Login dan peran tetap berlaku tanpa aktivasi perangkat.
+
+**Eksperimen Individual.** Admin/Penilai membuka Dasbor → Eksperimen Individual lalu memasukkan empat digit terakhir NIM, termasuk nol awal. Angka mengatur bobot, seed dan split, bukan autentikasi. Sistem memakai C1–C5, menyimpan run menurut akun dan memisahkan lembar privat dari JSON agregat. Pimpinan tidak mendapat akses. Eksperimen ini tidak menerbitkan ulang model kelompok.
+
+**Prediksi mahasiswa.** Seusai prediksi yang sah, grafik radar dan daftar skor menampilkan profil kriteria sebelum pembobotan. Nilai tinggi pada sumbu cost bukan keuntungan. Jika konfigurasi aktif berbeda dari model, sistem menandainya usang dan tidak memberikan label pengganti.
+
+---
+
+# Bobot dan contoh WP kelompok
+
+## 4 · Metode dan pembanding perhitungan manual
+
+| Kriteria | Skala 1 hingga 5 (urut menaik) | Bobot; eksponen |
+|---|---|---|
+| C1 · IPK | Batas bawah: 0; 3,00; 3,25; 3,50; 3,75. Maksimum 4,00. | 4; +4/19 |
+| C2 · Penghasilan bulanan | Batas atas inklusif: Rp1, 2, 3 dan 5 juta; selebihnya skor 5. | 3; −3/19 |
+| C3 · Tanggungan | 1, 2, 3, 4, ≥5 orang termasuk responden. | 3; +3/19 |
+| C4 · Prestasi | Tidak ada; fakultas/jurusan atau universitas; regional; nasional; internasional. | 5; +5/19 |
+| C5 · Organisasi | Tidak ikut; anggota pasif; aktif; pengurus divisi; pengurus inti. | 4; +4/19 |
+
+Bobot berjumlah **19**. Menurut konfirmasi ketua, narasumber mengutamakan prestasi, lalu IPK dan keterlibatan organisasi; penghasilan mengukur kemampuan pembiayaan dan tanggungan menunjukkan beban keluarga. Bobot positif ternormalisasi ialah (0,210526; 0,157895; 0,157895; 0,263158; 0,210526). Untuk C2 saja, eksponen dibuat negatif agar kenaikan penghasilan menurunkan prioritas bila skor lain tetap.
+
+### Matriks keputusan dan hasil program pada tiga alternatif penelitian
+
+| Kode | C1 | C2 | C3 | C4 | C5 | S | V pada tiga kasus | Peringkat |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| A001 | 5 | 5 | 3 | 2 | 2 | 1,797694898 | 0,343873592 | 2 |
+| A003 | 5 | 1 | 2 | 2 | 1 | 1,878888688 | 0,359404815 | 1 |
+| A004 | 4 | 5 | 2 | 1 | 4 | 1,551194695 | 0,296721592 | 3 |
+
+Untuk tiap baris, S adalah hasil kali lima skor yang dipangkatkan dengan eksponen di atas. Substitusi A003: **S = 5^(4/19) × 1^(−3/19) × 2^(3/19) × 2^(5/19) × 1^(4/19) = 1,878888688**. Jumlah S ketiga alternatif = 5,227778280; V A003 = 1,878888688 / 5,227778280 = 0,359404815. V dihitung sebelum pembulatan dan berjumlah satu. Urutan S menurun sama dengan urutan V pada himpunan ini.
+
+**Status pembandingan.** Angka berasal dari `wp-tiga-kelompok.md` dan cocok dengan evaluasi ulang rumus pada tiga baris yang sama. Ini verifikasi numerik, bukan hitungan tangan mahasiswa. Selisih tangan–program belum dapat dinyatakan tanpa foto/pindai asli bertanggal. Jangan membandingkan V di sini dengan V dari 110 alternatif.
+
+---
+
+# Dari peringkat ke label model
+
+## 5 · Metode eksperimen dan adaptasi artikel
+
+Pada seluruh 110 alternatif, S berkisar 1,008982–2,943524 dan V berkisar 0,005468–0,015951. Median S deskriptif 1,574844 membagi kohor menjadi 55 layak dan 55 tidak layak. Median ini menjelaskan distribusi survei; **ambang untuk menilai data uji hanya dihitung dari bagian latih**. Kelas 1 jika S ≥ ambang, kelas 0 jika di bawahnya. Lima skor C1–C5 menjadi fitur, tanpa S, V, peringkat, identitas atau label narasumber.
+
+| Acuan | Yang diadaptasi | Yang diubah dan alasannya |
+|---|---|---|
+| A1 · Bachriwindi dkk. | SPK web, normalisasi bobot, vektor S dan V. | Kriteria kerusakan diganti dengan lima aspek yang diukur kuesioner. Penghasilan diberi eksponen cost; prestasi mendapat bobot terbesar menurut parameter studi. |
+| A3 · Almais dkk. | Alur keluaran SPK sebagai data untuk melatih jaringan saraf. | Karena survei tidak memuat keputusan resmi, target dinyatakan sebagai kelas WP. Akses ke A3 terbatas pada abstrak; algoritme SPK asal tidak disimpulkan. |
+| A4 · Kurniawan dkk. | Perbandingan jaringan pada beberapa pembagian latih/uji. | Tunjangan pada artikel berupa besaran nominal. Di sini dua kelas memerlukan evaluasi kesalahan per kelas, bukan galat rupiah. |
+| A6 · Almais dkk. | Pemetaan masukan ke kategori melalui backpropagation. | Lima masukan bukan kondisi bangunan, kelasnya bukan tingkat kerusakan. Pohon keputusan membandingkan batas keputusan pada fitur yang sama. |
+
+**Protokol.** Seed kelompok 88. Tiap rasio menggunakan baris uji yang sama untuk kedua model: 77/33 untuk 70:30, 88/22 untuk 80:20. Pohon dibatasi kedalaman 5 dan minimal 2 sampel per daun. MLP memakai standardisasi yang dipelajari dari data latih, 12 unit tersembunyi, L-BFGS, α = 0,1 dan maksimum 1.000 iterasi.
+
+Pada split acuan 70:30, pemilihan model menggunakan tiga lipatan di dalam data latih; ambang dan scaler dipelajari pada bagian fit tiap lipatan. F1 makro rata-rata adalah 0,9092 (MLP) dan 0,8176 (pohon). **MLP** dipilih sebelum membaca hasil uji luar. Dua split berasal dari survei yang sama; keduanya bukan replikasi independen.
+
+---
+
+# Perbandingan pada data uji kelompok
 
 Baris matriks = aktual menurut WP; kolom = prediksi, urutan kelas 0 lalu 1. Notasi “a, b / c, d” menyatakan dua baris, dengan a dan d pada diagonal. Nilai ditampilkan setelah pembulatan; label dihitung pada presisi penuh.
 
@@ -216,75 +227,91 @@ Baris matriks = aktual menurut WP; kolom = prediksi, urutan kelas 0 lalu 1. Nota
 
 Pada 70:30, pohon berbeda dari label WP pada 3 kasus dan MLP pada 2 kasus. Pada 80:20, pohon berbeda dari label WP pada 3 kasus dan MLP pada 2 kasus. Precision mengukur proporsi prediksi kelas yang sesuai target; recall mengukur proporsi anggota kelas aktual yang ditemukan. F1 menyeimbangkan keduanya; F1 makro memberi bobot sama bagi dua kelas. Kedua split berasal dari survei yang sama, bukan replikasi independen. Selisih satu kasus pada set uji kecil tidak membuktikan keunggulan pada angkatan lain.
 
----
-
-# Perbandingan independen dengan narasumber
-
-### Mengapa perlu run terpisah?
-
-Sebelas penilaian yang diserahkan dicocokkan dengan profil yang dapat diperiksa. Sepuluh pasangan memenuhi syarat; satu pasangan tidak masuk pembanding sehingga bukan hasil positif maupun negatif. Profil pembanding yang layak dibentuk sebelum hasil sistem diperlihatkan; label manual dianalisis terpisah dari evaluasi model terhadap label WP. Hanya jumlah dan metrik agregat diterbitkan, tanpa ID atau pasangan per kasus; hasil matematis melaporkan 10 kasus sah dan 0 irisan latih. Daftar baris dan sumber jawabannya tetap dibatasi ke pemeriksa berizin.
-
-Dari 11 penilaian, 11 cocok unik dan 10 memenuhi syarat validasi. Minimum sepuluh pasangan sah tercapai. Penilaian tambahan dalam berkas sumber bukan fitur maupun label latih. Untuk run khusus ini, 10 kasus disisihkan sebelum semua fit; 100 tersisa, 70 dipakai melatih dan 30 untuk uji luar. Irisan kasus validasi dengan kumpulan eksperimen tambahan: 0. Ambang S latihnya **1,551432**, bukan median seluruh survei.
-
-| Pembanding | Sesuai/total | Kesesuaian | Matriks manual × keluaran |
-| --- | --- | --- | --- |
-| WP | 6/10 | 60,00% | 1, 2 / 2, 5 |
-| MLP tambahan | 5/10 | 50,00% | 0, 3 / 2, 5 |
-
-WP: 2 label manual 0 dipetakan ke 1, dan 2 label manual 1 dipetakan ke 0. MLP tambahan: 3 label manual 0 dipetakan ke 1, dan 2 label manual 1 dipetakan ke 0. Baris adalah keputusan manual 0/1, kolom keluaran 0/1. Pemisahan data dapat diperiksa pada pipeline; belum ada bukti bahwa narasumber sama sekali belum pernah melihat hasil sistem sebelumnya.
-
-### Apa arti ketidaksesuaian?
-
-Kesesuaian manual–WP dan manual–ML merujuk sepuluh kasus yang sama, disisihkan dari pelatihan pembanding. Kedua angka menjawab seberapa dekat keluaran dengan penilaian penerima ini—bukan akurasi klasifikasi umum dan bukan peluang memperoleh beasiswa. Sampel terbatas dari satu perspektif tidak cukup untuk mengukur kinerja di angkatan atau program lain.
+*Sumber: tests/evaluasi-ml.md dan artefak run kelompok. Pohon = Decision Tree; MLP = jaringan saraf dengan backpropagation.*
 
 ---
 
-# BAB V · Kesimpulan dan keterbatasan
+# Penilaian narasumber dan kasus batas
 
-| Pertanyaan | Bukti dan batas klaim |
+## 6 · Validasi eksternal terbatas
+
+Sebelas penilaian dicocokkan secara unik; sepuluh memenuhi kriteria data. Sepuluh kasus dipisahkan sebelum eksperimen pembanding. Dari 100 alternatif sisanya, 70 masuk pelatihan dan 30 ke uji luar; irisan dengan sepuluh kasus pembanding adalah nol. Ambang S latih pada run khusus ini **1,551432**, berbeda dari ambang model kelompok hlm. 11. Label manual tidak dilatih sebagai target dan ambang tidak disetel agar mendekati penilaian narasumber.
+
+| Pembanding pada 10 kasus sah yang sama | Cocok | Tidak cocok | Matriks manual × keluaran |
+|---|---:|---:|---|
+| WP | 6/10 (60%) | 4 | 1, 2 / 2, 5 |
+| MLP pembanding | 5/10 (50%) | 5 | 0, 3 / 2, 5 |
+
+Baris = penilaian narasumber, kolom = keluaran, urutan 0 lalu 1. MLP pembanding menyatakan layak untuk ketiga kasus yang dinilai tidak layak oleh narasumber. Ini bukan bukti bahwa salah satu pihak keliru; referensinya pendapat satu penerima, bukan keputusan panitia.
+
+### Bahan refleksi untuk diperiksa anggota
+
+**Dua keputusan desain:** bandingkan penggantian kriteria kerusakan [A1] dengan 550 skor dan arah cost C2; bandingkan target nominal [A4] dengan kelas WP karena data penelitian tidak memiliki label penerimaan resmi. Tabel hlm. 10 merinci alasannya.
+
+**Hasil yang patut dibahas:** MLP cocok dengan WP pada 31 dari 33 data uji kelompok, tetapi model pembanding hanya cocok dengan narasumber pada 5 dari 10 kasus. Tindakannya dapat ditelusuri: gunakan run terpisah, periksa irisan, dan laporkan kedua matriks di atas alih-alih mengubah bobot setelah melihat hasil. Proporsi itu mengukur dua target yang berbeda.
+
+**Kasus pembanding: A027 (uji 70:30).** Skor C1–C5 = (5, 5, 4, 2, 2); S = 1,881235453, ambang latih = 1,625804865, label WP = 1. MLP tersimpan memprediksi 1. Prediksi Decision Tree = 1 dapat disimpulkan meskipun prediksi per ID tidak diarsipkan: ada dua contoh uji kelas 1 dengan fitur persis sama; pohon mencatat hanya satu negatif palsu dan MLP nol. Model deterministik tidak mungkin salah pada salah satu contoh kembar saja. Kesulitannya adalah sensitivitas terhadap prestasi: pada A070, empat skor lain sama tetapi C4 = 1, sehingga S turun ke 1,567562028 dan label WP menjadi 0. Ini bahan analisis, bukan klaim bahwa A027 paling dekat dengan ambang atau refleksi pribadi mahasiswa.
+
+---
+
+# Evaluasi teknis aplikasi lokal
+
+## 7 · Hasil uji dan batas verifikasi
+
+| Lapisan | Konfigurasi dan bukti | Hasil yang tercatat |
+|---|---|---|
+| Regresi otomatis | Windows x64, Node 24.20.0, CPython 3.13.15 64-bit. `npm run test`: pretest Node untuk launcher, lalu pytest pada salinan kode sementara tanpa dataset aktif (`tests` dan `database/tests`). | **13 tes Node lulus; 290 tes Python lulus, 6 dilewati.** Angka ini untuk suite setelah perbaikan restart akun, bukan jumlah peserta atau skenario UAT. |
+| Regresi dengan data asli | Empat profil NIM, tes opt-in terpisah pada salinan yang dibuka baca-saja. | **4 lulus** pada eksekusi terpisah. Dari enam yang dilewati pada suite baku, empat memerlukan `UJI_INDIVIDUAL_RISET=1` dan dua memerlukan MySQL lokal (`UJI_MYSQLD`). |
+| Uji integrasi launcher | Direktori dan profil baru pada **host Windows yang sama**, cache wheel lokal; Chrome headless memeriksa halaman masuk dan HTTP menguji sesi/peran. | Riset 110/5/550, empat evaluasi dan 10 kasus validasi. Demo awal 64/5/320. Tanpa paket riset, tidak terbentuk demo pengganti. |
+| Otorisasi dan restart | Akun dan arsip dibuka kembali, permintaan lintas akun diuji pada salinan sementara. | Dua login per mode; 12/12 akses silang hasil Individual ditolak. Setelah peran diubah ke Pimpinan, restart mempertahankan sandi/peran; Individual dan kelola pengguna mengembalikan 403. |
+
+**Penelusuran bukti.** `docs/00-panduan/serah-terima-portabilitas.md` mencatat hasil setelah perbaikan restart peran. Log `npm run test` mencatat exit 0; bagian Python selesai dalam 179,13 detik. `package.json`, `tests/npm-launcher.test.cjs`, `tests/test_individual_research_optin.py` dan `scripts/qa_local_research.py` menunjukkan cakupan. Rangkaian yang lebih awal mencatat 287 tes Python lulus; itu bukan hasil terakhir. Tidak ada training ulang kelompok atau pengulangan suite yang diklaim sebagai bagian penyuntingan laporan.
+
+Uji ini memeriksa perilaku sistem, bukan penerimaan oleh manusia. Server yang berhasil dimulai ulang tidak membuktikan pemulihan bencana atau instalasi pada laptop fisik lain. Durasi suite bukan waktu demonstrasi sepuluh menit. UAT nyata pada versi latihan dibahas di halaman berikut.
+
+---
+
+# UAT Erai Bagusalim pada mode latihan
+
+**Pelaksana:** Erai Bagusalim · **Tanggal:** 14 Desember 2026 · **Lingkungan:** website lokal, `npm run demo`, 64 alternatif sintetis. Hasil fungsional dilaporkan pelaksana; bagian yang tersimpan dibandingkan secara baca-saja dengan arsip latihan. Tangkapan layar didokumentasikan oleh Erai dan tidak disalin ke laporan utama.
+
+### UAT 1 · Perubahan bobot — PASS fungsional
+
+Arsip awal **#2** memuat lima kriteria dengan bobot C4 = 5, total 19. Setelah bobot C4 menjadi 4, total menjadi 18; normalisasi C4 berubah dari **0,263158 menjadi 0,222222**. Hasil berikutnya tersimpan sebagai **#3**. Membaca kembali #2 masih menunjukkan parameter awal. Jadi perubahan bobot memengaruhi perhitungan berikutnya tanpa menulis ulang keputusan terdahulu.
+
+### UAT 2 · Penambahan kriteria — PASS fungsional
+
+C4 dikembalikan ke 5. Admin menambahkan C6 **Kedisiplinan**, benefit, bobot 1, skala Cukup = 1 dan Baik = 2. Jumlah bobot kini 20 dan normalisasi C6 = 0,05. Menurut catatan Erai, WP menolak matriks belum lengkap dengan HTTP **422** dan menandai model usang sesudah perubahan konfigurasi. DEMO000 diisi Baik (skor 2); Hermes membantu mengisi 63 nilai sintetis sisanya melalui validasi aplikasi, bukan dengan mengubah penelitian.
+
+| Arsip enam kriteria | Hasil |
 |---|---|
-| Apakah alur aplikasi konsisten? | Catatan uji historis berlaku untuk snapshot/konfigurasi yang tertulis pada checklist, bukan bukti regresi pada setiap revisi dokumen. Peluncur kelompok dan demo memakai salinan lokal; mode individual opsional dipisahkan per akun/folder. |
-| Apa dampak perubahan bobot? | Hitung dua arsip pada matriks yang sama; bandingkan eksponen, S, V dan urutan. Peringkat bisa tetap sama. Model usang tidak boleh menerbitkan prediksi dengan parameter baru. |
-| Apakah pengguna berhasil? | Dua skenario UAT yang berbeda perlu dijalankan sendiri oleh tiap anggota, dengan hasil aktual. Durasi demo perubahan maksimal sepuluh menit perlu diukur saat demo; durasi pytest bukan buktinya. |
-| Apakah tersedia audit manual? | Perhitungan individual aplikasi adalah bahan pembanding untuk tiga alternatif, bukan bukti hitungan tangan. Tulisan tangan bertanggal, rekonsiliasi selisih, screenshot/wawancara UAT, jurnal, refleksi dan riwayat kontribusi harus berasal dari masing-masing mahasiswa. |
+| Kesiapan data | 384 penilaian; seluruh 64 alternatif lengkap |
+| Hasil yang disimpan Erai | **#4**, enam kriteria, ambang median S = **1,72033** |
+| Distribusi label | 32 layak dan 32 tidak layak |
+| Peringkat pertama | **DEMO012** · S = **2,856771** · V = **0,02515781** |
 
-![Akurasi terhadap label WP](gambar/evaluasi-kelompok.svg)
-
-### Kesimpulan
-
-WP membuat dasar peringkat dapat ditelusuri dari lima skor positif ke S dan V. Eksperimen menunjukkan seberapa baik dua model mempelajari aturan kelas pada survei ini. Ia tidak menguji peluang seseorang lolos seleksi BI. Pengujian model terhadap WP dan perbandingan dengan narasumber memakai target dan penyebut berlainan; keduanya tidak dapat digabung menjadi satu angka keberhasilan.
-
-Keterbatasan utama adalah satu sumber pengalaman lapangan, data survei yang tidak terbukti representatif, diskretisasi nilai menjadi lima skor, dan ketergantungan hasil pada ambang serta satu seed. Ketika tujuan berubah menjadi membantu seleksi sungguhan, konfirmasikan variabel dan target dengan penyelenggara, kumpulkan evaluasi independen yang berizin, lalu periksa dampak kesalahan pada pemohon. Jangan menjadikan keluaran prototipe sebagai keputusan otomatis.
+Arsip #4, parameter, jumlah baris, distribusi dan peringkat pertama cocok dengan data tersimpan. Status 422 dan tampilan model usang adalah observasi pelaksana, bukan sesuatu yang dibuktikan oleh tabel hasil akhir. **Durasi demonstrasi penuh tidak diukur dengan stopwatch**. Kedua PASS berlaku untuk fungsi yang diuji Erai saja, bukan UAT tiga anggota lain dan bukan hasil penelitian.
 
 ---
 
-# Daftar pustaka dan lampiran
+# Kesimpulan, pustaka dan lampiran
+
+Pemeringkatan WP dapat ditelusuri melalui matriks dan bobot pada arsip yang sama. MLP paling dekat dengan aturan WP pada dua split studi ini, tetapi kedekatan itu tidak berpindah begitu saja ke keputusan narasumber. Hasil penelitian dibatasi pada 110 alternatif dan satu perspektif penerima. Penggunaan sistem yang dapat dipertanggungjawabkan adalah simulasi dan penelaahan peringkat, bukan penetapan penerima beasiswa.
+
+### Artikel acuan
 
 **A1.** Bachriwindi, A., Putra, E. K., Munawaroh, U. M., dan Almais, A. T. W. (2019). *Implementation of Web-Based Weighted Product Use Decision Support System to Determine the Post-Disaster Damage and Loss*. Journal of Physics: Conference Series, 1413, 012019. [DOI 10.1088/1742-6596/1413/1/012019](https://doi.org/10.1088/1742-6596/1413/1/012019).
 
-**A3.** Almais, A. T. W., dkk. (2023). *SASSD: A Smart Assessment System For Sector Damage Post-Natural Disaster Using Artificial Neural Networks*. COSITE. [DOI 10.1109/COSITE60233.2023.10249540](https://doi.org/10.1109/COSITE60233.2023.10249540). Akses: abstrak repositori institusi; naskah penuh belum diperiksa.
+**A3.** Almais, A. T. W., dkk. (2023). *SASSD: A Smart Assessment System For Sector Damage Post-Natural Disaster Using Artificial Neural Networks*. COSITE. [DOI 10.1109/COSITE60233.2023.10249540](https://doi.org/10.1109/COSITE60233.2023.10249540). Akses: abstrak IEEE; naskah penuh belum diperiksa.
 
 **A4.** Kurniawan, P. M., dkk. (2023). *Prediction of Civil Servant Performance Allowances Using the Neural Network Backpropagation Method*. JOIV, 7(3), 673–680. [DOI 10.30630/joiv.7.3.1698](https://doi.org/10.30630/joiv.7.3.1698). Judul di laman jurnal memakai “State Civil Apparatus”; DOI sama.
 
 **A6.** Almais, A. T. W., dkk. (2025). *Assessment of Post-Disaster Building Damage Levels Using Back-Propagation Neural Network Prediction Techniques*. JOIV, 9(3). [DOI 10.62527/joiv.9.3.2711](https://doi.org/10.62527/joiv.9.3.2711).
 
-### Lokasi bukti pendukung
+### Bukti pendukung dan penggunaan AI
 
-| Lampiran | Lokasi dan cara akses |
-|---|---|
-| Rancangan dan use case | Diagram anggota asli dipertahankan di `docs/02-perancangan/`; integrasi dibedakan dan belum disahkan. [Arsip individual](../02-perancangan/akses-individual.md) adalah diagram tambahan, bukan perubahan diagram pemilik. |
-| Metode dan hasil | `docs/01-analisis/`; `tests/evaluasi-ml.md` dan `tests/validasi-narasumber.md`; angka dari agregat keluaran penelitian. |
-| Bukti teknis, sumber, dan AI | `docs/03-laporan/lampiran.md`, `referensi.md`, `deklarasi-ai.md`, dan `gambar/observasi.json`. |
-| Eksperimen individual | [Rancangan pelengkap](../02-perancangan/akses-individual.md); contoh atau lampiran pribadi anggota dibuat/diperiksa tiap pemilik di luar laporan kelompok. |
+Daftar pemenuhan per butir soal berada dalam `checklist-soal-uas.md`; rincian numerik dalam `lampiran-rekonsiliasi-wp.md`. Lembar bertanggal, bukti lapangan dan berkas individual diserahkan terpisah secara terbatas. Bukti publik tidak menyertakan nama responden, penghasilan mentah, kredensial atau salinan basis data.
 
-Hermes Agent membantu penelaahan sumber, dokumentasi, implementasi dan uji teknis. Kelompok perlu memeriksa pekerjaan tersebut dan mengungkapkan kontribusi sebenarnya. Tanggal pekerjaan historis, commit, penilaian manual, tanda tangan dan tanggapan pribadi mahasiswa tidak dibuat oleh agen.
+ChatGPT dan Hermes Agent dengan model ChatGPT digunakan dalam pengerjaan. Bantuan mencakup implementasi, debugging, pengujian, dokumentasi, dan persiapan 63 nilai sintetis C6. Riwayat pemrosesan data penelitian berizin dengan bantuan agen berbeda dari membuat respons penelitian. Rincian tujuan, contoh prompt aktual, dan batas izin tercantum dalam `deklarasi-ai.md`. UAT manusia, hitungan tangan, jurnal dan refleksi bukan hasil yang boleh digantikan oleh agen.
 
----
-
-# Lampiran perancangan: use case
-
-![Use case](../02-perancangan/use-case/integrasi-use-case.png)
-
-*Gambar 6. Use case · versi integrasi untuk tinjauan tim.*
-
-Diagram memisahkan tindakan pengguna dari operasi internal. Pimpinan mengunduh peringkat tersimpan; penilai mengunduh skor aktif. Pelatihan kelompok melalui CLI tetap di luar hak web. Eksperimen individual ditampilkan pada [diagram tambahan](../02-perancangan/akses-individual.md), bukan perubahan use case pemilik. Persetujuan tim atas matriks akses tidak disimpulkan dari keberadaan diagram.
+*Status penyerahan: menunggu pemeriksaan dan persetujuan kelompok atas naskah dan lampiran asli.*

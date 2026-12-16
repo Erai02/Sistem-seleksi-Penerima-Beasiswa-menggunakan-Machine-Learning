@@ -1,5 +1,7 @@
 # Audit lokal: akses repository dan data penelitian
 
+Catatan historis pada revisi terdahulu. Untuk status checkout terbaru dan daftar berkas yang masih terlacak, gunakan [audit distribusi](distribusi-lokal.md).
+
 Dasar pemeriksaan: `main`, HEAD `76cdb2f`, sama dengan ref lokal `origin/main` pada awal pengerjaan. Indeks dan working directory saat itu bersih. Ada 312 path di indeks dan 312 di HEAD. Pemeriksaan tidak menghubungi GitHub, tidak membuktikan ref atau daftar penerima aktual di server, dan tidak mengubah Git atau `.gitignore`.
 
 | Lokasi | Temuan | Risiko/tindakan pemilik |

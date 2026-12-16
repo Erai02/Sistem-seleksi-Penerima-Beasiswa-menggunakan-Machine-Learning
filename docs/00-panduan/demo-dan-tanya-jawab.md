@@ -4,7 +4,7 @@
 
 ## Buka hasil final secara lokal
 
-Klik `SETUP.bat` sekali, lalu `RUN_WEBSITE.bat` untuk melihat hasil penelitian sebagai petugas berizin. Buka Evaluasi: 10 sah dari 11 penilaian, WP 6/10, MLP pembanding 5/10. Gunakan `RUN_DEMO.bat` untuk mengubah data, bukan snapshot penelitian. Pada instalasi demo baru, buat Admin pertama di halaman setup. Siapkan akun Penilai dan Pimpinan lewat menu pengguna.
+Dari root proyek, `npm run dev` membuka penelitian bagi anggota yang memiliki artefak penelitian yang diizinkan. Di Evaluasi: 10 sah, WP 6/10, ML pembanding 5/10. Untuk latihan perubahan data atau UAT pilih `npm run demo`. Akun lokal awal tersedia tanpa `/setup`; peran Pimpinan dapat dikelola Admin.
 
 ## Sebelum membuka proyektor
 

@@ -17,7 +17,7 @@ def site(tmp_path):
     from app.individual import bp
     site = create_app(dict(TESTING=True, SCHEMA_RELATIONAL=True, SECRET_KEY=secrets.token_hex(32),
                            SQLALCHEMY_DATABASE_URI='sqlite:///' + (tmp_path/'fixture.db').as_posix(),
-                           MODEL_DIR=str(tmp_path/'group-models'), INDIVIDUAL_ENABLED=True,
+                           MODEL_DIR=str(tmp_path/'group-models'), LOCAL_ACCOUNT_MODE=True, INDIVIDUAL_ENABLED=True,
                            INDIVIDUAL_DIR=tmp_path/'individual'))
     if bp.name not in site.blueprints:
         site.register_blueprint(bp)
@@ -297,3 +297,36 @@ def test_account_delete_aborts_if_private_archive_cannot_be_purged(site, monkeyp
         assert db.session.get(User, ident) is not None
         assert db.session.scalar(db.select(_Seed.key).where(_Seed.key == marker)) == marker
         assert len(Archive(site.config['INDIVIDUAL_DIR']).history(marker.rsplit(':', 1)[-1])) == 1
+
+
+@pytest.mark.parametrize('role', ['admin', 'penilai'])
+def test_permission_covers_menu_and_all_individual_resources(site, role):
+    client, token = client_for(site, role)
+    assert 'MODE LATIHAN — DATA SINTETIS' in client.get('/dashboard').text
+    site.config.update(RESEARCH_DESKTOP=True)
+    assert 'MODE PENELITIAN — 110 ALTERNATIF' in client.get('/dashboard').text
+    loc = run_once(client, token)
+    for path in ('/individual', loc, loc + '/lembar'):
+        assert 'MODE PENELITIAN — 110 ALTERNATIF' in client.get(path).text
+    assert 'akun bersama' in client.get('/individual').text.lower()
+    for ctx in ({'headers': {'Via': '1.1 synthetic-proxy'}},
+                {'environ_overrides': {'REMOTE_ADDR': '192.0.2.11'}}, {}):
+        if not ctx:
+            site.config['INDIVIDUAL_ENABLED'] = False
+        assert 'href="/individual"' not in client.get('/dashboard', **ctx).text
+        for path in ('/individual', loc, loc + '/lembar', loc + '/agregat'):
+            assert client.get(path, **ctx).status_code == 403
+        assert client.post('/individual', data={'digits':'1042', 'csrf_token':token}, **ctx).status_code == 403
+
+
+def test_feature_switch_rechecked_before_publication(site, monkeypatch):
+    from app import individual
+    client, token = client_for(site, 'admin')
+    site.config['RESEARCH_DESKTOP'] = True
+    assert client.get('/individual').status_code == 200
+    def disable(*_):
+        site.config['INDIVIDUAL_ENABLED'] = False
+        return {}, {}
+    monkeypatch.setattr(individual, 'experiment', disable)
+    assert submit(client, token).status_code == 403
+

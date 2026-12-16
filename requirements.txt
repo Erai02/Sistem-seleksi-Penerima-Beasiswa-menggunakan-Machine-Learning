@@ -1,12 +1,4 @@
-Flask>=3.1,<4
-Flask-SQLAlchemy>=3.1,<4
-SQLAlchemy>=2.0,<2.1
-PyMySQL[rsa]>=1.1,<2
-python-dotenv>=1,<2
-numpy>=2.1,<3
-pandas>=2.2,<3
-scikit-learn>=1.6,<1.9
-joblib>=1.4,<2
-openpyxl>=3.1,<4
-defusedxml>=0.7,<1
-pytest>=8,<10
+# Use only in a private Windows x64 CPython 3.13.15 venv.
+--only-binary=:all:
+--require-hashes
+-r requirements-win-py313.lock

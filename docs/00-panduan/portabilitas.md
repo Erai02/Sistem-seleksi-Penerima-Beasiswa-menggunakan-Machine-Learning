@@ -1,43 +1,48 @@
-# Menjalankan aplikasi di komputer anggota
+# Operasi lokal Ruang Beasiswa
 
-**Jalur untuk anggota:** gunakan empat launcher di [root proyek](../../README.md). `SETUP.bat` menyiapkan lingkungan Python dan memeriksa sumber lokal; `RUN_WEBSITE.bat` menjalankan salinan kerja penelitian hanya untuk penggunaan dataset yang diizinkan; `RUN_DEMO.bat` menjalankan latihan sintetis terpisah; `RUN_TESTS.bat` menjalankan pengujian otomatis. Jangan menyalin seluruh checkout kepada penerima yang hanya berhak memakai demo. Pengembangan dan pengiriman perubahan melalui GitHub tetap manual oleh pemilik sesuai aturan kontribusi.
+## Anggota
 
-### Memilih mode dan menjaga akun
+Dari root yang berisi `package.json`, jalankan `npm run dev`. `npm run start` juga meminta **penelitian**, bukan latihan. Untuk UAT tanpa data responden pilih `npm run demo`. Buka jendela browser yang diluncurkan dari terminal itu, bukan tab atau bookmark dari percobaan sebelumnya. Hentikan hanya launcher yang Anda jalankan dengan Ctrl+C. Jika persiapan gagal, salin nama komponen dan pesan kesalahan dari `npm run doctor`, bukan isi database, token atau sandi.
 
-Gunakan launcher pada Windows dan drive lokal. `SETUP.bat` menyiapkan lingkungan Python 3.13 terpisah di `%LOCALAPPDATA%\BeasiswaDesktop` untuk lokasi proyek tersebut; paket mengikuti `requirements-win-py313.lock`. Sediakan akses ke sumber paket tepercaya atau cache yang lengkap. Jangan pindah/hapus folder keadaan lokal untuk mengatasi masalah login. Memindahkan folder proyek berarti instalasi desktop yang berbeda. Jika launcher menyatakan snapshot tidak lengkap/tidak cocok, konfirmasikan sumber dengan pemilik. Jangan mengganti atau melatih ulang model kelompok.
+## Kontrak mode
 
-Pada instalasi riset baru, salinan kerja mewarisi akun snapshot. Halaman setup hanya dapat membuat Admin ketika tidak ada Admin. Jangan menggunakan atau menebak sandi orang lain. Admin lokal dapat membuat akun lewat **Kelola pengguna**; bila akses Admin asli tidak tersedia, mintalah pemilik yang berwenang menangani akses. Untuk mengetes setup dari nol, pilih demo. Sandi lokal 1–128 karakter boleh angka/huruf/simbol, tidak boleh kosong atau spasi saja; konfirmasi harus sama. Gunakan sandi unik yang kuat meskipun di lokal, khususnya untuk data nyata. Mode nonlokal tetap memerlukan minimal 12 karakter.
-
-### Mengaktifkan eksperimen pada data penelitian
-
-Demo sintetis mengaktifkan menu secara lokal. Pada riset, izin pemilik dataset diperlukan dan fitur default **nonaktif**. Hanya setelah izin dikonfirmasi, pemilik instalasi dapat membuka pengaturan Windows **Edit environment variables for your account → User variables → New**, memberi nama `BEASISWA_INDIVIDUAL_INSTALL` dan nilai nama folder instalasi persis seperti yang ditampilkan launcher oleh `SETUP.bat`. Tutup server lama dan jalankan ulang `RUN_WEBSITE.bat` dari sesi Windows yang sudah membaca pengaturan baru. Untuk menonaktifkan, hapus variabel tersebut dan mulai ulang. Pengaturan ini tidak mengubah Git/snapshot, tidak memberi peran petugas, dan bukan bukti izin dataset atau distribusi. Jangan menjalankan beberapa instalasi dengan satu nilai yang ditebak.
-
-### Referensi teknis jalur terdahulu (bukan prosedur instalasi desktop)
-
-| Tujuan | Factory Flask | Isi awal |
+| | Penelitian | Latihan/UAT |
 |---|---|---|
-| Cek instalasi kosong | `scripts.portabilitas:kosong_app` | SQLite v2, 13 tabel, parameter awal, tanpa mahasiswa, akun, atau model. |
-| Demo tanpa data penelitian | `scripts.portabilitas:demo_app` | SQLite v2 dengan 64 kontrol sintetis, satu arsip WP dan model **latihan**. Angka ini tidak ditambahkan ke 110 alternatif penelitian. |
-| Evaluasi agregat dan prediksi penelitian, bila berizin | `scripts.portabilitas:riset_app` | SQLite v2 baru tanpa baris mahasiswa atau peringkat; parameter, model inferensi kelompok dan ringkasan agregat dari paket terverifikasi. Dasbor menampilkan nol peserta lokal; ukuran eksperimen di halaman evaluasi merujuk kohor penelitian. |
-| Periksa 110 alternatif dan arsip penelitian | `app.relational_site`, `RELATIONAL_SNAPSHOT=research-v2` | Hanya pada mesin dengan snapshot penuh yang sudah diizinkan. SQLite, bukan MySQL. Jangan mengubah bobot, mengimpor atau menjalankan latihan di sini. |
-| UAT untuk perubahan kriteria, atau MySQL terisolasi | `app.relational_site`, `RELATIONAL_SNAPSHOT=latihan-v2` | SQLite latihan, atau database MySQL **latihan** yang baru dan kosong melalui `RELATIONAL_DATABASE_URL`. Perintah ada di [skema v2](../../database/relasional-v2.md). |
+| Perintah | `npm run dev` / `npm run start` | `npm run demo` |
+| Sumber | Snapshot `research-v2` dan validasi `validasi-berikut`, untuk penggunaan yang diizinkan | Fixture sintetis, 64 alternatif pada instalasi awal |
+| Jumlah awal | 110 alternatif valid, 5 kriteria, 550 penilaian, 13 tabel | Bukan bukti hasil penelitian |
+| Model | Kelompok, tanpa training ulang; empat hasil eksperimen | Model latihan terpisah |
+| Perubahan | Kerja pada salinan lokal. Tidak mengubah sumber atau mengganti model kelompok | Perubahan CRUD/UAT dilakukan di sini |
 
-## 1. Launcher anggota: setup, demo dan website
+Akun awal dan perintah diagnosis/pengujian ada di [README](../../README.md). `/setup` bukan cara mendapatkan hak dataset. Admin mengelola pengguna; Penilai mengakses penilaian dan WP. Kedua peran dapat langsung mengakses Individual pada launcher lokal. Angka NIM adalah masukan perhitungan, bukan faktor autentikasi. Jangan berbagi akun Windows jika riwayat harus privat antarmahasiswa. Jangan membuka server di LAN, lewat reverse proxy atau tunnel.
 
-Pada Windows, buka salinan proyek tepercaya pada drive lokal. Jalankan `SETUP.bat` satu kali; launcher menyiapkan lingkungan Python 3.13 terpisah di `%LOCALAPPDATA%\BeasiswaDesktop` dan memeriksa kesesuaian snapshot yang tersedia. Jika setup gagal atau sumber tidak cocok, berhenti dan hubungi pemilik—jangan pindah/hapus penyimpanan, mengganti snapshot, atau mengganti model. Setelah berhasil:
+## Integritas dan kesiapan distribusi
 
-- `RUN_DEMO.bat`: latihan terpisah dengan fixture sintetis; gunakan untuk eksplorasi dan UAT. Data demo bukan bukti eksperimen penelitian.
-- `RUN_WEBSITE.bat`: situs lokal penelitian hanya jika pemilik dataset mengizinkan penggunaan dataset pada instalasi itu. Aplikasi membuka browser melalui loopback; bukan situs publik.
-- `RUN_TESTS.bat`: jalankan tes otomatis pada salinan tes terisolasi; tes bukan UAT mahasiswa.
+- Metadata model menyebut CPython **3.13.15**, NumPy **2.5.5**, scikit-learn **1.8.0**. Gunakan lock untuk lingkungan Windows x64; jangan memasang versi di luar lockfile untuk menyelesaikan ketidakcocokan model.
+- Artefak privat yang disetujui pemilik, database kerja, dan cache runtime merupakan tiga hal berbeda. Tidak ada alasan membagikan SQLite berisi hash akun lama, CSV mentah, kunci sesi, atau venv. Jangan memulihkan database dengan menimpa pekerjaan anggota.
+- Pastikan berkas yang seharusnya masuk Git benar-benar ada di indeks sebelum menyerahkan revisi. [Audit dan berkas yang perlu dilepas dari distribusi](distribusi-lokal.md). Jangan menjadikan checkout lama yang memuat data responden sebagai ZIP demo.
+- Jika akses data penelitian atau artefak tidak dapat diverifikasi, mode penelitian harus berhenti. Jangan mengganti snapshot ke latihan, mengubah angka manifest, atau melatih model baru agar startup tampak berhasil. Izin penggunaan lokal untuk QA tidak sama dengan izin menyebarkan data ke anggota lain.
 
-Pada browser, `/setup` hanya ditawarkan bila belum ada Admin. Buat akun Admin pertama sendiri; launcher riset baru dapat mewarisi akun snapshot, sehingga biasanya masuk lewat `/login`. Tidak ada akun atau sandi bawaan. Jangan menebak atau memakai kredensial orang lain. Admin menambahkan akun pribadi petugas melalui **Dasbor → Kelola pengguna**; pemegang akun mengubah sandi sendiri melalui **Pengaturan akun** dan memasukkan sandi saat ini. Dalam launcher lokal, sandi 1–128 karakter diperbolehkan, asalkan bukan kosong/spasi saja dan konfirmasi sama; pilih sandi kuat dan unik. Batas minimal 12 karakter tetap berlaku di luar mode lokal tepercaya.
+## Akun lama dan pemulihan lokal
 
-Untuk mengembangkan atau menyerahkan perubahan, GitHub tetap dikelola manual oleh pemilik: pilih hanya perubahan yang memang diizinkan, tinjau status dan diff sebelum commit/push, lalu minta tinjauan anggota sesuai [aturan kontribusi](../../CONTRIBUTING.md). Launcher tidak melakukan Git, dan commit bukan bukti otomatis kepengarangan. Jangan masukkan dataset, DB/keadaan lokal, hasil individual, arsip privat, kredensial, atau tangkapan browser yang memuat data pribadi ke GitHub. Tanpa log dan tangkapan mahasiswa yang benar-benar dilakukan, jangan mengklaim UAT atau bukti browser.
+Pada migrasi pertama database kerja, akun di luar dua akun operasional dinonaktifkan tanpa menghapus baris, referensi, atau pemilik arsipnya. Akun baru yang kemudian dibuat sengaja oleh Admin tidak dinonaktifkan pada startup berikutnya. Setelah migrasi, membuka ulang aplikasi tidak mengubah nama, peran, atau sandi yang telah disimpan Admin dan tidak membuat ulang akun yang dihapus. Pemulihan sandi awal hanya berlaku bila kedua akun operasional masih memiliki nama dan peran awal; untuk akun lain gunakan pengelolaan pengguna oleh Admin. Pada instalasi baru seed penelitian tidak membawa hash pribadi sama sekali.
 
-Rujukan factory Flask dan perintah operator di bawah adalah jalur teknis terdahulu, **bukan** cara menjalankan situs desktop anggota. `create-admin` pada CLI tersebut memakai kebijakan nonlokal (minimal 12 karakter), tidak membuat akun melalui mode lokal launcher, dan tidak perlu dijalankan untuk alur desktop di atas. Tes lengkap memerlukan salinan sumber dengan `tests/` dan `database/tests/`.
+Jika kedua sandi operasional terlupa, operator lokal yang berwenang menutup server, menjalankan `npm run setup-accounts` dari terminal interaktif, lalu mengetik `PULIHKAN` saat diminta. Enter saja tidak mereset sandi. Operasi bekerja pada salinan kerja dan membuat cadangan lokal. Jangan mengirim cadangan ke Git. Ini perintah pemulihan, bukan prasyarat anggota.
 
-Jika login lokal gagal lima kali dalam 30 detik, tunggu sesuai pesan sebelum mencoba lagi. Batas berlaku untuk proses situs lokal, bukan kunci permanen pada akun. Gunakan akun Windows pribadi: localhost tidak memisahkan pengguna atau proses lain pada komputer yang sama.
+## Paket untuk anggota
 
-## 2. Batasan artefak model penelitian
+Pemilik dengan snapshot lengkap tidak perlu menyiapkan paket untuk menjalankan `npm run dev`. Untuk anggota yang berhak, gunakan satu folder `research-private` yang sama, bukan salinan seluruh `instance/`. Tidak ada ikatan ke nama akun Windows, lokasi checkout atau perangkat. Login dan role tetap berlaku; pemeriksaan integritas SHA-256 memastikan versi data/model yang sama, bukan mengaktifkan komputer.
 
-`RUN_WEBSITE.bat` memverifikasi model kelompok dan ringkasan evaluasinya sebelum memakai keduanya. Anggota tidak perlu menyiapkan paket model, melatih ulang model kelompok, atau menggantinya untuk eksperimen personal. Bundle model sumber memuat sidik ID anggota kohor. **Jangan mengirim `model.joblib` asli**, snapshot SQLite, backup, CSV mentah, manifest split, arsip individual atau hasil unduhan ke GitHub maupun kanal publik. Izin penggunaan dataset, izin penggunaan model, dan izin distribusi adalah keputusan terpisah. Tanpa izin yang sesuai, gunakan `RUN_DEMO.bat` dengan data sintetis. Prosedur pemulihan artefak penelitian bukan petunjuk untuk anggota atau tugas eksperimen individual; pemilik yang berwenang harus mengelolanya melalui proses terkontrol.
+Untuk membuat paket, dari root checkout pemilik gunakan Python dari venv aplikasi yang sudah siap: `python -B -m scripts.research_owner export --out <path-absolut-baru>`. Tujuan harus belum ada, di bawah direktori Windows pribadi yang sudah ada, di luar Git. Ekspor tidak mengirim apa pun dan tidak menimpa paket lama.
+
+Isi folder persis: `work-seed.sqlite3`, `group.joblib`, `metrics.json`, `validation.json`, `active`. Seed menyimpan kode alternatif, lima nilai kriteria dan arsip WP; tidak membawa akun, hash sandi, prediksi pengguna, atau dokumen persetujuan. Berkas tetap berpseudonim, bukan data publik. Tinjau cakupan persetujuan untuk penerima, penggunaan Individual dan unduhan lembar kasus sebelum membagikan lewat kanal privat. Simpan bukti persetujuan asli secara terpisah.
+
+Anggota menempatkan folder tersebut di samping `package.json` dalam checkout privat (misalnya di bawah profil Windows pribadi, bukan drive bersama). Jalankan `npm run dev`. Jika paket tidak lengkap atau diubah, aplikasi memberi pesan kesalahan; tidak meminta aktivasi dan tidak beralih ke demo. Database kerja, sandi akun dan hasil Individual tetap di profil lokal saat aplikasi dibuka kembali.
+
+## Batas dukungan
+
+Target launcher adalah Windows pada CPU x64. Host pengujian yang tersedia adalah Windows 11 x64. Tidak ada klaim uji Windows 10, Windows ARM, macOS atau Linux dari sesi ini. Pengujian lokal bukan audit mesin anggota, audit proxy/tunnel transparan, atau UAT akademik mahasiswa.
+
+## Maintenance lama (bukan langkah startup)
+
+Factory `scripts.portabilitas:kosong_app` dan `scripts.portabilitas:demo_app` tetap untuk DB kosong dan fixture sintetis. Factory lama `scripts.portabilitas:riset_app`, `restore --berizin`, dan `siapkan --berizin` menolak permintaan; deklarasi lokal bukan izin pemilik. Tidak satu pun menggantikan instalasi penelitian lengkap. `app.relational_site` dan panduan MySQL/DDL adalah jalur maintenance terpisah. Jangan menjalankan training/import langsung terhadap snapshot penelitian hanya untuk mengetes launcher.

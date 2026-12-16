@@ -28,7 +28,7 @@
   {% if g.user.role == 'penilai' %}<a class="tool" href="{{ url_for('intake.import_file') }}"><strong>Impor dan unduh skor</strong><span>Unggah CSV/XLSX berpseudonim; unduh skor kriteria.</span></a>{% endif %}
   {% if g.user.role in ('penilai','pimpinan') %}<a class="tool primary" href="{{ url_for('web.wp') }}"><strong>Riwayat dan peringkat</strong><span>Vektor S, vektor V, peringkat, dan arsip WP{% if g.user.role == 'pimpinan' %}, ekspor laporan{% endif %}.</span></a>{% endif %}
   {% if g.user.role in ('admin','pimpinan') %}<a class="tool" href="{{ url_for('web.evaluation') }}"><strong>Evaluasi model</strong><span>Confusion matrix, akurasi, precision, recall, F1.</span></a>{% endif %}
-  {% if config.INDIVIDUAL_ENABLED and g.user.role in ('admin','penilai') %}<a class="tool" href="{{ url_for('individual.index') }}"><strong>Eksperimen Individual</strong><span>Bobot, split, dan seed dari digit NIM.</span></a>{% endif %}
+  {% if g.user.role in ('admin','penilai') and individual_available() %}<a class="tool" href="{{ url_for('individual.index') }}"><strong>Eksperimen Individual</strong><span>Bobot, split, dan seed dari digit NIM.</span></a>{% endif %}
   <a class="tool" href="{{ url_for('web.prediction') }}"><strong>Mode prediksi</strong><span>Tampilan yang dipakai mahasiswa.</span></a>
 </div></section>
 

@@ -10,17 +10,22 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from ml.individual import experiment, profile
 from ml.individual_store import Archive, StorageError
-from .security import roles
+from .security import local_account_mode, roles
 from .store import Assessment, Criterion, Student, db, spec
 
 bp = Blueprint('individual', __name__, url_prefix='/individual')
 
 
+def individual_available():
+    """One request policy for navigation, reads, downloads and publication."""
+    return current_app.config.get('INDIVIDUAL_ENABLED') is True and local_account_mode()
+
+
 @bp.before_request
 @roles('admin', 'penilai')
 def authorize():
-    if current_app.config.get('INDIVIDUAL_ENABLED') is not True:
-        abort(403, description='Eksperimen individual belum diizinkan pada instalasi ini.')
+    if not individual_available():
+        abort(403, description='Eksperimen Individual hanya tersedia melalui aplikasi localhost.')
     g.individual_archive = Archive(current_app.config.get('INDIVIDUAL_DIR'))
     g.individual_owner = _owner()
 
@@ -118,7 +123,7 @@ def index():
                 user = _actor()
                 marker = f'individual-owner:{user.id}:{g.individual_owner}'
                 if (user.role not in ('admin', 'penilai') or db.session.get(_Seed, marker) is None
-                        or current_app.config.get('INDIVIDUAL_ENABLED') is not True):
+                        or not individual_available()):
                     abort(403)
                 ident = g.individual_archive.save(g.individual_owner, sheet, aggregate)
         except ValueError:

@@ -33,7 +33,8 @@ def local(path):
             st = item.lstat()
         except FileNotFoundError:
             continue
-        if stat.S_ISLNK(st.st_mode) or getattr(st, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT:
+        if (stat.S_ISLNK(st.st_mode) or getattr(st, 'st_file_attributes', 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+                or stat.S_ISREG(st.st_mode) and st.st_nlink != 1):
             raise ValueError('Link/junction tidak diizinkan.')
     return path
 
@@ -54,10 +55,16 @@ def verified(path, key, pins):
     return data
 
 
-def group(source, pins=None):
+def group(source, pins=None, *, missing_pointer=None):
     if pins is None:
         pins = MINIMAL_PINS
-    pointer = verified(source / 'models/active', 'active', pins)
+    active = local(source / 'models/active')
+    if missing_pointer is None or active.exists():
+        pointer = verified(active, 'active', pins)
+    else:
+        pointer = checked_id(missing_pointer).encode('ascii')
+        if hashlib.sha256(pointer).hexdigest() != pins['active']:
+            raise ValueError('Identitas pointer tidak cocok.')
     run = checked_id(pointer.decode('ascii').strip())
     parent = source / 'models' / run
     metrics = verified(parent / 'metrics.json', 'metrics', pins)
@@ -69,9 +76,9 @@ def group(source, pins=None):
                  Path('models', run, 'model.joblib'): verified(parent / 'model.joblib', 'model', pins)}
 
 
-def _inputs(source, pins):
+def _inputs(source, pins, *, missing_pointer=None):
     source = local(source)
-    run, files = group(source, pins)
+    run, files = group(source, pins, missing_pointer=missing_pointer)
     summary = json.loads(verified(source / 'summary.json', 'summary', pins))
     # Proyeksi eksplisit untuk app.research_summary.validation_for; tanpa daftar kasus.
     runs = {k: checked_id(summary['runs'][k]) for k in ('kelompok', 'validasi')}
@@ -100,45 +107,37 @@ def inputs(source):
     return _inputs(source, MINIMAL_PINS)
 
 
-def inference_files(source):
+def inference_files(source, *, missing_pointer=None):
     """Pemilik saja: proyeksikan snapshot lokal terverifikasi, tanpa fit baru."""
+    run, files = _inputs(source, PINS, missing_pointer=missing_pointer)
+    base = Path('models', run)
+    files[base/'model.joblib'] = portable_model(files[base/'model.joblib'], run)
+    files[base/'metrics.json'] = portable_metrics(files[base/'metrics.json'])
+    return files
+
+
+def portable_model(blob, run):
     import io
     import joblib
-    run, files = _inputs(source, PINS)
-    base = Path('models', run)
-    original = joblib.load(io.BytesIO(files[base / 'model.joblib']))  # bytes terikat hash SEBELUM load
+    if hashlib.sha256(blob).hexdigest() != PINS['model']:
+        raise ValueError('Model sumber berbeda dari model kelompok yang ditinjau.')
+    original = joblib.load(io.BytesIO(blob))
     keys = ('model','model_name','threshold','specs','features','seed','test_size','rule',
             'versions','parameter_signature','cohort','run_id')
     clean = {k: original[k] for k in keys}
     if clean['cohort'] != 'kelompok' or clean['run_id'] != run:
         raise ValueError('Versi model tidak sesuai.')
     out = io.BytesIO(); joblib.dump(clean, out, protocol=4)
-    files[base/'model.joblib'] = out.getvalue()
-    m = json.loads(files[base/'metrics.json'])
+    return out.getvalue()
+
+
+def portable_metrics(blob):
+    m = json.loads(blob)
     public = {k: m[k] for k in ('versions','scope','seed','selected','selection')}
     public['splits'] = [{key: split[key] for key in ('test_size','threshold','n_train','n_test','train_support','models')}
                         for split in m['splits']]
-    files[base/'metrics.json'] = json.dumps(public, allow_nan=False, sort_keys=True, separators=(',',':')).encode('ascii')
-    return files
+    return json.dumps(public, allow_nan=False, sort_keys=True, separators=(',',':')).encode('ascii')
 
 
 def prepare_minimal(source, destination, *, authorized):
-    """Tulis hanya empat artefak ke direktori lokal baru; tidak mengirim apa pun."""
-    import shutil
-    if authorized is not True:
-        raise ValueError('Perlu izin pemilik untuk menyiapkan artefak inferensi.')
-    source, destination = local(source), local(destination)
-    if destination.is_relative_to(source) or source.is_relative_to(destination):
-        raise ValueError('Pisahkan lokasi sumber dan tujuan.')
-    blobs = inference_files(source)
-    keys = {'active':'active', 'metrics.json':'metrics', 'model.joblib':'model', 'summary.json':'summary'}
-    if any(hashlib.sha256(blob).hexdigest() != MINIMAL_PINS[keys[path.name]] for path,blob in blobs.items()):
-        raise ValueError('Hasil proyeksi berbeda; jangan gunakan sebagai paket.')
-    destination.mkdir(mode=0o700, exist_ok=False)
-    try:
-        for path, blob in blobs.items():
-            output = destination/path; output.parent.mkdir(parents=True, exist_ok=True)
-            with output.open('xb') as stream: stream.write(blob)
-        inputs(destination)
-    except BaseException:
-        shutil.rmtree(destination); raise
+    raise ValueError('Gunakan npm run dev untuk penelitian dan research_owner export untuk paket privat.')

@@ -191,7 +191,7 @@ def render(source,browser_name,qa=None):
         with pymupdf.open(candidate) as pdf:
             need(len(pdf)==len(pieces),'Pemenggalan halaman menyimpang.')
             for i,p in enumerate(pdf):
-                text=' '.join(p.get_text().split());need(titles[i] in text and f'{i+1:02} / {len(pdf):02}' in text,f'Teks judul/folio hilang di halaman {i+1}.');need(all(w[0]>=32 and w[2]<=p.rect.width-32 for w in p.get_text('words')),f'Teks melampaui margin halaman {i+1}.')
+                text=' '.join(p.get_text().split());need(titles[i] in text and (i == 0 or f'{i+1:02} / {len(pdf):02}' in text),f'Teks judul/folio hilang di halaman {i+1}.');need(all(w[0]>=32 and w[2]<=p.rect.width-32 for w in p.get_text('words')),f'Teks melampaui margin halaman {i+1}.')
             if qa:
                 from PIL import Image,ImageOps,ImageDraw
                 qa.mkdir(parents=True,exist_ok=True); thumbs=[]

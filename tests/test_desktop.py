@@ -16,15 +16,34 @@ def desktop():
 def test_installation_scope(tmp_path, monkeypatch):
     d = desktop()
     project = tmp_path / 'a project'; project.mkdir()
+    (project / 'scripts').mkdir()
+    (project / 'scripts/desktop.py').touch()
     other = tmp_path / 'other project'; other.mkdir()
+    (other / 'scripts').mkdir()
+    (other / 'scripts/desktop.py').touch()
     monkeypatch.setenv('LOCALAPPDATA', str(tmp_path / 'local app data'))
     state = d.state_for(project)
-    assert state == d.state_for(project) and state != d.state_for(other)
+    assert state == d.state_for(project) == d.state_for(other)
     assert state.is_dir() and not state.is_relative_to(project)
+    assert not (project / '.beasiswa-install-id').exists() and not (other / '.beasiswa-install-id').exists()
     monkeypatch.setenv('LOCALAPPDATA', str(project / 'do not create'))
     with pytest.raises(ValueError):
         d.state_for(project)
     assert not (project / 'do not create').exists()
+
+
+def test_existing_work_survives_move_without_reading_checkout_identity(tmp_path, monkeypatch):
+    d = desktop()
+    profile = tmp_path/'profile'; home = profile/'BeasiswaDesktop'
+    legacy = home/('1'*32); (legacy/'latihan-v2').mkdir(parents=True)
+    (legacy/'latihan-v2/desktop-ready').write_text('latihan-v2')
+    (legacy/'latihan-v2/web.sqlite3').touch()
+    monkeypatch.setenv('LOCALAPPDATA', str(profile))
+    checkout = tmp_path/'checkout'; checkout.mkdir()
+    (checkout/'.beasiswa-install-id').write_text('obsolete')
+    assert d.state_for(checkout, create=False) == legacy
+    new = tmp_path/'new'; new.mkdir()
+    assert d.state_for(new, create=False) == legacy
 
 
 def test_research_copy_once_preserves_accounts_and_results(tmp_path, monkeypatch):
@@ -86,15 +105,7 @@ def test_demo_persists_accounts_and_synthetic_archive(tmp_path):
     assert not (tmp_path / 'research').exists()
 
 
-def test_research_permission_bound_to_installation(tmp_path, monkeypatch):
-    d = desktop(); assert hasattr(d, 'individual_allowed')
-    state = tmp_path / 'install-A'; state.mkdir()
-    monkeypatch.delenv('BEASISWA_INDIVIDUAL_INSTALL', raising=False)
-    assert not d.individual_allowed(state)
-    monkeypatch.setenv('BEASISWA_INDIVIDUAL_INSTALL', '1')
-    assert not d.individual_allowed(state)
-    monkeypatch.setenv('BEASISWA_INDIVIDUAL_INSTALL', state.name)
-    assert d.individual_allowed(state) and not d.individual_allowed(tmp_path / 'install-B')
+
 
 
 def test_browser_only_after_own_entry_page_responds():
@@ -113,8 +124,10 @@ def test_browser_only_after_own_entry_page_responds():
 
 def test_setup_accepts_absent_research_but_rejects_partial(tmp_path, monkeypatch):
     d = desktop(); assert hasattr(d, 'check_research')
-    monkeypatch.setattr(d, 'ROOT', tmp_path)
+    project = tmp_path / 'checkout'; project.mkdir()
+    monkeypatch.setattr(d, 'ROOT', project)
+    monkeypatch.setenv('LOCALAPPDATA', str(tmp_path / 'profile'))
     assert d.check_research() is False
-    (tmp_path / 'instance/validasi-berikut').mkdir(parents=True)
-    with pytest.raises((ValueError, OSError)):
+    (project / 'research-private').mkdir()
+    with pytest.raises(d.DesktopError):
         d.check_research()

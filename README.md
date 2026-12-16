@@ -1,30 +1,52 @@
-# SPK beasiswa · UAS Sistem Informasi
+# Ruang Beasiswa — UAS Sistem Informasi
 
-Aplikasi web lokal untuk menilai alternatif dengan Weighted Product (WP) dan mempelajari label eksperimen dengan dua model klasifikasi. Prediksi **bukan keputusan resmi** fakultas atau Bank Indonesia. Referensi wawancara adalah pengalaman penerima GenBI; kelompok memilih batas **median S data latih**, bukan ambang resmi beasiswa. Snapshot penelitian berisi **110 alternatif valid dari 131 respons**. Validasi terbaru membandingkan **10 alternatif sah dari 11 penilaian**; satu kasus awal dikeluarkan karena tanggungan nol. Basis data kosong dan snapshot penelitian dijalankan dengan factory yang berbeda agar tidak tertukar.
+### Prasyarat
 
-## Menjalankan di Windows
+Node.js 18 atau lebih baru dan NPM pada Windows x64. Buka terminal di folder yang berisi `package.json`. Gunakan rilis dari pengelola yang tepercaya. Persiapan pertama memerlukan internet bila runtime atau dependensi belum tersedia. Pada startup selanjutnya komponen lokal yang masih cocok dipakai kembali.
 
-Jalankan dari folder proyek lokal (path boleh mengandung spasi). Jangan memakai `.venv` hasil salinan komputer lain. Tidak perlu membuat akun lewat terminal, melakukan migrasi atau melatih ulang model kelompok.
+Saat persiapan, terminal menampilkan progres `[n/35]` dan nama paket. Jika jaringan terputus, jalankan kembali perintah yang sama. Paket yang sudah selesai dan cocok dengan SHA-256 dari lockfile dipakai kembali; paket yang belum lengkap diunduh ulang. Tidak perlu menghapus venv atau database.
 
-1. Klik **SETUP.bat**. Gunakan Python yang kompatibel dengan artefak tersimpan; versi penelitian: CPython 3.13.15 pada Windows, dependensi di `requirements-win-py313.lock`.
-2. Untuk latihan tanpa data responden, klik **RUN_DEMO.bat**. Buat Admin pertama di `/setup` bila belum ada. Gunakan mode ini untuk latihan CRUD, WP, perubahan bobot/skala dan UAT.
-3. Hanya bila berhak mengakses data penelitian, klik **RUN_WEBSITE.bat**. Gunakan akun yang telah ada jika Admin sudah tersedia. Aplikasi lokal memakai salinan SQLite, model **kelompok** dan ringkasan final. Jika pemeriksaan gagal, jangan mengisi kekosongan dengan model demo, model individual atau training baru.
-4. Klik **RUN_TESTS.bat** untuk uji teknis. Biarkan jendela server terbuka selama website digunakan; hentikan dari jendela tersebut sesudah selesai.
-
-**Setelah login:** Admin mengelola akun petugas. Semua petugas dapat membuka Pengaturan akun. Penilai mengelola penilaian dan WP; Pimpinan dapat mengekspor arsip peringkat. Pada instalasi yang mengizinkannya, Admin/Penilai menemukan **Eksperimen Individual** di Dasbor. Gunakan empat digit NIM sendiri, termasuk nol di depan. Mahasiswa tetap dapat menggunakan `/prediksi` tanpa akun. [Panduan anggota](docs/04-individual/README.md) · [instalasi dan pemisahan data](docs/00-panduan/portabilitas.md) · [demo](docs/00-panduan/demo-dan-tanya-jawab.md).
-
-**Privasi:** Pada HEAD lokal `76cdb2f`, database dan model penelitian, arsip mentah serta sebagian dokumen narasumber **sudah terlacak**. Tidak ada aturan `.gitignore` aktif saat audit. Nama direktori, status Private dan kemampuan membuka website bukan izin untuk membagikan data. Simpan kredensial, hasil individual, tangkapan layar dan lembar hitung di luar repository. [Temuan dan batas audit](docs/00-panduan/audit-lokal.md). Semua aktivitas GitHub dilakukan manual oleh pemilik.
-
-## Verifikasi dan dokumentasi
+### Menjalankan website penelitian
 
 ```powershell
-.\RUN_TESTS.bat
+npm run dev
 ```
 
-Uji otomatis memakai fixture teknis, bukan respons penelitian atau UAT. [Laporan kelompok 15 halaman](docs/03-laporan/laporan-kelompok.pdf) dan [sumber yang dapat diedit](docs/03-laporan/laporan-kelompok.md) adalah bahan tinjauan saat ini, bukan draf `laporan-teknis.pdf` 12 halaman. [Indeks penyerahan dan checklist seluruh ketentuan](docs/00-panduan/pengumpulan-final.md) · [Indeks lampiran dan cara mencetak](docs/03-laporan/lampiran.md) · [checklist dan hambatan](docs/00-panduan/checklist.md) · [panduan demo/tanya jawab](docs/00-panduan/demo-dan-tanya-jawab.md) · [0088](docs/04-individual/0088.md) · [UAT](tests/uat.md).
+`npm run start` memilih mode yang sama. Gunakan URL yang dibuka launcher, bukan bookmark port lama. Untuk berhenti, tekan Ctrl+C di terminal itu. Pada checkout pemilik, launcher membaca snapshot yang sudah tersedia. Anggota berizin memakai folder `research-private` yang sama di samping `package.json`, pada direktori Windows pribadi. Tidak ada kode penerima, tanda tangan, token atau pengaturan environment. Lihat [isi paket dan cara menyiapkannya](docs/00-panduan/portabilitas.md#paket-untuk-anggota). Jika pemeriksaan gagal, launcher harus berhenti; **64 data latihan bukan pengganti 110 alternatif penelitian**.
 
-SQLite digunakan untuk penelitian. Panduan skema dan MySQL **terisolasi** ada di [database](database/README.md). Jangan membuat `.env` berisi kredensial di working directory ini.
+### Akun lokal
 
-## Keamanan
+| Peran | Username | Password awal |
+|---|---|---|
+| Admin | `admin` | `admin` |
+| Penilai | `user` | `user` |
 
-Jangan mengunggah `.env` asli, model dari sumber tidak tepercaya, data respons/ekspor, atau dokumen bertanda tangan. Sejumlah artefak asli di `private/` telah dilacak Git; nama folder dan status Private repository bukan pengganti persetujuan dan pembatasan akses. Tinjau akses bersama pemilik; tidak ada perubahan riwayat yang diperlukan untuk menjalankan aplikasi. [Kebijakan AI yang dilaporkan ketua](docs/00-panduan/penggunaan-ai.md) dan [deklarasi penggunaan](docs/03-laporan/deklarasi-ai.md) dibedakan dari PDF ketentuan asli.
+Akun awal berlaku pada mode penelitian dan latihan, hanya pada localhost. Jangan publikasikan melalui LAN, proxy atau tunnel. Gunakan profil Windows pribadi: dua orang yang berbagi akun lokal yang sama tidak memiliki riwayat privat satu terhadap yang lain. Sandi dapat diganti di Pengaturan akun. Pimpinan tetap tersedia sebagai peran sistem, bukan akun awal ketiga.
+
+### Menjalankan mode latihan
+
+```powershell
+npm run demo
+```
+
+Gunakan mode latihan untuk melakukan perubahan data dan UAT. Periksa indikator mode sebelum mengambil tangkapan layar.
+
+### Pemeriksaan apabila terdapat masalah
+
+```powershell
+npm run doctor
+```
+
+### Pengujian otomatis
+
+```powershell
+npm run test
+```
+
+### Penelitian dan batas distribusi
+
+Snapshot `research-v2` berisi 110 alternatif valid dari 131 respons, 5 kriteria dan 550 penilaian. Ringkasan `validasi-berikut` membandingkan 10 alternatif sah; hasil WP dan ML di sini bukan keputusan resmi beasiswa. Pimpinan membaca peringkat; Admin/Penilai dapat membuka Eksperimen Individual jika memiliki izin. Prediksi mahasiswa tidak memerlukan akun.
+
+Paket privat penelitian **bukan** bagian source publik. Jangan membagikan checkout atau riwayat Git lama kepada penerima yang tidak berizin. Isi `instance/`, `private/` dan data mentah sudah pernah masuk Git; `.gitignore` tidak menarik kembali salinan itu. [Audit distribusi dan tindakan pemilik](docs/00-panduan/distribusi-lokal.md) · [operasi teknis dan kompatibilitas](docs/00-panduan/portabilitas.md) · [panduan eksperimen](docs/04-individual/README.md).
+
+[Laporan kelompok 15 halaman](docs/03-laporan/laporan-kelompok.pdf) · [sumber laporan](docs/03-laporan/laporan-kelompok.md) · [indeks penyerahan](docs/00-panduan/pengumpulan-final.md) · [UAT](tests/uat.md). MySQL dan XAMPP bukan prasyarat launcher SQLite. [Dokumentasi MySQL terpisah](database/README.md).

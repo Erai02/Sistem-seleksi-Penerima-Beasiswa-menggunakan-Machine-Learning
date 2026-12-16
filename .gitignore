@@ -1,78 +1,85 @@
-# # Rahasia dan kredensial
-# .env
-# .env.*
-# *.pem
-# *.key
+# Keadaan privat, terpisah dari source/artefak rilis yang ditinjau.
+/instance/
+/private/
+/research-private/
+/data/raw/
+/data/interim/
+/data/processed/
+/exports/
+/outputs/
+/backups/
+/submissions/
+/snapshots/
+/artifacts/
+/docs/04-individual/[0-9][0-9][0-9][0-9]/
+/docs/04-individual/[0-9][0-9][0-9][0-9].*
+lembar-individual*.html
+agregat-individual*.json
 
-# # Virtual environment
-# .venv/
-# venv/
+# Abaikan penanda lama; launcher tidak memakai atau membuatnya lagi.
+/.beasiswa-install-id
 
-# # Python cache
-# __pycache__/
-# *.py[cod]
-# .pytest_cache/
-# .ipynb_checkpoints/
+# Lingkungan yang dibuat di komputer pengguna.
+.venv*/
+venv/
+env/
+.python-runtime/
+.runtime/
+.local/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.github/modernize/.runtime/
 
-# # Dependencies
-# node_modules/
+# Konfigurasi pribadi/kredensial. Hanya contoh root yang boleh dilacak.
+.env
+.env.*
+!/.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+*.jks
+*.kdbx
+*.keystore
+individual-permission-v1
 
-# # Database lokal dan runtime
-# *.sqlite
-# *.sqlite3
-# *.db
-# instance/
-# logs/
+# Salinan kerja, jurnal SQLite, hasil ekspor dan bahan mentah.
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.bak
+*.dump
+*.sql.gz
+*.joblib
+*.pkl
+*.csv
+*.tsv
+*.xls
+*.xlsx
+*.xlsm
+*.ods
+*.parquet
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
 
-# # File sementara sistem
-# .DS_Store
-# Thumbs.db
-# ~$*
-
-# # Pencegahan untuk berkas baru; yang tracked tetap ada di indeks dan histori.
-# /private/
-# /data/raw/
-# /data/interim/
-# /data/processed/
-# *.p12
-# *.pfx
-# *.jks
-# *.keystore
-# *.kdbx
-# *.log
-# *.db-wal
-# *.db-shm
-# *.sqlite-wal
-# *.sqlite-shm
-# *.sqlite3-wal
-# *.sqlite3-shm
-# *.sql.gz
-# *.sql.bak
-# *.dump
-# *.bak
-# *.joblib
-# *.pkl
-
-# # Baris individu tetap terbatas meski berkas dipindah/diubah namanya.
-# # Fixture sintetis tidak otomatis lolos hanya karena nama atau lokasinya.
-# *.[cC][sS][vV]
-# *.[tT][sS][vV]
-# *.xlsx
-# *.xls
-# *.xlsm
-# *.ods
-# *.parquet
-
-# # Arsip, ekspor dan salinan sementara, bukan bahan kolaborasi.
-# *.zip
-# *.7z
-# *.rar
-# *.tar
-# *.tar.gz
-# *.tgz
-# /exports/
-# /outputs/
-# /artifacts/
-# /backups/
-# /snapshots/
-# /submissions/
+# Manifest nonrahasia (.json), kode, requirements dan lockfile tidak diabaikan.
+# Jangan membuka seluruh folder distribusi dengan negasi glob. Jika suatu rilis
+# mendapat izin, tinjau isinya dan tambahkan pengecualian per berkas persis.
+logs/
+*.log
+*.tmp
+*.part
+.DS_Store
+Thumbs.db
+~$*

@@ -8,8 +8,9 @@ import sys
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-LAUNCHERS = {'SETUP.bat': 'setup', 'RUN_WEBSITE.bat': 'research',
-             'RUN_DEMO.bat': 'demo', 'RUN_TESTS.bat': 'tests'}
+LAUNCHERS = {'SETUP.bat': 'setup', 'RUN_WEBSITE.bat': 'start',
+             'RUN_DEMO.bat': 'demo', 'RUN_TESTS.bat': 'test', 'DOCTOR.bat': 'doctor',
+             'IZIN_INDIVIDUAL.bat': 'doctor', 'SETUP_ACCOUNTS.bat': 'setup-accounts'}
 
 
 @pytest.mark.skipif(os.name != 'nt', reason='requires cmd.exe')
@@ -21,13 +22,11 @@ def test_batch_dispatch(tmp_path, name, expected):
         assert (ROOT / bat).is_file(), 'Missing desktop launcher'
         shutil.copyfile(ROOT / bat, project / bat)
     # Probe the actual batch/CLI boundary, including propagation of nonzero exits.
-    (project / 'scripts/desktop_runtime.py').write_text(
-        'import os, sys\nfrom pathlib import Path\n'
-        'assert sys.flags.dont_write_bytecode and os.environ["PYTHONDONTWRITEBYTECODE"] == "1"\n'
-        'assert sys.argv[1:] == [os.environ["EXPECTED_MODE"]]\n'
-        'print("BATCH_OK")\nsys.exit(7)\n')
-    env = dict(os.environ, BEASISWA_NONINTERACTIVE='1', EXPECTED_MODE=expected,
-               PATH=str(Path(sys.executable).parent) + os.pathsep + os.environ['PATH'])
+    (project / 'scripts/npm-launcher.cjs').write_text(
+        'const assert = require("node:assert/strict");\n'
+        'assert.deepEqual(process.argv.slice(2), [process.env.EXPECTED_MODE]);\n'
+        'console.log("BATCH_OK");process.exitCode=7;\n')
+    env = dict(os.environ, BEASISWA_NONINTERACTIVE='1', EXPECTED_MODE=expected)
     call = subprocess.run(f'cmd.exe /d /s /c ""{project / name}""', cwd=tmp_path,
                           env=env, capture_output=True, timeout=30)
     assert b'BATCH_OK' in call.stdout and call.returncode == 7
@@ -43,6 +42,24 @@ def test_runtime_rejects_foreign_environment_before_execution(tmp_path):
     marker.write_text('["../foreign"]')
     assert r.existing_runtime(state, ROOT / 'requirements-win-py313.lock') is None
     assert foreign.exists()
+
+
+@pytest.mark.skipif(os.name != 'nt' or sys.version_info[:3] != (3, 13, 15), reason='requires the desktop Python on Windows')
+def test_npm_runtime_rejects_metadata_without_modules(tmp_path):
+    from scripts import desktop_runtime as r
+
+    base = tmp_path / 'venv'; lock = ROOT / 'requirements-win-py313.lock'
+    subprocess.run([sys.executable, '-I', '-B', '-m', 'venv', '--without-pip', base], check=True)
+    site = base / 'Lib' / 'site-packages'
+    # A damaged install may retain all wheel metadata but no importable code.
+    for line in lock.read_text('ascii').splitlines():
+        if line and not line.startswith('#'):
+            name, version = line.split()[0].split('==')
+            info = site / f"{name.replace('-', '_')}-{version}.dist-info"
+            info.mkdir()
+            (info / 'METADATA').write_text(f'Metadata-Version: 2.1\nName: {name}\nVersion: {version}\n', encoding='ascii')
+    with pytest.raises(subprocess.CalledProcessError):
+        r.locked_python(base / 'Scripts/python.exe', lock, '3.13.15')
 
 
 def test_test_tree_omits_data_and_environment(tmp_path):
@@ -68,3 +85,4 @@ def test_runner_scratch_is_not_inside_simulated_checkout(tmp_path, monkeypatch):
         return SimpleNamespace(returncode=0)
     monkeypatch.setattr(r.subprocess, 'run', fake_run)
     assert r.run_tests(sys.executable, tmp_path) == 0
+
